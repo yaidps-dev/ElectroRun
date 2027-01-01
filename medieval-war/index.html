@@ -1838,7 +1838,7 @@
         bctx.fillStyle = 'rgba(40,25,10,0.12)'; bctx.fillRect(0, 0, w, 18); bctx.fillRect(0, h - 18, w, 18);
     }
     function defaultDisplayHeroes() {
-        return [0,1,2].map(i => makeUnit({ ...PEASANT, name: '???', hp: 0, maxHp: 1 }, 'hero', i, 3)).map(u => ({...u, id: 'peasant', ghost:true}));
+        return [0,1,2].map(i => makeUnit({ ...PEASANT, name: '—', hp: 0, maxHp: 1 }, 'hero', i, 3)).map(u => ({...u, id: 'peasant', ghost:true}));
     }
     function defaultDisplayZombies() {
         return [0,1,2].map(i => makeUnit({ ...ZOMBIE }, 'zombie', i, 3));

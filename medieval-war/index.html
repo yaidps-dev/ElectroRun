@@ -1880,234 +1880,152 @@
     }
 
     function drawEffect(e) {
-        const t = Math.max(0, Math.min(1, e.life / (e.maxLife || 0.3)));
+        const t = Math.max(0, Math.min(1, e.life / e.maxLife));
         bctx.save();
-        bctx.globalAlpha = Math.max(0, Math.min(1, t));
+        bctx.globalAlpha = Math.max(0, t);
 
         if (e.kind === 'text') {
-            bctx.fillStyle = e.color || '#ffb0a0';
-            bctx.font = 'bold 20px "Courier New", monospace';
+            bctx.fillStyle = e.color || '#fff';
+            bctx.font = 'bold 16px "Courier New", monospace';
             bctx.textAlign = 'center';
             bctx.fillText(e.text, e.x, e.y);
-
+        } else if (e.kind === 'spark') {
+            bctx.fillStyle = e.color || '#ffe08a';
+            bctx.fillRect(Math.round(e.x), Math.round(e.y), 3, 3);
+        } else if (e.kind === 'blood') {
+            bctx.fillStyle = e.color || '#d85a4a';
+            const sz = e.size || 2;
+            bctx.fillRect(Math.round(e.x), Math.round(e.y), sz, sz);
         } else if (e.kind === 'hit') {
-            // impact flash
-            bctx.fillStyle = e.color || '#ffd8a0';
-            bctx.fillRect(e.x - 8, e.y - 2, 16, 4);
-            bctx.fillRect(e.x - 2, e.y - 8, 4, 16);
-            bctx.fillRect(e.x - 6, e.y - 6, 3, 3);
-            bctx.fillRect(e.x + 4, e.y - 6, 3, 3);
-            bctx.fillRect(e.x - 6, e.y + 4, 3, 3);
-            bctx.fillRect(e.x + 4, e.y + 4, 3, 3);
-            bctx.fillStyle = '#fff6d0';
-            bctx.fillRect(e.x - 3, e.y - 3, 6, 6);
-
+            bctx.strokeStyle = e.color || '#fff2a8';
+            bctx.lineWidth = 2;
+            bctx.beginPath();
+            bctx.moveTo(e.x - 8, e.y - 8); bctx.lineTo(e.x + 8, e.y + 8);
+            bctx.moveTo(e.x + 8, e.y - 8); bctx.lineTo(e.x - 8, e.y + 8);
+            bctx.stroke();
+            bctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            bctx.strokeRect(e.x-4, e.y-4, 8, 8);
         } else if (e.kind === 'fireball') {
-            // MAGE: fireball projectile with trail
             const p = 1 - t;
             const x = e.fromX + (e.toX - e.fromX) * p;
-            const y = e.fromY + (e.toY - e.fromY) * p - Math.sin(p * Math.PI) * 22;
-            // cast glow at origin
-            if (p < 0.25) {
-                const a = (0.25 - p) / 0.25;
-                bctx.globalAlpha = a * 0.6;
-                bctx.fillStyle = '#ffb04a';
-                bctx.fillRect(e.fromX - 10, e.fromY - 10, 20, 20);
-                bctx.fillStyle = '#fff0a0';
-                bctx.fillRect(e.fromX - 5, e.fromY - 5, 10, 10);
-                bctx.globalAlpha = Math.max(0, Math.min(1, t));
-            }
+            const y = e.fromY + (e.toY - e.fromY) * p - Math.sin(p * Math.PI) * 26;
             // trail
-            for (let i = 1; i <= 5; i++) {
-                const tp = Math.max(0, p - i * 0.05);
-                const tx = e.fromX + (e.toX - e.fromX) * tp;
-                const ty = e.fromY + (e.toY - e.fromY) * tp - Math.sin(tp * Math.PI) * 22;
-                bctx.globalAlpha = (0.18 - i * 0.025) * (t + 0.2);
-                bctx.fillStyle = i < 3 ? '#ff8a2a' : '#aa3a1a';
-                bctx.fillRect(tx - (5-i), ty - (5-i), (10-i*2), (10-i*2));
-            }
-            bctx.globalAlpha = Math.max(0, Math.min(1, t));
-            // outer fire
-            bctx.fillStyle = '#ff5a1a';
-            bctx.fillRect(x - 10, y - 8, 20, 16);
-            bctx.fillRect(x - 8, y - 12, 16, 24);
-            // mid flame
-            bctx.fillStyle = '#ff9a2a';
-            bctx.fillRect(x - 7, y - 6, 14, 12);
-            bctx.fillRect(x - 5, y - 9, 10, 18);
-            // hot core
+            bctx.strokeStyle = 'rgba(255,120,40,0.35)'; bctx.lineWidth = 5;
+            bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(x,y); bctx.stroke();
+            bctx.strokeStyle = 'rgba(255,220,120,0.5)'; bctx.lineWidth = 2;
+            bctx.beginPath(); bctx.moveTo(e.fromX + (x-e.fromX)*0.2, e.fromY + (y-e.fromY)*0.2); bctx.lineTo(x,y); bctx.stroke();
+            // glow
+            const grd = bctx.createRadialGradient(x,y,2,x,y,16);
+            grd.addColorStop(0,'rgba(255,255,220,0.9)'); grd.addColorStop(0.4,(e.glow||'#ff7a2a')); grd.addColorStop(1,'rgba(255,80,0,0)');
+            bctx.fillStyle = grd; bctx.beginPath(); bctx.arc(x,y,16,0,Math.PI*2); bctx.fill();
+            // core
+            bctx.fillStyle = e.color || '#ffb04a';
+            bctx.beginPath(); bctx.arc(x,y,7,0,Math.PI*2); bctx.fill();
+            bctx.fillStyle = '#fff6c0';
+            bctx.beginPath(); bctx.arc(x-2,y-2,3,0,Math.PI*2); bctx.fill();
+            // embers
             bctx.fillStyle = '#ffd86a';
-            bctx.fillRect(x - 4, y - 4, 8, 8);
-            bctx.fillStyle = '#fff6c8';
-            bctx.fillRect(x - 2, y - 2, 4, 4);
-            // flame licks
-            bctx.fillStyle = '#ff7a22';
-            bctx.fillRect(x - 12, y - 2, 3, 4);
-            bctx.fillRect(x + 9, y - 2, 3, 4);
-            bctx.fillRect(x - 2, y - 14, 4, 3);
-            bctx.fillRect(x - 6, y + 9, 3, 3);
+            bctx.fillRect(x - 10, y + 2, 2, 2); bctx.fillRect(x - 14, y + 5, 2, 2); bctx.fillRect(x-7, y+7,2,2);
 
         } else if (e.kind === 'fireBurst') {
-            // explosion on hit
-            const r = (1 - t);
-            bctx.fillStyle = '#ff7a1a';
-            bctx.fillRect(e.x - 14 - r*6, e.y - 10 - r*4, 28 + r*12, 20 + r*8);
-            bctx.fillStyle = '#ffb040';
-            bctx.fillRect(e.x - 10 - r*4, e.y - 8 - r*3, 20 + r*8, 16 + r*6);
-            bctx.fillStyle = '#ffe07a';
-            bctx.fillRect(e.x - 6, e.y - 5, 12, 10);
-            bctx.fillStyle = '#fff6d0';
-            bctx.fillRect(e.x - 3, e.y - 2, 6, 4);
-            // flame tongues
-            bctx.fillStyle = '#ff6a1a';
-            bctx.fillRect(e.x - 18 - r*4, e.y - 2, 5, 4);
-            bctx.fillRect(e.x + 13 + r*4, e.y - 2, 5, 4);
-            bctx.fillRect(e.x - 2, e.y - 16 - r*6, 4, 6);
-            bctx.fillRect(e.x - 10, e.y + 10 + r*4, 4, 5);
-            bctx.fillRect(e.x + 8, e.y + 10 + r*4, 4, 5);
+            const r = (1 - t) * 24;
+            const grd = bctx.createRadialGradient(e.x,e.y,1,e.x,e.y,r+10);
+            grd.addColorStop(0,'rgba(255,255,220,0.9)'); grd.addColorStop(0.4,'rgba(255,160,50,0.7)'); grd.addColorStop(1,'rgba(255,60,0,0)');
+            bctx.fillStyle = grd; bctx.beginPath(); bctx.arc(e.x,e.y,r+10,0,Math.PI*2); bctx.fill();
+            bctx.strokeStyle = '#ffd27a'; bctx.lineWidth = 2;
+            bctx.beginPath(); bctx.arc(e.x, e.y, r, 0, Math.PI * 2); bctx.stroke();
 
         } else if (e.kind === 'ember') {
-            bctx.fillStyle = e.color || '#ffcc66';
-            const s = e.life > (e.maxLife*0.5) ? 4 : 3;
-            bctx.fillRect(e.x - s/2, e.y - s/2, s, s);
-            if (e.life > (e.maxLife*0.6)) { bctx.fillStyle = '#fff2b0'; bctx.fillRect(e.x-1, e.y-1, 2, 2); }
-
-        } else if (e.kind === 'spark') {
-            bctx.fillStyle = e.color || '#ffe6a8';
-            bctx.fillRect(e.x - 2, e.y - 2, 4, 4);
-            bctx.fillStyle = '#ffffff';
-            bctx.fillRect(e.x - 1, e.y - 1, 2, 2);
-
-        } else if (e.kind === 'blood') {
-            bctx.fillStyle = e.color || '#c84a3a';
-            bctx.fillRect(e.x - 2, e.y - 2, 4, 4);
-            if ((e.maxLife - e.life) > 0.2) { bctx.globalAlpha = t * 0.5; bctx.fillRect(e.x - 1, e.y + 3, 3, 2); }
+            bctx.fillStyle = e.color || '#ffb04a';
+            bctx.globalAlpha = Math.max(0, t) * 0.9;
+            bctx.fillRect(Math.round(e.x), Math.round(e.y), 3, 3);
 
         } else if (e.kind === 'arrow') {
-            // archer: arrow projectile with trail
             const p = 1 - t;
             const x = e.fromX + (e.toX - e.fromX) * p;
-            const y = e.fromY + (e.toY - e.fromY) * p - Math.sin(p * Math.PI) * 14;
+            const y = e.fromY + (e.toY - e.fromY) * p - Math.sin(p * Math.PI) * 18;
             const ang = Math.atan2((e.toY - e.fromY), (e.toX - e.fromX));
             // trail
-            bctx.globalAlpha = t * 0.25;
-            bctx.strokeStyle = '#e8e0c0';
-            bctx.lineWidth = 2;
-            bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(x, y); bctx.stroke();
-            bctx.globalAlpha = Math.max(0, Math.min(1, t));
-            bctx.save();
-            bctx.translate(x, y);
-            bctx.rotate(ang);
-            bctx.fillStyle = '#b8945a';
-            bctx.fillRect(-12, -1, 22, 3);
-            bctx.fillStyle = '#d8c488';
-            bctx.fillRect(-10, -1, 10, 2);
-            bctx.fillStyle = '#d8dde3';
-            bctx.fillRect(8, -2, 5, 5);
-            bctx.fillStyle = '#f4f8fb';
-            bctx.fillRect(11, -1, 3, 3);
-            bctx.fillStyle = '#e8edf2';
-            bctx.fillRect(-14, -3, 3, 2); bctx.fillRect(-14, 2, 3, 2); bctx.fillRect(-11, -2, 2, 1); bctx.fillRect(-11, 2, 2, 1);
+            bctx.strokeStyle = 'rgba(255,255,220,0.25)'; bctx.lineWidth=3;
+            bctx.beginPath(); bctx.moveTo(e.fromX + (x-e.fromX)*0.4, e.fromY + (y-e.fromY)*0.4 - Math.sin(0.4*Math.PI)*18); bctx.lineTo(x,y); bctx.stroke();
+            bctx.save(); bctx.translate(x,y); bctx.rotate(ang);
+            bctx.fillStyle = '#d8c48a'; bctx.fillRect(-14, -1, 22, 2);
+            bctx.fillStyle = '#f2f6ff'; bctx.fillRect(8, -2, 7, 4);
+            bctx.fillStyle = '#fff'; bctx.fillRect(13,-1,2,2);
+            bctx.fillStyle = e.color || '#e6d29a'; bctx.fillRect(-16, -3, 4, 2); bctx.fillRect(-16, 1, 4, 2);
             bctx.restore();
 
         } else if (e.kind === 'boltCross') {
-            // crossbow: fast bolt with streak
             const p = 1 - t;
             const x = e.fromX + (e.toX - e.fromX) * p;
-            const y = e.fromY + (e.toY - e.fromY) * p;
+            const y = e.fromY + (e.toY - e.fromY) * p - Math.sin(p * Math.PI) * 8;
             const ang = Math.atan2((e.toY - e.fromY), (e.toX - e.fromX));
-            bctx.globalAlpha = t * 0.2;
-            bctx.strokeStyle = '#d8dde3';
-            bctx.lineWidth = 2;
-            bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(x, y); bctx.stroke();
-            bctx.globalAlpha = Math.max(0, Math.min(1, t));
-            bctx.save();
-            bctx.translate(x, y);
-            bctx.rotate(ang);
-            bctx.fillStyle = '#8a929c';
-            bctx.fillRect(-14, -2, 28, 4);
-            bctx.fillStyle = '#c8ced6';
-            bctx.fillRect(-10, -1, 18, 2);
-            bctx.fillStyle = '#eef3f8';
-            bctx.fillRect(10, -3, 6, 6);
-            bctx.fillStyle = '#ffffff';
-            bctx.fillRect(13, -1, 3, 2);
-            bctx.fillStyle = '#6a5038';
-            bctx.fillRect(-16, -3, 4, 6);
+            bctx.strokeStyle = 'rgba(200,220,255,0.25)'; bctx.lineWidth=4;
+            bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(x,y); bctx.stroke();
+            bctx.save(); bctx.translate(x,y); bctx.rotate(ang);
+            bctx.fillStyle = '#a88952'; bctx.fillRect(-10, -2, 16, 4);
+            bctx.fillStyle = '#d8dde3'; bctx.fillRect(6, -2, 9, 4);
+            bctx.fillStyle = '#ffffff'; bctx.fillRect(13, -1, 3, 2);
             bctx.restore();
 
         } else if (e.kind === 'thrust') {
-            // spearman: quick thrust line + tip
-            const p = 1 - t;
-            const tipX = e.fromX + (e.toX - e.fromX) * (0.2 + 0.8 * p);
-            const tipY = e.fromY + (e.toY - e.fromY) * (0.2 + 0.8 * p);
-            // shaft blur
-            bctx.strokeStyle = 'rgba(180,160,120,0.35)';
-            bctx.lineWidth = 5;
-            bctx.beginPath(); bctx.moveTo(e.fromX - (e.side==='hero'?8:-8), e.fromY + 2); bctx.lineTo(tipX, tipY); bctx.stroke();
-            bctx.strokeStyle = 'rgba(230,236,244,0.8)';
-            bctx.lineWidth = 2;
-            bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(tipX, tipY); bctx.stroke();
-            bctx.fillStyle = e.color || '#d8dde3';
-            bctx.fillRect(tipX - 5, tipY - 4, 10, 8);
-            bctx.fillStyle = '#ffffff';
-            bctx.fillRect(tipX - 2, tipY - 2, 5, 4);
-
-        } else if (e.kind === 'spear') {
-            // rider: heavy mounted spear charge
             const p = 1 - t;
             const tipX = e.fromX + (e.toX - e.fromX) * (0.1 + 0.9 * p);
             const tipY = e.fromY + (e.toY - e.fromY) * (0.1 + 0.9 * p);
-            bctx.strokeStyle = 'rgba(255,236,190,0.35)';
-            bctx.lineWidth = 8;
+            bctx.strokeStyle = 'rgba(255,255,255,0.25)'; bctx.lineWidth = 8;
+            bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(tipX, tipY); bctx.stroke();
+            bctx.strokeStyle = '#c8a86a'; bctx.lineWidth = 4;
+            bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(tipX, tipY); bctx.stroke();
+            bctx.fillStyle = e.color || '#d8dde3';
+            bctx.beginPath(); bctx.moveTo(tipX+10,tipY); bctx.lineTo(tipX-4,tipY-5); bctx.lineTo(tipX-4,tipY+5); bctx.closePath(); bctx.fill();
+            bctx.fillStyle = '#ffffff'; bctx.fillRect(tipX-2, tipY-1, 5, 2);
+
+        } else if (e.kind === 'spear') {
+            // rider charge stab
+            const p = 1 - t;
+            const tipX = e.fromX + (e.toX - e.fromX) * (0.15 + 0.85 * p);
+            const tipY = e.fromY + (e.toY - e.fromY) * (0.15 + 0.85 * p) - Math.sin(p*Math.PI)*4;
+            bctx.strokeStyle = 'rgba(200,170,120,0.25)';
+            bctx.lineWidth = 10;
             bctx.beginPath(); bctx.moveTo(e.fromX - (e.side==='hero'?18:-18), e.fromY + 6); bctx.lineTo(tipX, tipY); bctx.stroke();
             bctx.strokeStyle = 'rgba(255,240,200,0.9)';
             bctx.lineWidth = 4;
             bctx.beginPath(); bctx.moveTo(e.fromX - (e.side==='hero'?10:-10), e.fromY + 4); bctx.lineTo(tipX, tipY); bctx.stroke();
             bctx.fillStyle = e.color || '#f0e2c0';
-            bctx.fillRect(tipX - 6, tipY - 5, 12, 10);
-            bctx.fillStyle = '#fff8d8';
-            bctx.fillRect(tipX - 3, tipY - 2, 6, 4);
+            bctx.beginPath(); bctx.moveTo(tipX+10,tipY); bctx.lineTo(tipX-6,tipY-6); bctx.lineTo(tipX-2,tipY); bctx.lineTo(tipX-6,tipY+6); bctx.closePath(); bctx.fill();
+            bctx.fillStyle = '#fff8d8'; bctx.fillRect(tipX - 3, tipY - 2, 6, 4);
             // dust
             bctx.fillStyle = 'rgba(190,160,110,' + (0.28 * t).toFixed(3) + ')';
             bctx.fillRect(e.fromX - (e.side==='hero'?26:-2), e.fromY + 22, 16, 5);
             bctx.fillRect(e.fromX - (e.side==='hero'?40:10), e.fromY + 26, 10, 3);
 
         } else if (e.kind === 'slash') {
-            // knight: arc slash with trail
             const p = 1 - t;
             const cx = e.toX - (e.side === 'hero' ? 8 : -8);
             const cy = e.toY;
-            bctx.strokeStyle = 'rgba(255,245,200,0.25)';
-            bctx.lineWidth = 8;
+            bctx.strokeStyle = 'rgba(255,245,200,0.25)'; bctx.lineWidth = 10;
             bctx.beginPath();
-            if (e.side === 'hero') bctx.arc(cx, cy, 24, -1.3 + p*0.2, 1.0 + p*0.15);
-            else bctx.arc(cx, cy, 24, Math.PI - 1.0 - p*0.15, Math.PI + 1.3 - p*0.2);
+            if (e.side === 'hero') bctx.arc(cx, cy, 26, -1.3 + p*0.2, 1.0 + p*0.15);
+            else bctx.arc(cx, cy, 26, Math.PI - 1.0 - p*0.15, Math.PI + 1.3 - p*0.2);
             bctx.stroke();
-            bctx.strokeStyle = e.color || '#ffe8a8';
-            bctx.lineWidth = 3;
+            bctx.strokeStyle = e.color || '#ffe8a8'; bctx.lineWidth = 3;
             bctx.beginPath();
             if (e.side === 'hero') bctx.arc(cx, cy, 24, -1.2 + p*0.3, 0.9 + p*0.2);
             else bctx.arc(cx, cy, 24, Math.PI - 0.9 - p*0.2, Math.PI + 1.2 - p*0.3);
             bctx.stroke();
-            // slash spark line
-            bctx.strokeStyle = '#ffffff';
-            bctx.lineWidth = 2;
+            bctx.strokeStyle = '#ffffff'; bctx.lineWidth = 2;
             bctx.beginPath();
             if (e.side === 'hero') bctx.arc(cx, cy, 20, -0.6 + p*0.2, 0.4 + p*0.1);
             else bctx.arc(cx, cy, 20, Math.PI - 0.4 - p*0.1, Math.PI + 0.6 - p*0.2);
             bctx.stroke();
 
         } else if (e.kind === 'poke') {
-            // peasant: short pitchfork poke
             const p = 1 - t;
             const tipX = e.fromX + (e.toX - e.fromX) * (0.15 + 0.85 * p);
             const tipY = e.fromY + (e.toY - e.fromY) * (0.15 + 0.85 * p);
-            bctx.strokeStyle = 'rgba(200,176,122,0.35)';
-            bctx.lineWidth = 6;
+            bctx.strokeStyle = 'rgba(200,176,122,0.35)'; bctx.lineWidth = 6;
             bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(tipX, tipY); bctx.stroke();
-            bctx.strokeStyle = '#a88952';
-            bctx.lineWidth = 3;
+            bctx.strokeStyle = '#a88952'; bctx.lineWidth = 3;
             bctx.beginPath(); bctx.moveTo(e.fromX, e.fromY); bctx.lineTo(tipX, tipY); bctx.stroke();
             bctx.fillStyle = '#d8dde3';
             bctx.fillRect(tipX - 6, tipY - 6, 3, 12); bctx.fillRect(tipX - 1, tipY - 7, 3, 14); bctx.fillRect(tipX + 4, tipY - 6, 3, 12);
@@ -2115,14 +2033,11 @@
             bctx.fillRect(tipX - 5, tipY - 6, 1, 3); bctx.fillRect(tipX, tipY - 7, 1, 3); bctx.fillRect(tipX + 5, tipY - 6, 1, 3);
 
         } else if (e.kind === 'claw') {
-            // zombie: claw marks with green poison tint
             const p = 1 - t;
             const cx = e.toX; const cy = e.toY;
-            bctx.strokeStyle = 'rgba(120,220,90,0.25)';
-            bctx.lineWidth = 5;
+            bctx.strokeStyle = 'rgba(120,220,90,0.25)'; bctx.lineWidth = 6;
             for (let i=-1;i<=1;i++) { bctx.beginPath(); bctx.moveTo(cx - 10 + i*7, cy - 14 + i*2); bctx.lineTo(cx + 8 + i*7 + p*4, cy + 12 + i*2); bctx.stroke(); }
-            bctx.strokeStyle = e.color || '#9be28a';
-            bctx.lineWidth = 2;
+            bctx.strokeStyle = e.color || '#9be28a'; bctx.lineWidth = 2;
             for (let i=-1;i<=1;i++) { bctx.beginPath(); bctx.moveTo(cx - 10 + i*7, cy - 14 + i*2); bctx.lineTo(cx + 8 + i*7 + p*4, cy + 12 + i*2); bctx.stroke(); }
             bctx.fillStyle = '#d8ffd0';
             for (let i=-1;i<=1;i++) bctx.fillRect(cx + 7 + i*7 + p*4, cy + 10 + i*2, 2, 2);
@@ -2141,7 +2056,6 @@
 
         bctx.restore();
     }
-
     function drawBattleCharacter(x, y, type, faceLeft, fighter) {
         bctx.save();
         const t = state.animTime || 0;

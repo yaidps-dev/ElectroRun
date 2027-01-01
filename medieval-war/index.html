@@ -2387,6 +2387,7 @@
             bctx.beginPath(); bctx.ellipse(x, y+4, 34, 8, 0, 0, Math.PI*2); bctx.fill();
         }
     }
+    const spriteCache = Object.create(null);
     function getSpriteCanvas(type) {
         if (spriteCache[type]) return spriteCache[type];
         const c = document.createElement('canvas');

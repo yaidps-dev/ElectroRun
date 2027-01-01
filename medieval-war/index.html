@@ -22,7 +22,7 @@
         color: var(--text);
         font-family: "Courier New", Courier, monospace;
         overflow: hidden;
-        image-rendering: pixelated;
+        image-rendering: auto;
     }
     .pixel-box {
         background: var(--panel);
@@ -168,7 +168,7 @@
         100% { transform: translateY(-4px); filter: blur(0.5px); }
     }
     .reel-inner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 100%; }
-    .reel-canvas { width: 40px; height: 40px; image-rendering: pixelated; image-rendering: crisp-edges; flex: 0 0 auto; }
+    .reel-canvas { width: 40px; height: 40px; image-rendering: auto; flex: 0 0 auto; }
     .reel-name { font-size: 9px; color: #f6e2a5; text-shadow: 1px 1px 0 #000; text-align: center; min-height: 12px; padding: 0 2px; line-height: 1.1; white-space: nowrap; overflow: hidden; max-width: 100%; }
     .slot-controls { display: flex; }
     .slot-controls button { width: 100%; }
@@ -190,7 +190,7 @@
     }
     .team-slot.active { border-color: #f0c46a; box-shadow: inset 0 0 0 2px #6a4e22, 0 0 10px rgba(240,196,106,0.15); }
     .team-slot.filled { border-color: #7a9a5a; }
-    .team-portrait { width: 40px; height: 40px; background: #2a2118; border: 2px solid #8a6a3f; image-rendering: pixelated; flex: 0 0 auto; }
+    .team-portrait { width: 40px; height: 40px; background: #2a2118; border: 2px solid #8a6a3f; image-rendering: auto; flex: 0 0 auto; }
     .team-name { font-size: 13px; color: #ffe08a; text-shadow: 1px 1px 0 #000; }
     .team-stats { font-size: 11px; color: #d8c89a; margin-top: 2px; }
     .team-stats .hp { color: #ff8f8f; }
@@ -259,19 +259,19 @@
         <div class="pixel-title" style="margin-bottom:0;">Автомат героев</div>
         <div class="slot-machine" aria-label="Слот автомат героев">
             <div class="reel-col" id="reelCol0">
-                <div class="reel-cell" id="cell-0-0"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-0-0" width="32" height="32"></canvas><div class="reel-name" id="reelName-0-0">?</div></div></div>
-                <div class="reel-cell mid" id="cell-0-1"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-0-1" width="32" height="32"></canvas><div class="reel-name" id="reelName-0-1">?</div></div></div>
-                <div class="reel-cell" id="cell-0-2"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-0-2" width="32" height="32"></canvas><div class="reel-name" id="reelName-0-2">?</div></div></div>
+                <div class="reel-cell" id="cell-0-0"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-0-0" width="128" height="128"></canvas><div class="reel-name" id="reelName-0-0">?</div></div></div>
+                <div class="reel-cell mid" id="cell-0-1"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-0-1" width="128" height="128"></canvas><div class="reel-name" id="reelName-0-1">?</div></div></div>
+                <div class="reel-cell" id="cell-0-2"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-0-2" width="128" height="128"></canvas><div class="reel-name" id="reelName-0-2">?</div></div></div>
             </div>
             <div class="reel-col" id="reelCol1">
-                <div class="reel-cell" id="cell-1-0"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-1-0" width="32" height="32"></canvas><div class="reel-name" id="reelName-1-0">?</div></div></div>
-                <div class="reel-cell mid" id="cell-1-1"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-1-1" width="32" height="32"></canvas><div class="reel-name" id="reelName-1-1">?</div></div></div>
-                <div class="reel-cell" id="cell-1-2"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-1-2" width="32" height="32"></canvas><div class="reel-name" id="reelName-1-2">?</div></div></div>
+                <div class="reel-cell" id="cell-1-0"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-1-0" width="128" height="128"></canvas><div class="reel-name" id="reelName-1-0">?</div></div></div>
+                <div class="reel-cell mid" id="cell-1-1"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-1-1" width="128" height="128"></canvas><div class="reel-name" id="reelName-1-1">?</div></div></div>
+                <div class="reel-cell" id="cell-1-2"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-1-2" width="128" height="128"></canvas><div class="reel-name" id="reelName-1-2">?</div></div></div>
             </div>
             <div class="reel-col" id="reelCol2">
-                <div class="reel-cell" id="cell-2-0"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-2-0" width="32" height="32"></canvas><div class="reel-name" id="reelName-2-0">?</div></div></div>
-                <div class="reel-cell mid" id="cell-2-1"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-2-1" width="32" height="32"></canvas><div class="reel-name" id="reelName-2-1">?</div></div></div>
-                <div class="reel-cell" id="cell-2-2"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-2-2" width="32" height="32"></canvas><div class="reel-name" id="reelName-2-2">?</div></div></div>
+                <div class="reel-cell" id="cell-2-0"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-2-0" width="128" height="128"></canvas><div class="reel-name" id="reelName-2-0">?</div></div></div>
+                <div class="reel-cell mid" id="cell-2-1"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-2-1" width="128" height="128"></canvas><div class="reel-name" id="reelName-2-1">?</div></div></div>
+                <div class="reel-cell" id="cell-2-2"><div class="reel-inner"><canvas class="reel-canvas" id="reelCanvas-2-2" width="128" height="128"></canvas><div class="reel-name" id="reelName-2-2">?</div></div></div>
             </div>
         </div>
 
@@ -279,15 +279,15 @@
         <div class="pixel-title" style="margin-bottom:0;">Твоя команда (3)</div>
         <div class="team-slots" id="teamSlots">
             <div class="team-slot active" id="teamSlot0">
-                <canvas class="team-portrait" id="teamPortrait0" width="32" height="32"></canvas>
+                <canvas class="team-portrait" id="teamPortrait0" width="128" height="128"></canvas>
                 <div class="team-info"><div class="team-empty" id="teamText0">Слот 1 — пусто</div></div>
             </div>
             <div class="team-slot" id="teamSlot1">
-                <canvas class="team-portrait" id="teamPortrait1" width="32" height="32"></canvas>
+                <canvas class="team-portrait" id="teamPortrait1" width="128" height="128"></canvas>
                 <div class="team-info"><div class="team-empty" id="teamText1">Слот 2 — пусто</div></div>
             </div>
             <div class="team-slot" id="teamSlot2">
-                <canvas class="team-portrait" id="teamPortrait2" width="32" height="32"></canvas>
+                <canvas class="team-portrait" id="teamPortrait2" width="128" height="128"></canvas>
                 <div class="team-info"><div class="team-empty" id="teamText2">Слот 3 — пусто</div></div>
             </div>
         </div>
@@ -369,19 +369,19 @@
 
         <div class="slot-machine" aria-label="Слот автомат монстров">
             <div class="reel-col" id="mReelCol0">
-                <div class="reel-cell" id="mcell-0-0"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-0-0" width="32" height="32"></canvas><div class="reel-name" id="mReelName-0-0">?</div></div></div>
-                <div class="reel-cell mid" id="mcell-0-1"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-0-1" width="32" height="32"></canvas><div class="reel-name" id="mReelName-0-1">?</div></div></div>
-                <div class="reel-cell" id="mcell-0-2"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-0-2" width="32" height="32"></canvas><div class="reel-name" id="mReelName-0-2">?</div></div></div>
+                <div class="reel-cell" id="mcell-0-0"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-0-0" width="128" height="128"></canvas><div class="reel-name" id="mReelName-0-0">?</div></div></div>
+                <div class="reel-cell mid" id="mcell-0-1"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-0-1" width="128" height="128"></canvas><div class="reel-name" id="mReelName-0-1">?</div></div></div>
+                <div class="reel-cell" id="mcell-0-2"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-0-2" width="128" height="128"></canvas><div class="reel-name" id="mReelName-0-2">?</div></div></div>
             </div>
             <div class="reel-col" id="mReelCol1">
-                <div class="reel-cell" id="mcell-1-0"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-1-0" width="32" height="32"></canvas><div class="reel-name" id="mReelName-1-0">?</div></div></div>
-                <div class="reel-cell mid" id="mcell-1-1"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-1-1" width="32" height="32"></canvas><div class="reel-name" id="mReelName-1-1">?</div></div></div>
-                <div class="reel-cell" id="mcell-1-2"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-1-2" width="32" height="32"></canvas><div class="reel-name" id="mReelName-1-2">?</div></div></div>
+                <div class="reel-cell" id="mcell-1-0"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-1-0" width="128" height="128"></canvas><div class="reel-name" id="mReelName-1-0">?</div></div></div>
+                <div class="reel-cell mid" id="mcell-1-1"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-1-1" width="128" height="128"></canvas><div class="reel-name" id="mReelName-1-1">?</div></div></div>
+                <div class="reel-cell" id="mcell-1-2"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-1-2" width="128" height="128"></canvas><div class="reel-name" id="mReelName-1-2">?</div></div></div>
             </div>
             <div class="reel-col" id="mReelCol2">
-                <div class="reel-cell" id="mcell-2-0"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-2-0" width="32" height="32"></canvas><div class="reel-name" id="mReelName-2-0">?</div></div></div>
-                <div class="reel-cell mid" id="mcell-2-1"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-2-1" width="32" height="32"></canvas><div class="reel-name" id="mReelName-2-1">?</div></div></div>
-                <div class="reel-cell" id="mcell-2-2"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-2-2" width="32" height="32"></canvas><div class="reel-name" id="mReelName-2-2">?</div></div></div>
+                <div class="reel-cell" id="mcell-2-0"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-2-0" width="128" height="128"></canvas><div class="reel-name" id="mReelName-2-0">?</div></div></div>
+                <div class="reel-cell mid" id="mcell-2-1"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-2-1" width="128" height="128"></canvas><div class="reel-name" id="mReelName-2-1">?</div></div></div>
+                <div class="reel-cell" id="mcell-2-2"><div class="reel-inner"><canvas class="reel-canvas" id="mReelCanvas-2-2" width="128" height="128"></canvas><div class="reel-name" id="mReelName-2-2">?</div></div></div>
             </div>
         </div>
 
@@ -389,15 +389,15 @@
         <div class="pixel-title" style="margin-bottom:0;">Отряд врага (3)</div>
         <div class="team-slots" id="enemySlots">
             <div class="team-slot" id="enemySlot0">
-                <canvas class="team-portrait" id="enemyPortrait0" width="32" height="32"></canvas>
+                <canvas class="team-portrait" id="enemyPortrait0" width="128" height="128"></canvas>
                 <div class="team-info"><div class="team-empty" id="enemyText0">Слот 1 — пусто</div></div>
             </div>
             <div class="team-slot" id="enemySlot1">
-                <canvas class="team-portrait" id="enemyPortrait1" width="32" height="32"></canvas>
+                <canvas class="team-portrait" id="enemyPortrait1" width="128" height="128"></canvas>
                 <div class="team-info"><div class="team-empty" id="enemyText1">Слот 2 — пусто</div></div>
             </div>
             <div class="team-slot" id="enemySlot2">
-                <canvas class="team-portrait" id="enemyPortrait2" width="32" height="32"></canvas>
+                <canvas class="team-portrait" id="enemyPortrait2" width="128" height="128"></canvas>
                 <div class="team-info"><div class="team-empty" id="enemyText2">Слот 3 — пусто</div></div>
             </div>
         </div>
@@ -553,394 +553,415 @@
     function clearCanvas(ctx, w, h) { ctx.clearRect(0, 0, w, h); }
     function rect(ctx, x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); }
 
+    // -------------------------------------------------------------
+    // VECTOR CREATURE RENDERER (smooth paths, no pixel sprites)
+    // Local coordinates: center x = 0, feet y = 0, height ~ 46 units
+    // -------------------------------------------------------------
+    const VCOL = { outline: '#1c140f' };
+    function vPath(ctx, pts, fill, stroke, lw) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke !== false) { ctx.strokeStyle = stroke || VCOL.outline; ctx.lineWidth = lw == null ? 0.9 : lw; ctx.stroke(); }
+    }
+    function vEllipse(ctx, x, y, rx, ry, fill, stroke, lw, rot) {
+        ctx.beginPath();
+        ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot || 0, 0, Math.PI * 2);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke !== false) { ctx.strokeStyle = stroke || VCOL.outline; ctx.lineWidth = lw == null ? 0.9 : lw; ctx.stroke(); }
+    }
+    function vRound(ctx, x, y, w, h, r, fill, stroke, lw) {
+        r = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke !== false) { ctx.strokeStyle = stroke || VCOL.outline; ctx.lineWidth = lw == null ? 0.9 : lw; ctx.stroke(); }
+    }
+    function vLine(ctx, x1, y1, x2, y2, color, lw) {
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+        ctx.strokeStyle = color; ctx.lineWidth = lw || 1; ctx.stroke();
+    }
+    function vGrad(ctx, x0, y0, x1, y1, a, b) {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, a); g.addColorStop(1, b);
+        return g;
+    }
+    function vBlade(ctx, len, wide, color) {
+        vPath(ctx, [[-wide, 0], [-wide * 0.65, -len * 0.75], [0, -len], [wide * 0.65, -len * 0.75], [wide, 0]],
+            vGrad(ctx, -wide, -len, wide, 0, '#ffffff', color || '#9aa7b4'), '#3a424c', 0.7);
+        vLine(ctx, 0, -len + 2, 0, -2, 'rgba(255,255,255,0.75)', 0.6);
+    }
+    function vSpear(ctx, len, tipColor) {
+        vLine(ctx, 0, 3, 0, -len + 5, '#6e4c2b', 2.0);
+        vLine(ctx, -0.5, 3, -0.5, -len + 5, 'rgba(220,180,120,0.55)', 0.6);
+        vPath(ctx, [[0, -len], [-2.4, -len + 6], [0, -len + 4], [2.4, -len + 6]],
+            tipColor || vGrad(ctx, -2, -len, 2, -len + 6, '#ffffff', '#8f9aa6'), '#434b55', 0.6);
+    }
+    function vBow(ctx, color, stringColor) {
+        ctx.beginPath(); ctx.moveTo(0, -12); ctx.bezierCurveTo(7, -8, 7, 8, 0, 12);
+        ctx.strokeStyle = color || '#7a4e28'; ctx.lineWidth = 2.2; ctx.stroke();
+        vLine(ctx, 0, -12, 0, 12, stringColor || '#e6dcc4', 0.7);
+        vLine(ctx, -7, 0, 5, 0, '#b99a62', 1.1);
+        vPath(ctx, [[6, 0], [3, -1.6], [3, 1.6]], '#eef3f8', '#6a7078', 0.5);
+    }
+    function vStaff(ctx, len, gemColor, skull) {
+        vLine(ctx, 0, 3, 0, -len + 4, '#5c3c23', 2.2);
+        vLine(ctx, -0.5, 3, -0.5, -len + 4, 'rgba(210,160,105,0.5)', 0.6);
+        if (skull) {
+            vEllipse(ctx, 0, -len + 1, 3.2, 2.8, '#e6e0d0', '#4a423a', 0.7);
+            vEllipse(ctx, -1.2, -len + 0.5, 0.8, 0.9, '#24201c', false);
+            vEllipse(ctx, 1.2, -len + 0.5, 0.8, 0.9, '#24201c', false);
+            vRound(ctx, -1.5, -len + 2.4, 3, 1.2, 0.4, '#d8d2c2', '#4a423a', 0.5);
+            const gg = ctx.createRadialGradient(0, -len + 3, 0.4, 0, -len + 3, 6);
+            gg.addColorStop(0, 'rgba(140,255,140,0.55)'); gg.addColorStop(1, 'rgba(140,255,140,0)');
+            ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -len + 3, 6, 0, Math.PI * 2); ctx.fill();
+        } else {
+            const gg = ctx.createRadialGradient(0, -len, 0.5, 0, -len, 8);
+            gg.addColorStop(0, gemColor || 'rgba(130,220,255,0.8)'); gg.addColorStop(1, 'rgba(130,220,255,0)');
+            ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -len, 8, 0, Math.PI * 2); ctx.fill();
+            vPath(ctx, [[0, -len - 4], [-3, -len], [0, -len + 4], [3, -len]], gemColor || '#9be4ff', '#d8f4ff', 0.7);
+        }
+    }
+
+    function drawVectorCreature(ctx, type, opts) {
+        opts = opts || {};
+        const phase = opts.phase || 0;
+        const swing = opts.attack ? Math.sin(opts.attack * Math.PI) : 0;
+        const hurt = opts.hurt || 0;
+        const dead = !!opts.dead;
+        const flash = !!opts.flash;
+        const t = phase;
+
+        ctx.save();
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        if (dead) ctx.globalAlpha = 0.42;
+        if (opts.lean) ctx.transform(1, 0, opts.lean, 1, 0, 0);
+        if (hurt > 0) ctx.translate(-hurt * 1.5, 0);
+
+        const skin = flash ? '#fff0d8' : '#f0c79c';
+        const skinS = flash ? '#ffd8b8' : '#d3a478';
+        const steel = vGrad(ctx, -6, -40, 8, -10, '#eef4fa', '#8f9aa6');
+        const steelD = '#7d8793';
+        const gold = '#e6c26a';
+
+        const C = {
+            peasant:  { head:'straw', cloth:'#a38b5d', clothD:'#7b6643', pants:'#6c5c44', boot:'#5b3f26', skin, skinS, hat:'#c89b58' },
+            mage:     { head:'wizard', cloth:'#5644b8', clothD:'#34277d', pants:'#3a2c8a', boot:'#332454', skin, skinS, trim:gold },
+            knight:   { head:'knight', cloth:'#aeb8c4', clothD:'#6e7884', pants:'#8c96a2', boot:'#5f6872', skin, skinS },
+            rider:    { head:'leather', cloth:'#916d4c', clothD:'#5c422d', pants:'#6f5239', boot:'#4a3320', skin, skinS, cape:'#8a3f2c' },
+            spearman: { head:'kettle', cloth:'#7ea268', clothD:'#547045', pants:'#6a5b43', boot:'#5a4029', skin, skinS },
+            crossbow: { head:'hood', cloth:'#8d6948', clothD:'#5e442e', pants:'#5f4a36', boot:'#5c4028', skin, skinS },
+            archer:   { head:'hoodGreen', cloth:'#709957', clothD:'#4b6c3a', pants:'#60533c', boot:'#5b422a', skin, skinS },
+            zombie:   { head:'zombie', cloth:'#738466', clothD:'#4f5f48', pants:'#565647', boot:'#46362a', skin:'#94a77f', skinS:'#6f8260', undead:true },
+            skeleton: { head:'skull', cloth:'none', clothD:'none', pants:'none', boot:'#b8b2a4', skin:'#e4ded0', skinS:'#c5bfb1', undead:true, bony:true },
+            big_zombie:{head:'bigZombie', cloth:'#6e8460', clothD:'#4b5e43', pants:'#545446', boot:'#43352a', skin:'#92a97d', skinS:'#6e8360', undead:true, bulk:1.32 },
+            skeleton_archer:{head:'skullBlue', cloth:'none', clothD:'none', pants:'none', boot:'#b8b2a4', skin:'#e4ded0', skinS:'#c5bfb1', undead:true, bony:true },
+            necromancer:{head:'darkHood', cloth:'#4a365c', clothD:'#2a1c36', pants:'#31223d', boot:'#261b2e', skin:'#e8d4bf', skinS:'#bca694', undead:false },
+            ghoul:    { head:'ghoul', cloth:'#6d7e5d', clothD:'#4a5840', pants:'#545446', boot:'#464036', skin:'#93a57c', skinS:'#6c7d5a', undead:true, hunch:2.5 },
+            headless_rider:{ head:'none', cloth:'#5b4a46', clothD:'#3b2d2b', pants:'#4a3a36', boot:'#332624', skin:'#8a7a74', skinS:'#6b5c56', undead:true, cape:'#5a2f3a' },
+        };
+        const c = C[type] || C.peasant;
+        const bulk = c.bulk || 1;
+        const hunch = c.hunch || 0;
+        const isMounted = type === 'rider' || type === 'headless_rider';
+        const isRanged = ['archer','skeleton_archer','crossbow','mage','necromancer'].indexOf(type) >= 0;
+
+        // ---- HORSE (for mounted units) ----
+        if (isMounted) {
+            const dark = type === 'headless_rider';
+            const coat = dark ? '#3b2c2a' : '#8a5938';
+            const coatD = dark ? '#241a19' : '#5b3a24';
+            const coatL = dark ? '#55413e' : '#a36e47';
+            const stride = swing * 3;
+            // tail
+            ctx.beginPath(); ctx.moveTo(-12, -20); ctx.quadraticCurveTo(-19, -16 + Math.sin(t*3)*1.5, -18, -8);
+            ctx.strokeStyle = coatD; ctx.lineWidth = 3.2; ctx.stroke();
+            // far legs
+            vPath(ctx, [[-9,-12],[-6,-12],[-7+stride,0],[-10+stride,0]], coatD);
+            vPath(ctx, [[6,-12],[9,-12],[8-stride,0],[5-stride,0]], coatD);
+            // body
+            vEllipse(ctx, 0, -17, 14, 6.8, vGrad(ctx, 0, -24, 0, -10, coatL, coatD));
+            // neck + head
+            vPath(ctx, [[9,-21],[13,-28],[17,-30],[20,-28],[18,-23],[14,-19]], vGrad(ctx, 10, -30, 18, -18, coatL, coat));
+            vEllipse(ctx, 18.5, -27.5, 3.6, 2.1, coat, '#1c140f', 0.8, -0.25);
+            vEllipse(ctx, 17.5, -28.2, 0.7, 0.7, dark ? '#e0a85a' : '#1c140f', false);
+            vPath(ctx, [[14,-30],[15,-33],[16.5,-30]], coatD, false); // ear
+            vLine(ctx, 20, -26, 21.5, -25, coatD, 0.7); // nostril
+            // mane
+            ctx.beginPath(); ctx.moveTo(10,-22); ctx.quadraticCurveTo(14,-30,16,-31);
+            ctx.strokeStyle = coatD; ctx.lineWidth = 2; ctx.stroke();
+            // near legs
+            vPath(ctx, [[-7,-12],[-4,-12],[-5-stride,0],[-8-stride,0]], coat);
+            vPath(ctx, [[8,-12],[11,-12],[10+stride,0],[7+stride,0]], coat);
+            vRound(ctx, -8-stride, -1.5, 4.5, 2, 0.6, coatD, false);
+            vRound(ctx, 7+stride, -1.5, 4.5, 2, 0.6, coatD, false);
+            // saddle & caparison
+            vPath(ctx, [[-7,-21],[5,-21],[6,-14],[-8,-14]], dark ? '#5b3436' : '#7a4a30');
+            vEllipse(ctx, -1, -22, 6.5, 2.3, dark ? '#5a383c' : '#5a3a24');
+            vLine(ctx, -8, -15, 6, -15, dark ? '#8a5a5c' : '#b88a4a', 1.1);
+        }
+
+        // ---- HUMANOID PARTS ----
+        const baseY = isMounted ? -21 : 0;
+        const legH = isMounted ? 7 : 11;
+        const torsoY = baseY - legH - 11;
+        const headY = torsoY - 6;
+        const shY = torsoY + 2.5;
+        const sway = Math.sin(t * 2 + (opts.x || 0) * 0.07) * 0.5;
+
+        // cape / cloak behind
+        if (c.cape) {
+            const capeWave = Math.sin(t * 3) * 1.8 - swing * 2;
+            vPath(ctx, [[-6*bulk, shY], [5*bulk, shY], [8*bulk + capeWave, baseY - 1], [-9*bulk + capeWave*0.6, baseY - 2]],
+                vGrad(ctx, -8, shY, 8, baseY, c.cape, '#3d2020'));
+        }
+
+        // legs
+        if (!isMounted) {
+            const leftX = -4.2 * bulk, rightX = 4.2 * bulk;
+            if (c.bony) {
+                vLine(ctx, leftX, baseY - legH, leftX - 0.5, baseY - 1.5, c.skin, 2.2);
+                vLine(ctx, rightX, baseY - legH, rightX + 0.5, baseY - 1.5, c.skinS, 2.2);
+                vEllipse(ctx, leftX - 1, baseY - 1, 3, 1.4, c.boot);
+                vEllipse(ctx, rightX + 1, baseY - 1, 3, 1.4, c.boot);
+            } else {
+                vPath(ctx, [[leftX - 2.4, baseY - legH], [leftX + 2.2, baseY - legH], [leftX + 1.8, baseY - 2], [leftX - 2.6, baseY - 2]], c.pants);
+                vPath(ctx, [[rightX - 2.2, baseY - legH], [rightX + 2.4, baseY - legH], [rightX + 2.6, baseY - 2], [rightX - 1.8, baseY - 2]], c.pantsD || c.pants);
+                vEllipse(ctx, leftX - 0.5, baseY - 1.3, 3.3, 1.6, c.boot);
+                vEllipse(ctx, rightX + 0.8, baseY - 1.3, 3.3, 1.6, c.boot);
+            }
+        } else if (c.bony) {
+            // skeletal rider legs
+            vLine(ctx, -4, baseY - 4, -5, baseY + 2, c.skin, 2);
+            vLine(ctx, 4, baseY - 4, 5, baseY + 2, c.skinS, 2);
+        }
+
+        // back arm
+        const backAng = isRanged ? -0.35 - swing * 0.15 : 0.25 + swing * 0.5;
+        ctx.save();
+        ctx.translate(-6 * bulk, shY);
+        ctx.rotate(backAng);
+        if (c.bony) vLine(ctx, 0, 0, -1, 8, c.skinS, 1.8);
+        else vRound(ctx, -2, 0, 3.6, 8.5, 1.6, c.clothD);
+        ctx.restore();
+
+        // torso
+        if (c.cloth !== 'none') {
+            const tw = 10 * bulk;
+            vPath(ctx, [[-tw, shY - 1], [tw, shY - 1], [tw * 0.92, baseY - legH + 1], [-tw * 0.92, baseY - legH + 1]],
+                vGrad(ctx, -tw, torsoY, tw, baseY - legH, c.cloth, c.clothD));
+            vPath(ctx, [[-tw, shY - 1], [-tw * 0.55, shY - 1], [-tw * 0.5, baseY - legH + 1], [-tw * 0.9, baseY - legH + 1]],
+                'rgba(0,0,0,0.13)', false);
+            if (type === 'mage' || type === 'necromancer' || type === 'peasant' || type === 'crossbow') {
+                vLine(ctx, -1, shY + 2, -1, baseY - legH, c.trim || '#c8ad72', 1.2);
+                vRound(ctx, -tw * 0.9, baseY - legH - 2, tw * 1.8, 2.2, 0.8, '#5a3e26');
+                vRound(ctx, -1.4, baseY - legH - 2.2, 2.8, 2.6, 0.5, gold);
+            }
+        } else {
+            // ribcage & spine
+            vLine(ctx, 0, shY - 1, 0, baseY - legH, c.skin, 2.4);
+            for (let i = 0; i < 4; i++) {
+                const ry = shY + 1.6 + i * 2.3;
+                vPath(ctx, [[-6.5 + i*0.3, ry], [6.5 - i*0.3, ry], [5.5 - i*0.3, ry + 1.3], [-5.5 + i*0.3, ry + 1.3]],
+                    c.skin, '#9a9385', 0.5);
+            }
+            vEllipse(ctx, 0, baseY - legH + 1, 4.2, 2.2, c.skinS);
+        }
+        // shoulder pads
+        if (type === 'knight' || type === 'headless_rider') {
+            vEllipse(ctx, -6.5 * bulk, shY, 3.4, 2.6, steel, '#49515b', 0.8);
+            vEllipse(ctx, 6.5 * bulk, shY, 3.4, 2.6, steel, '#49515b', 0.8);
+        }
+
+        // head / helmet
+        if (c.head !== 'none') {
+            ctx.save();
+            ctx.translate(0, headY + hunch * 0.4);
+            if (c.bony || c.head === 'skull' || c.head === 'skullBlue') {
+                vEllipse(ctx, 0, -1.5, 5.2, 5.2, c.skin);
+                vRound(ctx, -3.3, 1.8, 6.6, 3, 1, c.skinS);
+                const eye = c.head === 'skullBlue' ? '#7ad4ff' : '#1c1714';
+                vEllipse(ctx, -1.9, -1.8, 1.3, 1.5, eye, false);
+                vEllipse(ctx, 1.9, -1.8, 1.3, 1.5, eye, false);
+                vPath(ctx, [[0, 0.4], [-1, 2], [1, 2]], '#8a8378', false);
+                for (let i = -2; i <= 2; i++) vLine(ctx, i * 1.2, 3, i * 1.2, 4.6, '#a8a193', 0.6);
+                if (c.head === 'skullBlue') {
+                    vPath(ctx, [[-6, -5], [-8, -1], [-5, 0]], '#5d584e');
+                    vPath(ctx, [[6, -5], [8, -1], [5, 0]], '#5d584e');
+                }
+            } else {
+                // face
+                vEllipse(ctx, 0, -1, 5, 5.4, vGrad(ctx, -4, -6, 4, 4, c.skin, c.skinS));
+                const eyeY = -1.5;
+                const zombie = type === 'zombie' || type === 'big_zombie' || type === 'ghoul';
+                if (zombie) {
+                    vEllipse(ctx, -1.8, eyeY, 1.2, 1.1, type === 'ghoul' ? '#e8d050' : '#d8d28a', false);
+                    vEllipse(ctx, 1.8, eyeY, 1.2, 1.1, type === 'ghoul' ? '#e8d050' : '#d8d28a', false);
+                    vEllipse(ctx, -1.8, eyeY, 0.45, 0.6, '#2a2a18', false);
+                    vEllipse(ctx, 1.8, eyeY, 0.45, 0.6, '#2a2a18', false);
+                    vPath(ctx, [[-2.8, 2.4], [2.8, 2.4], [2.2, 3.3], [-2.2, 3.3]], '#55463f');
+                    vLine(ctx, -1.6, 2.4, -1.6, 3.3, '#ded9c2', 0.6);
+                    vLine(ctx, 1.4, 2.4, 1.4, 3.3, '#ded9c2', 0.6);
+                } else {
+                    vEllipse(ctx, -1.8, eyeY, 0.65, 0.85, '#2a2118', false);
+                    vEllipse(ctx, 1.8, eyeY, 0.65, 0.85, '#2a2118', false);
+                    if (type === 'necromancer') {
+                        vEllipse(ctx, -1.8, eyeY, 0.9, 0.5, '#9b6bff', false);
+                        vEllipse(ctx, 1.8, eyeY, 0.9, 0.5, '#9b6bff', false);
+                    }
+                    vPath(ctx, [[-2.2, 2.4], [0, 2.8], [2.2, 2.4]], '#a56f58', false, 0.6);
+                }
+                // neck
+                vRound(ctx, -1.6, 3.6, 3.2, 2.5, 0.8, c.skinS, false);
+            }
+            // headgear
+            if (c.head === 'straw') {
+                vPath(ctx, [[-8, -4], [0, -9], [8, -4]], '#c99c58', '#6b4a26', 0.8);
+                vEllipse(ctx, 0, -4, 9, 2.2, '#b88948', '#6b4a26', 0.8);
+                vRound(ctx, -5.5, -5.8, 11, 2.4, 0.8, '#d8ad66', '#6b4a26', 0.7);
+                vLine(ctx, -4, -5.2, 4, -5.2, '#8a5a32', 0.8);
+            } else if (c.head === 'wizard') {
+                vEllipse(ctx, 0, -4.6, 8.5, 2, '#3d2f96', '#1e174d', 0.8);
+                vPath(ctx, [[-5.5, -5], [3.5, -18], [5.5, -5]], vGrad(ctx, -5, -18, 5, -5, '#6b58dc', '#3d2f96'));
+                vPath(ctx, [[-5.5, -5], [3.5, -18], [0, -5]], 'rgba(255,255,255,0.12)', false);
+                vRound(ctx, -6, -7, 12, 2.4, 0.8, gold, '#6a4e22', 0.6);
+                vEllipse(ctx, 0, -11, 1.1, 1.1, '#9be4ff', false);
+                vPath(ctx, [[-4, 3], [0, 9], [4, 3]], '#d6d0e0', '#968f9c', 0.6); // beard
+            } else if (c.head === 'knight') {
+                vPath(ctx, [[-5.6, -4.5], [0, -7.5], [5.6, -4.5], [5.6, 2.5], [0, 4.2], [-5.6, 2.5]], steel);
+                vRound(ctx, -4.5, -2.2, 9, 1.5, 0.5, '#20252b', false);
+                vEllipse(ctx, -2, -1.4, 0.7, 0.5, '#b8e0ff', false);
+                vEllipse(ctx, 2, -1.4, 0.7, 0.5, '#b8e0ff', false);
+                vPath(ctx, [[-1, -7], [0, -11], [1, -7]], '#c84a3c', false); // crest
+            } else if (c.head === 'kettle') {
+                vPath(ctx, [[-6, -3.5], [-3.5, -7], [3.5, -7], [6, -3.5], [6.5, -1], [-6.5, -1]], steel);
+                vRound(ctx, -6.8, -2, 13.6, 1.6, 0.6, steelD);
+            } else if (c.head === 'leather') {
+                vPath(ctx, [[-5.8, -3], [-4, -7], [4, -7], [5.8, -3]], '#6f4e30', '#3f2a18', 0.8);
+                vRound(ctx, -6, -4, 12, 1.8, 0.6, '#8b613d');
+            } else if (c.head === 'hood' || c.head === 'hoodGreen' || c.head === 'darkHood') {
+                const hc = c.head === 'darkHood' ? '#3a2848' : (c.head === 'hoodGreen' ? '#4f7a4a' : '#6a4a2e');
+                const hl = c.head === 'darkHood' ? '#5a4070' : (c.head === 'hoodGreen' ? '#79aa62' : '#8b6542');
+                vPath(ctx, [[-6.5, 4], [-7, -4], [0, -8.5], [7, -4], [6.5, 4], [4, 2], [4, -2], [-4, -2], [-4, 2]],
+                    vGrad(ctx, -7, -8, 7, 4, hl, hc));
+                if (c.head === 'darkHood') vRound(ctx, -4.5, -6, 9, 1.2, 0.4, '#8a6ab0', false);
+            } else if (c.head === 'zombie' || c.head === 'bigZombie') {
+                vPath(ctx, [[-5.5, -4], [-2, -6.5], [2, -6.2], [5.5, -4], [4, -2], [-4, -2]], '#5c6c4d');
+                vEllipse(ctx, -3, -4, 2, 1.2, '#71815e', false);
+                vEllipse(ctx, 3, -3.5, 2, 1.1, '#4f5f44', false);
+            } else if (c.head === 'ghoul') {
+                vPath(ctx, [[-5.5, -3.5], [-1, -6], [4, -5], [5.5, -3], [3, -2], [-4, -2]], '#5c6b4c');
+            }
+            ctx.restore();
+        }
+
+        // front arm + weapon (animated)
+        ctx.save();
+        ctx.translate(6 * bulk, shY);
+        let armAng = isRanged ? -0.7 - swing * 0.25 : -0.35 + swing * 1.15;
+        if (type === 'mage' || type === 'necromancer') armAng = -0.25 - swing * 0.65;
+        if (type === 'zombie' || type === 'big_zombie' || type === 'ghoul') armAng = -0.9 + swing * 0.35;
+        ctx.rotate(armAng);
+        if (c.bony) vLine(ctx, 0, 0, 2, 9, c.skin, 1.9);
+        else {
+            vRound(ctx, -1.6, 0, 3.6, 8.5, 1.6, c.cloth === 'none' ? c.skin : c.cloth);
+            vEllipse(ctx, 0.2, 9, 1.9, 1.6, c.skinS);
+        }
+        // weapon anchored at hand
+        ctx.save();
+        ctx.translate(0.2, 9);
+        ctx.rotate(-armAng + (isRanged ? 0 : (swing * 0.7)));
+        if (type === 'peasant') {
+            vLine(ctx, 0, 8, 0, -18, '#7a5230', 1.8);
+            vLine(ctx, -3.2, -16, 3.2, -16, '#aeb8c2', 1.3);
+            vLine(ctx, -3.2, -16, -3.2, -20, '#d8e0e8', 1.1);
+            vLine(ctx, 0, -16, 0, -21, '#eef4fa', 1.1);
+            vLine(ctx, 3.2, -16, 3.2, -20, '#d8e0e8', 1.1);
+        } else if (type === 'mage' || type === 'necromancer') {
+            vStaff(ctx, 21, type === 'mage' ? 'rgba(130,220,255,0.85)' : 'rgba(170,110,255,0.85)', type === 'necromancer');
+        } else if (type === 'knight' || type === 'skeleton') {
+            vRound(ctx, -3.5, -1, 7, 1.8, 0.6, gold, '#6b4e22', 0.6);
+            vRound(ctx, -0.9, 0, 1.8, 4, 0.5, '#5a3c22', false);
+            vBlade(ctx, 20, 1.8, type === 'skeleton' ? '#b8c2cc' : '#9aa7b4');
+        } else if (type === 'spearman' || type === 'rider' || type === 'headless_rider') {
+            vSpear(ctx, 28, type === 'headless_rider' ? '#c8d2dc' : '#eef4fa');
+            if (isMounted) ctx.rotate(-0.15);
+        } else if (type === 'archer' || type === 'skeleton_archer') {
+            ctx.rotate(-0.15);
+            vBow(ctx, type === 'skeleton_archer' ? '#8a6a42' : '#7a4e28');
+        } else if (type === 'crossbow') {
+            vLine(ctx, 0, 3, 0, -12, '#6a4526', 2.2);
+            vPath(ctx, [[-8, -10], [8, -10], [8, -8.5], [-8, -8.5]], '#aeb8c2', '#434b55', 0.6);
+            vLine(ctx, -7, -10, 0, -12, '#7a5230', 1);
+            vLine(ctx, 7, -10, 0, -12, '#7a5230', 1);
+            vLine(ctx, 0, -12, 10, -12, '#d8c48a', 1);
+        } else if (type === 'zombie' || type === 'big_zombie' || type === 'ghoul') {
+            // clawed hand
+            vLine(ctx, -2, 0, -3.5, 3, c.skinS, 1);
+            vLine(ctx, 0, 0, 0, 3.5, c.skinS, 1);
+            vLine(ctx, 2, 0, 3.5, 3, c.skinS, 1);
+        }
+        ctx.restore();
+        ctx.restore();
+
+        // shield (left arm, for knight / spearman)
+        if (type === 'knight' || type === 'spearman') {
+            ctx.save();
+            ctx.translate(-8 * bulk, shY + 7);
+            ctx.rotate(swing * 0.25);
+            if (type === 'knight') {
+                vPath(ctx, [[-5, -7], [5, -7], [5, 3], [0, 9], [-5, 3]], vGrad(ctx, -5, -7, 5, 9, '#c84a40', '#7a2420'), '#5a3e26', 1.1);
+                vLine(ctx, 0, -5, 0, 6, gold, 1.3);
+                vLine(ctx, -3.5, 0, 3.5, 0, gold, 1.3);
+            } else {
+                vEllipse(ctx, 0, 0, 5, 7, vGrad(ctx, -5, -7, 5, 7, '#a87c4c', '#6e4c2b'), '#4a3320', 1);
+                vEllipse(ctx, 0, 0, 1.6, 1.6, '#c8a460', '#5a3e26', 0.6);
+            }
+            ctx.restore();
+        }
+        // quiver for archers
+        if (type === 'archer' || type === 'skeleton_archer') {
+            ctx.save(); ctx.translate(-8, shY + 3); ctx.rotate(0.3);
+            vRound(ctx, -2, -2, 4, 10, 1, '#6a4a2e');
+            vLine(ctx, -1, -4, -1, -8, '#d8d0c0', 0.9);
+            vLine(ctx, 1, -4, 1, -8.5, '#d8d0c0', 0.9);
+            ctx.restore();
+        }
+
+        // flash / glow overlay for active hits
+        if (flash && !dead) {
+            ctx.save();
+            ctx.globalAlpha = 0.35;
+            ctx.globalCompositeOperation = 'lighter';
+            vEllipse(ctx, 0, -24, 12, 20, '#ffe6a0', false);
+            ctx.restore();
+        }
+        ctx.restore();
+    }
+
     function drawCharacter(canvas, ctx, type) {
         const w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
-        ctx.imageSmoothingEnabled = false;
+        ctx.imageSmoothingEnabled = true;
         if (!type) return;
-        const p = (x, y, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); };
-        const Rr = (x, y, rw, rh, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, rw, rh); };
-        const OL = '#1a120d';
-        const skin = '#f2cda2', skinS='#d9a97a', skinD='#b8835a';
-        const wood = '#8a5a32', woodD='#5a3a1f', steel='#cfd7df', steelD='#8f98a3', steelL='#eef4f8';
-        const gold='#e8c86a', goldD='#b8923a';
-
-        // shadow
-        Rr(10, 30, 12, 1, 'rgba(0,0,0,0.22)');
-
-        if (type === 'peasant') {
-            // straw hat
-            Rr(10,4,12,1,'#8a6234'); Rr(9,5,14,1,'#a0743f'); Rr(8,6,16,1,'#b8894a');
-            Rr(10,6,12,2,'#c89a58'); Rr(11,8,10,1,'#b8894a');
-            Rr(11,5,3,1,'#d8b06a');
-            // head
-            Rr(12,9,8,5,skin); Rr(12,13,8,1,skinS);
-            Rr(12,9,1,4,skinS); Rr(19,9,1,4,skinD);
-            p(14,10,'#2b2118'); p(17,10,'#2b2118'); p(14,11,'#6a4a2a'); p(17,11,'#6a4a2a');
-            p(16,11,skinD); p(15,12,'#b07a5a'); p(16,12,skinD);
-            Rr(14,13,4,1,'#8a5a48');
-            // shirt
-            Rr(11,15,10,7,'#8f7a54'); Rr(12,15,8,1,'#a68d63');
-            Rr(10,16,12,5,'#9b865f'); Rr(10,17,2,4,'#7f6a49'); Rr(20,17,2,4,'#756044');
-            Rr(14,16,4,5,'#7f6a49'); // lacing
-            p(15,17,'#c8b080'); p(15,19,'#c8b080');
-            // belt
-            Rr(10,21,12,2,'#6a4a2e'); Rr(15,21,2,2,'#b8a05a');
-            // arms
-            Rr(8,17,2,4,skinS); Rr(22,17,2,4,skinD);
-            Rr(8,20,2,2,'#7a6648'); Rr(22,20,2,2,'#6a5840');
-            // pitchfork
-            Rr(24,8,1,20,wood); Rr(24,7,1,2,woodD);
-            Rr(22,6,5,1,steelD); Rr(22,5,1,2,steel); Rr(24,4,1,3,steelL); Rr(26,5,1,2,steel);
-            // pants/boots
-            Rr(12,23,3,5,'#6a5a42'); Rr(17,23,3,5,'#5f513b');
-            Rr(13,24,1,3,'#7a6a52');
-            Rr(11,27,4,3,'#5a3f28'); Rr(17,27,4,3,'#4f3622');
-            Rr(11,29,4,1,'#3f2b1a');
-
-        } else if (type === 'mage') {
-            // hat
-            Rr(14,2,4,1,'#5a49c8'); Rr(13,3,6,2,'#4b3eb0'); Rr(12,5,8,2,'#3f3498');
-            Rr(11,7,10,2,'#4b3eb0'); Rr(10,8,12,1,'#3f3498');
-            Rr(15,4,1,3,gold); Rr(13,6,1,1,'#8fd8ff');
-            // face
-            Rr(12,9,8,5,skin); Rr(12,13,8,1,skinS);
-            p(14,10,'#2c2a40'); p(17,10,'#2c2a40'); p(14,11,'#7a6ad8'); p(17,11,'#7a6ad8');
-            p(16,11,skinD); Rr(14,12,4,1,'#8a6070');
-            Rr(12,13,2,3,'#8a7a90'); Rr(18,13,2,3,'#7a6a80'); Rr(13,14,6,1,'#9a8aa0'); // beard
-            // robe
-            Rr(10,15,12,11,'#4a3aa8'); Rr(9,17,14,9,'#5a48c0');
-            Rr(11,15,3,10,'#3b2d8a'); Rr(18,15,3,10,'#35287e');
-            Rr(14,16,4,8,'#6a58d8');
-            Rr(12,23,8,1,goldD); Rr(14,19,4,1,goldD); Rr(15,18,2,3,gold);
-            // sleeves/arms
-            Rr(8,17,2,5,'#4a3aa8'); Rr(22,17,2,5,'#3b2d8a');
-            Rr(8,21,2,2,skinS); Rr(22,21,2,2,skinS);
-            // staff
-            Rr(24,6,1,22,wood); Rr(24,5,1,2,woodD);
-            Rr(23,3,3,3,'#7fd8ff'); Rr(22,4,5,1,'#a8ecff'); p(24,4,'#ffffff');
-            Rr(23,2,1,1,'#b8f0ff'); Rr(25,6,1,1,'#6ac8f0');
-            // boots
-            Rr(12,26,3,3,'#3a2a5a'); Rr(17,26,3,3,'#2f224d');
-            Rr(12,28,3,1,'#4a3a6a');
-
-        } else if (type === 'knight') {
-            // helmet
-            Rr(12,4,8,2,steelD); Rr(11,6,10,3,steel); Rr(10,8,12,2,steelD);
-            Rr(12,5,8,1,steelL); Rr(15,4,2,6,steelL); // crest
-            Rr(10,7,2,3,'#7a828a'); Rr(20,7,2,3,'#707880');
-            // visor/face slit
-            Rr(12,9,8,3,'#3a3f46'); Rr(12,10,8,1,'#1f2328');
-            p(14,10,'#b8d8ff'); p(17,10,'#b8d8ff');
-            Rr(13,12,6,2,steelD);
-            // armor
-            Rr(10,14,12,9,steelD); Rr(9,15,14,8,steel);
-            Rr(11,14,10,1,steelL); Rr(11,16,3,7,'#9aa3ad'); Rr(18,16,3,7,'#8b949e');
-            Rr(14,16,4,6,'#7f8791'); Rr(15,17,2,4,'#aab3bd');
-            Rr(10,20,12,2,goldD); Rr(15,20,2,2,gold);
-            // shoulders
-            Rr(7,14,3,3,steelD); Rr(22,14,3,3,steelD); Rr(7,14,3,1,steelL); Rr(22,14,3,1,steelL);
-            // arms
-            Rr(7,17,2,5,steel); Rr(23,17,2,5,'#a7b0ba');
-            Rr(7,22,2,2,'#8a939d'); Rr(23,22,2,2,'#7f8892');
-            // sword
-            Rr(25,7,2,15,steelL); Rr(25,8,1,14,'#ffffff');
-            Rr(24,21,4,2,goldD); Rr(23,22,6,1,gold);
-            Rr(25,23,2,4,woodD); Rr(25,27,2,1,goldD);
-            // shield
-            Rr(4,16,6,9,'#6a4a30'); Rr(5,17,4,7,'#8a2e2e'); Rr(6,18,2,5,'#b84545');
-            Rr(6,19,2,1,gold); Rr(6,21,2,1,gold); Rr(5,20,4,1,goldD);
-            // legs
-            Rr(12,23,3,5,'#8a939d'); Rr(17,23,3,5,'#7f8892');
-            Rr(11,28,4,2,'#6a7078'); Rr(17,28,4,2,'#5f666e');
-
-        } else if (type === 'rider') {
-            // head
-            Rr(12,3,8,2,'#7a5a3a'); Rr(11,5,10,2,'#6a4c30');
-            Rr(12,7,8,6,skin); Rr(12,12,8,1,skinS);
-            Rr(12,7,1,4,skinS); Rr(19,7,1,4,skinD);
-            p(14,9,'#2b2118'); p(17,9,'#2b2118');
-            p(16,10,skinD); Rr(14,11,4,1,'#7a5548');
-            Rr(11,5,1,3,'#5a4028'); Rr(20,5,1,3,'#4a3420');
-            // cloak
-            Rr(18,13,5,10,'#6a3a2a'); Rr(20,15,4,8,'#552e22');
-            // torso
-            Rr(10,13,10,7,'#7a5a3e'); Rr(11,13,8,1,'#9a7654');
-            Rr(9,14,12,5,'#8b6a4a'); Rr(15,14,4,5,'#6a4e36');
-            Rr(10,19,10,2,'#5a3e2a'); Rr(14,19,2,2,goldD);
-            // arm + spear
-            Rr(8,15,2,5,skinS); Rr(20,15,2,4,skinD);
-            Rr(22,4,1,24,wood); Rr(22,3,1,2,woodD);
-            Rr(21,1,3,3,steelL); Rr(21,2,3,1,'#ffffff');
-            // horse
-            Rr(5,20,20,7,'#8a5a3a'); Rr(7,20,16,2,'#a06a46');
-            Rr(4,22,2,4,'#6a432c'); Rr(24,22,3,4,'#6a432c');
-            Rr(3,21,3,2,'#7a4f34'); Rr(25,20,4,3,'#7a4f34');
-            Rr(26,18,2,2,'#5a3a24'); // ear
-            p(27,21,'#1a120d'); // eye
-            Rr(8,23,4,2,'#5a3d28'); Rr(18,23,4,2,'#5a3d28'); // saddle
-            Rr(6,27,3,3,'#4a3525'); Rr(12,27,3,3,'#4a3525');
-            Rr(17,27,3,3,'#4a3525'); Rr(22,27,3,3,'#4a3525');
-
-        } else if (type === 'spearman') {
-            // helmet
-            Rr(12,4,8,2,steelD); Rr(11,6,10,3,steel); Rr(12,5,8,1,steelL);
-            Rr(15,3,2,3,steelL);
-            // face
-            Rr(12,9,8,5,skin); Rr(12,13,8,1,skinS);
-            p(14,10,'#2b2118'); p(17,10,'#2b2118'); p(16,11,skinD);
-            Rr(14,12,4,1,'#8a5a48');
-            // gambeson
-            Rr(10,14,12,9,'#6e8b5a'); Rr(9,16,14,6,'#7ea068');
-            Rr(11,14,10,1,'#93b57a'); Rr(10,14,2,8,'#5f7a4e'); Rr(20,14,2,8,'#587247');
-            Rr(14,16,4,6,'#587247'); Rr(10,20,12,2,'#5a4a32');
-            // arms
-            Rr(8,16,2,5,skinS); Rr(22,16,2,5,skinS);
-            // spear
-            Rr(24,2,1,26,wood); Rr(24,2,1,2,woodD);
-            Rr(22,0,5,3,steelL); Rr(23,1,3,1,'#ffffff');
-            Rr(23,3,3,1,steelD);
-            // shield
-            Rr(4,16,5,8,'#7a5a3a'); Rr(5,17,3,6,'#9a7448'); Rr(6,18,1,4,'#c8a060');
-            // legs
-            Rr(12,23,3,5,'#6a5a42'); Rr(17,23,3,5,'#5f513b');
-            Rr(11,28,4,2,'#6b4f34'); Rr(17,28,4,2,'#5f452d');
-
-        } else if (type === 'crossbow') {
-            // hood/helmet
-            Rr(11,4,10,3,'#7a5a3a'); Rr(10,6,12,2,'#6a4a2e'); Rr(12,5,8,1,'#8a6844');
-            // face
-            Rr(12,8,8,5,skin); Rr(12,12,8,1,skinS);
-            p(14,9,'#2b2118'); p(17,9,'#2b2118'); p(16,10,skinD);
-            Rr(14,11,4,1,'#7a5548');
-            // coat
-            Rr(10,14,12,9,'#7a5a3e'); Rr(9,16,14,7,'#8b6848');
-            Rr(11,14,10,1,'#a07a54'); Rr(10,14,2,8,'#654a32'); Rr(20,14,2,8,'#5a402a');
-            Rr(10,21,12,2,'#5a3e2a'); Rr(15,20,2,3,goldD);
-            // arms
-            Rr(8,16,2,5,skinS); Rr(22,16,2,5,skinS);
-            // crossbow
-            Rr(22,10,2,14,woodD); Rr(22,10,1,14,wood);
-            Rr(18,12,10,2,steelD); Rr(18,11,1,1,steelL); Rr(27,11,1,1,steelL);
-            Rr(20,14,6,1,'#7a5a3a');
-            Rr(21,9,4,1,steel); Rr(22,8,2,1,steelL); // bolt
-            // legs
-            Rr(12,23,3,5,'#5e4a36'); Rr(17,23,3,5,'#544231');
-            Rr(11,28,4,2,'#6a4a30'); Rr(17,28,4,2,'#5f422a');
-
-        } else if (type === 'archer') {
-            // hood
-            Rr(11,4,10,2,'#5f8f5a'); Rr(10,6,12,2,'#4f7a4a'); Rr(12,5,8,1,'#7ab06a');
-            Rr(10,8,2,4,'#4f7a4a'); Rr(20,8,2,4,'#456a40');
-            // face
-            Rr(12,8,8,5,skin); Rr(12,12,8,1,skinS);
-            p(14,9,'#2b2118'); p(17,9,'#2b2118'); p(16,10,skinD);
-            Rr(14,11,4,1,'#7a5548');
-            // tunic
-            Rr(10,14,12,9,'#6a8e52'); Rr(9,16,14,6,'#7aa05f');
-            Rr(11,14,10,1,'#96bc78'); Rr(10,14,2,8,'#587646'); Rr(20,14,2,8,'#4f6840');
-            Rr(10,20,12,2,'#5a4a32'); Rr(15,16,2,5,'#4f6840');
-            // arms
-            Rr(8,16,2,5,skinS); Rr(22,16,2,5,skinS);
-            // bow
-            Rr(23,6,1,2,woodD); Rr(24,8,1,2,wood); Rr(25,10,1,4,wood); Rr(25,14,1,4,wood);
-            Rr(24,18,1,2,wood); Rr(23,20,1,2,woodD);
-            // string
-            p(23,8,'#e8e0d0'); p(24,10,'#e8e0d0'); p(24,12,'#e8e0d0'); p(24,14,'#e8e0d0'); p(24,16,'#e8e0d0'); p(23,18,'#e8e0d0');
-            // arrow
-            Rr(18,13,6,1,wood); Rr(17,12,1,3,steelL);
-            // quiver
-            Rr(7,15,2,7,'#6a4a2e'); Rr(7,14,2,1,'#8a623e'); p(8,13,'#c8c0a0'); p(8,12,'#c8c0a0');
-            // legs
-            Rr(12,23,3,5,'#5f513b'); Rr(17,23,3,5,'#564833');
-            Rr(11,28,4,2,'#6a4f34'); Rr(17,28,4,2,'#5f452d');
-
-        } else if (type === 'zombie') {
-            // hair
-            Rr(11,6,9,2,'#5a6a4a'); Rr(10,7,3,2,'#6a7a58'); Rr(18,7,3,2,'#4f5f44');
-            // head
-            Rr(12,8,8,6,'#8fa07a'); Rr(12,8,8,1,'#7a8c6a');
-            Rr(12,9,1,4,'#7a8a68'); Rr(19,9,1,4,'#6a7a5e');
-            p(14,10,'#d8d090'); p(17,10,'#d8d090'); p(14,11,'#3a3a20'); p(17,11,'#2f2f1a');
-            Rr(15,12,2,1,'#6a7a5a');
-            Rr(13,13,6,2,'#5a4a42'); Rr(14,13,1,1,'#d8d8c0'); Rr(16,13,1,1,'#d8d8c0');
-            Rr(11,12,2,1,'#7a8a68'); // jaw
-            // torn shirt
-            Rr(10,15,12,7,'#6a7a5e'); Rr(11,15,10,1,'#809070');
-            Rr(10,15,2,7,'#5a6a50'); Rr(20,15,2,7,'#526248');
-            Rr(14,17,4,3,'#7a8a66'); Rr(13,20,2,2,'#556248'); // tears
-            // arms forward
-            Rr(7,16,4,2,'#8a9a76'); Rr(21,16,4,2,'#7a8a68');
-            Rr(5,17,3,2,'#7a8a68'); Rr(24,17,3,2,'#6a7a5e');
-            Rr(4,18,2,2,'#6a7a5a'); Rr(26,18,2,2,'#5f6f54');
-            // pants/legs
-            Rr(11,22,10,2,'#5a5a4a'); Rr(12,24,3,4,'#4f4f42'); Rr(17,24,3,4,'#46463a');
-            Rr(11,28,4,2,'#4a3a2e'); Rr(17,28,4,2,'#3f3127');
-
-        } else if (type === 'skeleton') {
-            // skull
-            Rr(12,5,8,3,'#e8e2d4'); Rr(11,8,10,4,'#ddd7c8');
-            Rr(12,6,2,1,'#f5f0e4'); Rr(18,7,2,1,'#f5f0e4');
-            Rr(13,9,2,2,'#1a1614'); Rr(17,9,2,2,'#1a1614');
-            p(13,9,'#5a4a3a'); p(17,9,'#5a4a3a');
-            Rr(15,11,2,1,'#8a8278'); Rr(13,12,6,2,'#cfc8b8');
-            Rr(13,13,1,1,'#9a9488'); Rr(15,13,1,1,'#9a9488'); Rr(17,13,1,1,'#9a9488');
-            Rr(12,14,8,1,'#b8b2a4');
-            // spine/ribs
-            Rr(15,15,2,2,'#d8d2c4'); Rr(12,17,8,5,'#d0cabd');
-            Rr(11,18,2,3,'#c2bcae'); Rr(19,18,2,3,'#b8b2a4');
-            Rr(13,18,1,3,'#a8a296'); Rr(18,18,1,3,'#a8a296'); Rr(15,18,2,3,'#b8b2a6');
-            // arms
-            Rr(9,17,2,2,'#d8d2c4'); Rr(8,19,2,2,'#ccc6b8'); Rr(7,21,2,2,'#c0baac');
-            Rr(21,17,2,2,'#d0cabd'); Rr(22,19,2,2,'#c4beb0'); Rr(23,21,2,2,'#b8b2a4');
-            // sword
-            Rr(24,8,2,14,steelL); Rr(24,9,1,13,'#ffffff');
-            Rr(23,21,4,1,goldD); Rr(24,22,2,3,woodD);
-            // pelvis/legs
-            Rr(13,22,6,2,'#d0cabd');
-            Rr(13,24,2,4,'#d6d0c2'); Rr(17,24,2,4,'#cbc5b8');
-            Rr(12,28,4,2,'#b8b2a4'); Rr(17,28,4,2,'#aaa498');
-
-        } else if (type === 'big_zombie') {
-            // bigger silhouette
-            Rr(11,4,10,3,'#6f8a5f'); Rr(10,6,12,3,'#7a9568');
-            Rr(11,8,10,6,'#8ea57d'); Rr(11,8,10,1,'#7a8f6a');
-            Rr(11,9,2,4,'#7a8a68'); Rr(19,9,2,4,'#6a7a5e');
-            p(13,10,'#e2d874'); p(18,10,'#e2d874'); p(13,11,'#5a5a2a');
-            Rr(14,12,4,1,'#6a7a5a'); Rr(12,13,8,2,'#5a4a42');
-            Rr(13,13,2,1,'#e6e0c8'); Rr(17,13,2,1,'#e6e0c8'); Rr(15,14,2,1,'#e6e0c8');
-            // massive torso
-            Rr(8,15,16,9,'#6a7f5c'); Rr(9,15,14,1,'#88a078');
-            Rr(8,16,2,8,'#5a6f50'); Rr(22,16,2,8,'#526648');
-            Rr(12,18,8,4,'#7a8f6a'); Rr(14,18,4,3,'#8a5a4a'); // wound
-            // arms
-            Rr(4,16,4,3,'#8ea57d'); Rr(24,16,4,3,'#7f956f');
-            Rr(2,18,3,3,'#7e946d'); Rr(27,18,3,3,'#708660');
-            Rr(1,20,2,2,'#6f855f'); Rr(29,20,2,2,'#657a58');
-            // belt/pants
-            Rr(9,24,14,2,'#5a5a4a'); Rr(10,26,4,4,'#4f4f42'); Rr(18,26,4,4,'#46463a');
-            Rr(9,29,5,2,'#4a3a2e'); Rr(18,29,5,2,'#3f3127');
-
-        } else if (type === 'skeleton_archer') {
-            // skull
-            Rr(12,5,8,3,'#e8e2d4'); Rr(11,8,10,4,'#ddd7c8');
-            Rr(13,9,2,2,'#1a1614'); Rr(17,9,2,2,'#1a1614');
-            p(14,10,'#7ad0ff'); p(17,10,'#7ad0ff');
-            Rr(15,11,2,1,'#8a8278'); Rr(13,12,6,2,'#cfc8b8');
-            Rr(13,13,1,1,'#9a9488'); Rr(15,13,1,1,'#9a9488'); Rr(17,13,1,1,'#9a9488');
-            // hood scraps
-            Rr(11,5,2,2,'#6a6458'); Rr(19,5,2,2,'#5f594f');
-            // ribs
-            Rr(15,15,2,2,'#d8d2c4'); Rr(12,17,8,5,'#d0cabd');
-            Rr(11,18,2,3,'#c2bcae'); Rr(19,18,2,3,'#b8b2a4');
-            Rr(13,18,1,3,'#a8a296'); Rr(18,18,1,3,'#a8a296');
-            // arms
-            Rr(9,17,2,2,'#d8d2c4'); Rr(8,19,2,2,'#ccc6b8');
-            Rr(21,17,2,2,'#d0cabd'); Rr(22,19,2,2,'#c4beb0');
-            // bow
-            Rr(23,7,1,2,'#8a6a42'); Rr(24,9,1,3,wood); Rr(25,12,1,4,wood); Rr(24,16,1,3,wood); Rr(23,19,1,2,'#8a6a42');
-            p(23,9,'#d8d0c0'); p(24,12,'#d8d0c0'); p(24,15,'#d8d0c0'); p(23,18,'#d8d0c0');
-            Rr(18,13,6,1,wood); Rr(17,12,1,3,steelL);
-            // quiver
-            Rr(7,16,2,6,'#6a4a2e'); p(8,15,'#d8d0c0'); p(8,14,'#d8d0c0');
-            // legs
-            Rr(13,22,6,2,'#d0cabd'); Rr(13,24,2,4,'#d6d0c2'); Rr(17,24,2,4,'#cbc5b8');
-            Rr(12,28,4,2,'#b8b2a4'); Rr(17,28,4,2,'#aaa498');
-
-        } else if (type === 'necromancer') {
-            // dark hood (human necromancer)
-            Rr(12,3,8,2,'#3a2a44'); Rr(11,5,10,3,'#4a3858');
-            Rr(10,7,12,2,'#3a2a44'); Rr(10,8,2,2,'#2f2238'); Rr(20,8,2,2,'#2f2238');
-            Rr(12,3,2,1,'#6a5880');
-            // pale face
-            Rr(13,8,6,5,skin); Rr(13,12,6,1,skinS);
-            p(14,9,'#2a1a1a'); p(17,9,'#2a1a1a'); p(14,10,'#7a4ad0'); p(17,10,'#7a4ad0'); // purple eyes
-            p(16,10,skinD); p(16,11,skinD);
-            Rr(14,12,4,1,'#7a5a68');
-            // dark beard/stubble
-            Rr(13,13,6,1,'#5a4a58'); Rr(14,14,4,1,'#4a3a48');
-            // robe
-            Rr(10,15,12,11,'#3a2848'); Rr(9,17,14,9,'#4a3458');
-            Rr(11,15,3,11,'#2f203a'); Rr(18,15,3,11,'#2a1c34');
-            Rr(15,16,2,9,'#5a4070'); // center trim
-            Rr(12,23,8,1,'#8a6ab0'); Rr(14,18,4,1,'#8a6ab0'); // purple trim
-            Rr(12,20,2,1,'#6ad06a'); Rr(18,20,2,1,'#6ad06a'); // soul gems
-            // arms
-            Rr(8,17,2,6,'#3a2848'); Rr(22,17,2,6,'#2f203a');
-            Rr(8,22,2,2,skinS); Rr(22,22,2,2,skinS);
-            // dark staff with skull
-            Rr(24,6,1,22,'#5a3e2a'); Rr(24,6,1,1,'#7a5a3e');
-            Rr(23,3,3,3,'#d8d2c4'); Rr(22,4,5,1,'#d8d2c4'); // skull
-            p(23,4,'#2a2420'); p(25,4,'#2a2420'); p(24,5,'#8a7a90');
-            Rr(23,2,3,1,'#7af07a'); // green glow
-            // boots
-            Rr(12,26,3,3,'#2a1e30'); Rr(17,26,3,3,'#241a2a');
-
-        } else if (type === 'ghoul') {
-            // ghoul - hunched undead
-            Rr(11,6,9,2,'#6a7a5a'); Rr(10,7,3,2,'#7a8a68'); Rr(18,7,3,2,'#5f7054');
-            p(12,5,'#7a8a68'); p(17,5,'#5f7054');
-            // head
-            Rr(12,8,8,6,'#8fa07a'); Rr(12,8,8,1,'#7a8c6a');
-            Rr(12,9,1,4,'#7a8a68'); Rr(19,9,1,4,'#6a7a5e');
-            Rr(14,10,2,2,'#e8d050'); Rr(17,10,1,2,'#e8d050'); // yellow eyes
-            p(14,10,'#2a2a1a'); p(17,10,'#2a2a1a');
-            Rr(15,12,2,1,'#6a7a5a'); // nose
-            Rr(13,13,6,2,'#4a5a40'); Rr(14,13,1,1,'#d8d8c0'); Rr(16,13,1,1,'#d8d8c0'); Rr(18,14,1,1,'#d8d8c0'); // teeth
-            Rr(11,14,2,1,'#7a8a68');
-            // hunched body
-            Rr(10,15,12,7,'#6a7a5e'); Rr(11,15,10,1,'#809070');
-            Rr(10,15,2,7,'#5a6a50'); Rr(20,15,2,7,'#526248');
-            Rr(14,17,4,3,'#7a8a66'); Rr(15,17,2,1,'#8a5a4a');
-            p(15,18,'#c8b8a0'); p(16,19,'#8a5a4a');
-            // long arms
-            Rr(6,16,4,2,'#8a9a76'); Rr(22,16,4,2,'#7a8a68');
-            Rr(4,17,3,2,'#7a8a68'); Rr(25,17,3,2,'#6a7a5e');
-            Rr(3,18,2,2,'#6a7a5a'); Rr(27,18,2,2,'#5f6f54'); // claw hands
-            p(3,19,'#a8b890'); p(28,19,'#98a880');
-            // torn pants
-            Rr(11,21,10,2,'#5a5a4a'); Rr(11,21,10,1,'#6a6a58');
-            Rr(12,23,3,5,'#525244'); Rr(17,23,3,5,'#48483c');
-            Rr(13,24,1,3,'#7a8a68'); // tear
-            // feet
-            Rr(11,27,4,2,'#4a4a3e'); Rr(17,27,4,2,'#404036');
-            Rr(11,27,4,1,'#5a5a4c');
-
-        } else if (type === 'headless_rider') {
-            // headless shoulders/armor
-            Rr(12,7,8,2,'#6a5550'); Rr(11,9,10,3,'#7a6460');
-            Rr(13,9,6,2,'#4a3a36'); // empty collar
-            Rr(15,7,2,1,'#8a746e');
-            // torso
-            Rr(11,12,10,5,'#5a4a46'); Rr(12,12,8,1,'#7a6864');
-            Rr(13,13,6,3,'#6a5a56'); Rr(11,16,10,1,'#3f2f2c');
-            // cape
-            Rr(9,12,2,6,'#4a2f38'); Rr(7,13,2,5,'#3f2730');
-            // horse body
-            Rr(4,19,22,7,'#3a2a28'); Rr(6,19,18,1,'#5a4442');
-            Rr(4,21,2,4,'#2f2220'); Rr(24,21,2,4,'#2f2220');
-            Rr(10,21,8,2,'#2a1f1e');
-            // horse head/neck
-            Rr(23,16,5,6,'#3a2a28'); Rr(26,15,3,3,'#4a3a38');
-            Rr(28,16,2,2,'#5a4a46');
-            p(27,17,'#d0a060'); p(26,17,'#2a1a18');
-            Rr(27,19,2,1,'#6a4a40');
-            Rr(24,14,2,2,'#2a1f1e');
-            // saddle
-            Rr(11,18,7,3,'#5a3a30'); Rr(12,17,5,1,'#6a4a40');
-            // rider arm + spear
-            Rr(20,13,2,4,'#6a5a56'); Rr(21,16,2,2,'#8a7a74');
-            Rr(23,6,1,16,wood); Rr(22,4,3,3,steelL); Rr(22,5,3,1,'#ffffff');
-            // horse legs
-            Rr(6,26,3,4,'#2a1f1e'); Rr(11,26,3,4,'#241a19');
-            Rr(18,26,3,4,'#241a19'); Rr(23,26,3,4,'#2a1f1e');
-            Rr(6,29,3,1,'#4a3a36'); Rr(11,29,3,1,'#3f302d'); Rr(18,29,3,1,'#3f302d'); Rr(23,29,3,1,'#4a3a36');
-            // tail
-            Rr(2,20,2,1,'#2a1f1e'); Rr(1,21,2,2,'#241a19');
-        }
-
-        // universal outline pass (subtle)
-        // (kept light to avoid muddying sprites)
+        ctx.save();
+        const s = Math.min(w / 46, h / 52);
+        ctx.translate(w / 2, h - s * 2);
+        ctx.scale(s, s);
+        // soft backdrop glow for portrait readability
+        const g = ctx.createRadialGradient(0, -23, 2, 0, -23, 22);
+        g.addColorStop(0, 'rgba(255,220,160,0.16)');
+        g.addColorStop(1, 'rgba(255,220,160,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -23, 22, 0, Math.PI * 2); ctx.fill();
+        drawVectorCreature(ctx, type, {phase: 0});
+        ctx.restore();
     }
     function drawPortraitTo(canvasEl, ctx, heroId) {
         drawCharacter(canvasEl, ctx, heroId);
@@ -1554,7 +1575,6 @@
     function drawBattle() {
         const w = battleCanvas.width, h = battleCanvas.height;
         const t = state.animTime || 0;
-        ensureGfx();
         bctx.imageSmoothingEnabled = true;
         bctx.clearRect(0, 0, w, h);
         const groundTop = 300;
@@ -1569,188 +1589,218 @@
         sky.addColorStop(0.62, '#6a3528');
         sky.addColorStop(0.78, '#3a241c');
         sky.addColorStop(1.00, '#1f1612');
-        bctx.fillStyle = sky; bctx.fillRect(0,0,w,h);
+        bctx.fillStyle = sky; bctx.fillRect(0, 0, w, h);
 
-        // sun glow near horizon
-        const sunX = w*0.52, sunY = groundTop-18;
-        const sun = bctx.createRadialGradient(sunX,sunY,8,sunX,sunY,220);
-        sun.addColorStop(0,'rgba(255,235,180,0.55)');
-        sun.addColorStop(0.2,'rgba(255,170,90,0.28)');
-        sun.addColorStop(0.5,'rgba(255,100,60,0.10)');
-        sun.addColorStop(1,'rgba(255,80,40,0)');
-        bctx.fillStyle = sun; bctx.fillRect(0,0,w,groundTop+60);
+        const sunX = w * 0.52, sunY = groundTop - 18;
+        const sun = bctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 220);
+        sun.addColorStop(0, 'rgba(255,235,180,0.55)');
+        sun.addColorStop(0.2, 'rgba(255,170,90,0.28)');
+        sun.addColorStop(0.5, 'rgba(255,100,60,0.10)');
+        sun.addColorStop(1, 'rgba(255,80,40,0)');
+        bctx.fillStyle = sun; bctx.fillRect(0, 0, w, groundTop + 60);
 
-        // stars
+        // stars (soft glow dots)
         const stars = [[40,28,1],[90,56,0],[160,22,1],[240,44,0],[330,18,1],[420,52,0],[520,26,1],[610,46,0],[700,20,1],[790,50,0],[860,28,1],[930,58,0],[120,70,1],[460,70,0],[760,72,1],[560,14,0],[300,78,1],[640,62,0],[20,88,1]];
-        for (const [sx,sy,p] of stars) {
-            const a = 0.45 + 0.55 * Math.max(0, Math.sin(t*2.1 + sx*0.13 + p*1.7));
-            bctx.fillStyle = 'rgba(255,244,210,'+a.toFixed(3)+')';
-            bctx.fillRect(sx,sy,2,2);
-            if ((sx+sy)%5===0){ bctx.fillStyle='rgba(255,244,210,'+(a*0.5).toFixed(3)+')'; bctx.fillRect(sx-2,sy,1,1); bctx.fillRect(sx+3,sy,1,1); bctx.fillRect(sx,sy-2,1,1); bctx.fillRect(sx,sy+3,1,1); }
+        for (const [sx, sy, p] of stars) {
+            const a = 0.45 + 0.55 * Math.max(0, Math.sin(t * 2.1 + sx * 0.13 + p * 1.7));
+            const sg = bctx.createRadialGradient(sx, sy, 0.2, sx, sy, 3.5);
+            sg.addColorStop(0, 'rgba(255,248,220,' + a.toFixed(3) + ')');
+            sg.addColorStop(1, 'rgba(255,248,220,0)');
+            bctx.fillStyle = sg; bctx.beginPath(); bctx.arc(sx, sy, 3.5, 0, Math.PI * 2); bctx.fill();
         }
         // moon
-        const moonX=846, moonY=36;
-        const halo = bctx.createRadialGradient(moonX+9,moonY+9,4, moonX+9,moonY+9,36);
-        halo.addColorStop(0,'rgba(255,246,210,0.25)'); halo.addColorStop(1,'rgba(255,246,210,0)');
-        bctx.fillStyle=halo; bctx.fillRect(moonX-30,moonY-30,80,80);
-        bctx.fillStyle='#f4e8bc'; bctx.beginPath(); bctx.arc(moonX+9,moonY+9,10,0,Math.PI*2); bctx.fill();
-        bctx.fillStyle='#d8c98f'; bctx.beginPath(); bctx.arc(moonX+11,moonY+7,3,0,Math.PI*2); bctx.fill();
-        bctx.beginPath(); bctx.arc(moonX+5,moonY+13,2,0,Math.PI*2); bctx.fill();
-        bctx.fillStyle='#526b8f'; bctx.beginPath(); bctx.arc(moonX+14,moonY+7,8,0,Math.PI*2); bctx.fill();
+        const moonX = 846, moonY = 36;
+        const halo = bctx.createRadialGradient(moonX + 9, moonY + 9, 4, moonX + 9, moonY + 9, 36);
+        halo.addColorStop(0, 'rgba(255,246,210,0.25)'); halo.addColorStop(1, 'rgba(255,246,210,0)');
+        bctx.fillStyle = halo; bctx.fillRect(moonX - 30, moonY - 30, 80, 80);
+        bctx.fillStyle = '#f4e8bc'; bctx.beginPath(); bctx.arc(moonX + 9, moonY + 9, 10, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = '#d8c98f'; bctx.beginPath(); bctx.arc(moonX + 11, moonY + 7, 3, 0, Math.PI * 2); bctx.fill();
+        bctx.beginPath(); bctx.arc(moonX + 5, moonY + 13, 2, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = '#526b8f'; bctx.beginPath(); bctx.arc(moonX + 14, moonY + 7, 8, 0, Math.PI * 2); bctx.fill();
 
-        // clouds
+        // clouds (smooth ellipses)
         function cloud(cx, cy, tint, scale) {
             bctx.fillStyle = tint;
-            const S = (v)=>Math.round(v*scale);
+            const S = v => Math.round(v * scale);
             bctx.beginPath();
-            bctx.ellipse(cx+S(20),cy,S(34),S(9),0,0,Math.PI*2);
-            bctx.ellipse(cx+S(48),cy-S(3),S(26),S(10),0,0,Math.PI*2);
-            bctx.ellipse(cx+S(74),cy+S(1),S(24),S(8),0,0,Math.PI*2);
+            bctx.ellipse(cx + S(20), cy, S(34), S(9), 0, 0, Math.PI * 2);
+            bctx.ellipse(cx + S(48), cy - S(3), S(26), S(10), 0, 0, Math.PI * 2);
+            bctx.ellipse(cx + S(74), cy + S(1), S(24), S(8), 0, 0, Math.PI * 2);
             bctx.fill();
         }
-        const cd = (t*10)%1400;
-        cloud(120-cd*0.12, 70,'rgba(255,225,200,0.10)',1);
-        cloud(420-cd*0.08, 54,'rgba(255,220,200,0.12)',1.1);
-        cloud(760-cd*0.10, 82,'rgba(230,210,200,0.08)',0.9);
-        cloud(980-cd*0.07, 48,'rgba(255,230,210,0.08)',1);
+        const cd = (t * 10) % 1400;
+        cloud(120 - cd * 0.12, 70, 'rgba(255,225,200,0.10)', 1);
+        cloud(420 - cd * 0.08, 54, 'rgba(255,220,200,0.12)', 1.1);
+        cloud(760 - cd * 0.10, 82, 'rgba(230,210,200,0.08)', 0.9);
+        cloud(980 - cd * 0.07, 48, 'rgba(255,230,210,0.08)', 1);
 
-        // --- DISTANT LAYERS ---
-        function ridge(y, color, pts){
-            bctx.fillStyle=color; bctx.beginPath(); bctx.moveTo(0,h);
-            bctx.lineTo(0,y);
-            for(const [px,py] of pts) bctx.lineTo(px,py);
-            bctx.lineTo(w,y+20); bctx.lineTo(w,h); bctx.closePath(); bctx.fill();
+        // --- DISTANT LAYERS (smooth ridges) ---
+        function ridge(y, color, pts) {
+            bctx.fillStyle = color; bctx.beginPath(); bctx.moveTo(0, h);
+            bctx.lineTo(0, y);
+            for (let i = 0; i < pts.length; i++) {
+                const [px, py] = pts[i];
+                const [nx, ny] = pts[i + 1] || [w, y + 20];
+                bctx.quadraticCurveTo(px, py, (px + nx) / 2, (py + ny) / 2);
+            }
+            bctx.lineTo(w, y + 20); bctx.lineTo(w, h); bctx.closePath(); bctx.fill();
         }
-        ridge(210,'#2f3a4f',[[0,210],[80,170],[160,195],[260,140],[360,185],[470,150],[580,190],[700,130],[820,175],[920,155],[960,180]]);
-        // snow caps / highlights
-        bctx.strokeStyle='rgba(190,205,230,0.18)'; bctx.lineWidth=2; bctx.beginPath(); bctx.moveTo(240,150); bctx.lineTo(260,140); bctx.lineTo(285,152); bctx.moveTo(680,142); bctx.lineTo(700,130); bctx.lineTo(725,145); bctx.stroke();
-        bctx.fillStyle='rgba(140,110,130,0.10)'; bctx.fillRect(0,175,w,55); // haze
-        ridge(245,'#465164',[[0,245],[70,220],[170,250],[280,205],[390,240],[500,210],[620,245],[740,200],[860,235],[960,220]]);
-        ridge(275,'#5a564f',[[0,275],[90,255],[200,282],[320,250],[440,276],[560,252],[680,280],[800,250],[900,272],[960,262]]);
+        ridge(210, '#2f3a4f', [[0,210],[80,170],[160,195],[260,140],[360,185],[470,150],[580,190],[700,130],[820,175],[920,155],[960,180]]);
+        bctx.strokeStyle = 'rgba(190,205,230,0.18)'; bctx.lineWidth = 1.6;
+        bctx.beginPath(); bctx.moveTo(240, 150); bctx.quadraticCurveTo(260, 138, 285, 152);
+        bctx.moveTo(680, 142); bctx.quadraticCurveTo(700, 128, 725, 145); bctx.stroke();
+        bctx.fillStyle = 'rgba(140,110,130,0.10)'; bctx.fillRect(0, 175, w, 55);
+        ridge(245, '#465164', [[0,245],[70,220],[170,250],[280,205],[390,240],[500,210],[620,245],[740,200],[860,235],[960,220]]);
+        ridge(275, '#5a564f', [[0,275],[90,255],[200,282],[320,250],[440,276],[560,252],[680,280],[800,250],[900,272],[960,262]]);
 
         // far village
-        function farHouse(x,y,ww,hh,roof){
-            bctx.fillStyle='#2d2624'; bctx.fillRect(x,y,ww,hh);
-            bctx.fillStyle=roof; bctx.beginPath(); bctx.moveTo(x-2,y); bctx.lineTo(x+ww/2,y-10); bctx.lineTo(x+ww+2,y); bctx.closePath(); bctx.fill();
-            const lit=(Math.sin(t*2+x)>0.2);
-            bctx.fillStyle=lit?'rgba(255,190,90,0.85)':'rgba(40,30,20,0.8)';
-            bctx.fillRect(x+3,y+5,3,3); if(ww>12) bctx.fillRect(x+ww-6,y+5,3,3);
+        function farHouse(x, y, ww, hh) {
+            bctx.fillStyle = '#2d2624';
+            bctx.beginPath(); bctx.roundRect ? bctx.roundRect(x, y, ww, hh, 1) : bctx.rect(x, y, ww, hh); bctx.fill();
+            bctx.beginPath(); bctx.moveTo(x - 2, y); bctx.lineTo(x + ww / 2, y - 11); bctx.lineTo(x + ww + 2, y); bctx.closePath();
+            bctx.fillStyle = '#3a2422'; bctx.fill();
+            const lit = Math.sin(t * 2 + x) > 0.2;
+            bctx.fillStyle = lit ? 'rgba(255,190,90,0.85)' : 'rgba(40,30,20,0.8)';
+            bctx.beginPath(); bctx.arc(x + 4, y + 6, 1.4, 0, Math.PI * 2); bctx.fill();
+            if (ww > 12) { bctx.beginPath(); bctx.arc(x + ww - 5, y + 6, 1.4, 0, Math.PI * 2); bctx.fill(); }
         }
-        farHouse(286,258,14,16,'#3a2422'); farHouse(308,254,10,20,'#332020'); farHouse(332,260,16,14,'#3a2422');
-        farHouse(498,258,12,16,'#332020'); farHouse(518,252,16,22,'#3a2422'); farHouse(540,260,10,14,'#332020');
+        farHouse(286, 258, 14, 16); farHouse(308, 254, 10, 20); farHouse(332, 260, 16, 14);
+        farHouse(498, 258, 12, 16); farHouse(518, 252, 16, 22); farHouse(540, 260, 10, 14);
 
         // --- CASTLE LEFT / RUINS RIGHT ---
         drawCastle(18, 112);
         drawRuinedTower(818, 128);
 
-        // animated banner (overlayed so it moves)
-        const flagWave = Math.sin(t*4.2) * 3;
-        bctx.fillStyle = '#8a7a62'; bctx.fillRect(29,68,2,18);
+        // animated banner
+        const flagWave = Math.sin(t * 4.2) * 3;
+        bctx.fillStyle = '#8a7a62'; bctx.fillRect(29, 68, 2, 18);
         bctx.fillStyle = '#c4442e';
-        bctx.beginPath(); bctx.moveTo(31,70); bctx.quadraticCurveTo(40,68+flagWave,48,72+flagWave*0.5); bctx.lineTo(48,80+flagWave*0.5); bctx.quadraticCurveTo(40,76+flagWave,31,78); bctx.closePath(); bctx.fill();
-        bctx.fillStyle='#f0d78a'; bctx.fillRect(36,73+flagWave*0.2,2,3); bctx.fillRect(35,74+flagWave*0.2,4,1);
+        bctx.beginPath(); bctx.moveTo(31, 70); bctx.quadraticCurveTo(40, 68 + flagWave, 48, 72 + flagWave * 0.5);
+        bctx.lineTo(48, 80 + flagWave * 0.5); bctx.quadraticCurveTo(40, 76 + flagWave, 31, 78); bctx.closePath(); bctx.fill();
+        bctx.fillStyle = '#f0d78a'; bctx.beginPath(); bctx.arc(37, 75 + flagWave * 0.2, 1.6, 0, Math.PI * 2); bctx.fill();
 
-        // smoke / embers from ruined side
-        for(let i=0;i<5;i++){
-            const p=(t*18 + i*18) % 80;
-            const sx2=848 + Math.sin(t*1.2+i)*7 + i*2;
-            const sy2=140 - p;
-            const a=Math.max(0,0.18 - p*0.002);
-            bctx.fillStyle='rgba(90,82,78,'+a.toFixed(3)+')';
-            bctx.beginPath(); bctx.ellipse(sx2,sy2,6-i*0.5,4,0,0,Math.PI*2); bctx.fill();
+        // smoke from ruins
+        for (let i = 0; i < 5; i++) {
+            const p = (t * 18 + i * 18) % 80;
+            const sx2 = 848 + Math.sin(t * 1.2 + i) * 7 + i * 2;
+            const sy2 = 140 - p;
+            const a = Math.max(0, 0.18 - p * 0.002);
+            bctx.fillStyle = 'rgba(90,82,78,' + a.toFixed(3) + ')';
+            bctx.beginPath(); bctx.ellipse(sx2, sy2, 6 - i * 0.5, 4, 0, 0, Math.PI * 2); bctx.fill();
         }
 
         // mid trees
         drawTree(168, 246, 1.0); drawTree(392, 260, 0.9); drawTree(575, 256, 0.85); drawTree(705, 266, 0.7); drawTree(910, 248, 1.0);
 
-        // fences
-        bctx.fillStyle = '#6a4a2e';
-        for (let i=0;i<6;i++){ const fx=190+i*22; bctx.fillRect(fx, 266, 4, 34); bctx.fillRect(fx-1,262,6,4); bctx.fillStyle='#7a5838'; bctx.fillRect(fx,266,1,30); bctx.fillStyle='#6a4a2e'; }
-        bctx.fillStyle = '#5a3f26'; bctx.fillRect(188,274,124,4); bctx.fillRect(188,286,124,4);
-        bctx.fillStyle = '#5a4634';
-        for (let i=0;i<4;i++){ const fx=700+i*20; bctx.fillRect(fx, 272 + (i===2?8:0), 4, 26 - (i===2?8:0)); }
-        bctx.fillRect(698,280,72,3);
+        // fences (smooth posts + rails)
+        bctx.fillStyle = '#5a3f26'; bctx.fillRect(188, 274, 124, 3.5); bctx.fillRect(188, 286, 124, 3.5);
+        for (let i = 0; i < 6; i++) {
+            const fx = 190 + i * 22;
+            bctx.beginPath(); bctx.roundRect ? bctx.roundRect(fx, 262, 5, 38, 1.5) : bctx.rect(fx, 262, 5, 38);
+            bctx.fillStyle = vGrad(bctx, fx, 262, fx + 5, 300, '#87613d', '#4e3520'); bctx.fill();
+        }
+        bctx.fillStyle = '#5a4634'; bctx.fillRect(698, 280, 72, 3);
+        for (let i = 0; i < 4; i++) {
+            const fx = 700 + i * 20, fh = i === 2 ? 18 : 26;
+            bctx.beginPath(); bctx.roundRect ? bctx.roundRect(fx, 298 - fh, 4.5, fh, 1.2) : bctx.rect(fx, 298 - fh, 4.5, fh);
+            bctx.fillStyle = '#6b523d'; bctx.fill();
+        }
 
         // camp props
-        bctx.fillStyle='#7a5a3a'; bctx.fillRect(120,286,18,2); bctx.fillRect(126,276,2,14);
-        bctx.fillStyle='#8a3a2e'; bctx.fillRect(128,274,10,7); bctx.fillStyle='#b4543a'; bctx.fillRect(129,275,4,2);
-        // barrels
-        bctx.fillStyle='#6a4a2e'; bctx.fillRect(150,282,10,14); bctx.fillStyle='#8a623e'; bctx.fillRect(151,283,8,12); bctx.fillStyle='#5a3a1e'; bctx.fillRect(150,286,10,1); bctx.fillRect(150,291,10,1);
+        bctx.strokeStyle = '#7a5a3a'; bctx.lineWidth = 1.5;
+        bctx.beginPath(); bctx.moveTo(120, 288); bctx.lineTo(128, 276); bctx.lineTo(138, 288); bctx.stroke();
+        bctx.beginPath(); bctx.moveTo(126, 288); bctx.lineTo(128, 276); bctx.stroke();
+        bctx.fillStyle = '#b4543a'; bctx.beginPath(); bctx.moveTo(128, 274); bctx.lineTo(138, 280); bctx.lineTo(128, 284); bctx.closePath(); bctx.fill();
+        bctx.fillStyle = vGrad(bctx, 150, 282, 160, 296, '#9a7148', '#5a3a1e');
+        bctx.beginPath(); bctx.roundRect ? bctx.roundRect(150, 282, 10, 14, 2) : bctx.rect(150, 282, 10, 14); bctx.fill();
+        bctx.strokeStyle = '#4a301a'; bctx.lineWidth = 1; bctx.beginPath(); bctx.moveTo(150, 286); bctx.lineTo(160, 286); bctx.moveTo(150, 292); bctx.lineTo(160, 292); bctx.stroke();
 
         // --- GROUND ---
         const dirt = bctx.createLinearGradient(0, groundTop, 0, h);
         dirt.addColorStop(0, '#7d6741'); dirt.addColorStop(0.12, '#6a5838'); dirt.addColorStop(0.35, '#56472e'); dirt.addColorStop(0.65, '#443922'); dirt.addColorStop(1, '#2f2618');
         bctx.fillStyle = dirt; bctx.fillRect(0, groundTop, w, h - groundTop);
 
-        // path
-        bctx.fillStyle = 'rgba(145,124,82,0.55)'; bctx.fillRect(0, groundTop+18, w, 56);
-        bctx.fillStyle = 'rgba(175,150,100,0.25)'; bctx.fillRect(0, groundTop+26, w, 18);
-        bctx.fillStyle = 'rgba(90,72,45,0.20)';
-        for (let x=0;x<w;x+=40){ bctx.fillRect(x+10, groundTop+44, 18, 4); bctx.fillRect(x+26, groundTop+62, 10, 3); }
+        // worn path
+        const pathG = bctx.createLinearGradient(0, groundTop + 16, 0, groundTop + 78);
+        pathG.addColorStop(0, 'rgba(145,124,82,0.05)'); pathG.addColorStop(0.25, 'rgba(160,136,92,0.42)');
+        pathG.addColorStop(0.7, 'rgba(132,112,74,0.38)'); pathG.addColorStop(1, 'rgba(120,100,66,0)');
+        bctx.fillStyle = pathG; bctx.fillRect(0, groundTop + 16, w, 64);
 
-        // grass edge
-        bctx.fillStyle = '#5f7f3f'; bctx.fillRect(0, groundTop-2, w, 5);
-        bctx.fillStyle = '#7ea052'; bctx.fillRect(0, groundTop-2, w, 2);
-        bctx.fillStyle = '#8a7650'; bctx.fillRect(0, groundTop+3, w, 2);
+        // grass edge (smooth)
+        bctx.fillStyle = '#5f7f3f'; bctx.fillRect(0, groundTop - 2, w, 5);
+        bctx.fillStyle = '#7ea052'; bctx.fillRect(0, groundTop - 2, w, 2);
+        bctx.fillStyle = 'rgba(138,118,80,0.5)'; bctx.fillRect(0, groundTop + 3, w, 2);
 
-        // dirt texture
-        for (let x = 0; x < w; x += 16) {
-            bctx.fillStyle = '#4a3d28';
-            bctx.fillRect(x + ((Math.floor(x/16)%2)*5), groundTop + 22, 8, 2);
-            bctx.fillRect(x + 8, groundTop + 42, 6, 2);
-            bctx.fillRect(x + 2, groundTop + 68, 10, 2);
-            bctx.fillRect(x + 10, groundTop + 96, 7, 2);
-            if (x % 48 === 0) { bctx.fillStyle='#3d3322'; bctx.fillRect(x+4, groundTop+56, 3, 2); }
+        // organic dirt texture (soft speckles & ruts)
+        for (let x = 0; x < w; x += 18) {
+            const seed = (Math.sin(x * 12.9898) * 43758.5453) % 1;
+            const r = Math.abs(seed);
+            bctx.fillStyle = 'rgba(60,48,30,0.25)';
+            bctx.beginPath(); bctx.ellipse(x + r * 8, groundTop + 20 + r * 78, 4 + r * 5, 1.2, 0.1, 0, Math.PI * 2); bctx.fill();
+            if (x % 54 === 0) {
+                bctx.fillStyle = 'rgba(160,138,96,0.18)';
+                bctx.beginPath(); bctx.ellipse(x + 6, groundTop + 30 + r * 50, 7, 1.5, -0.1, 0, Math.PI * 2); bctx.fill();
+            }
         }
-        // stones
+        // smooth pebbles
         const stones = [[90,336,6,4],[140,370,5,3],[210,350,7,4],[280,384,6,3],[360,346,8,4],[430,376,5,3],[520,340,7,4],[600,372,6,3],[660,352,8,4],[740,386,5,3],[800,344,6,4],[880,374,7,3],[470,394,9,4],[560,332,5,3]];
-        for (const [sx,sy,sw,sh] of stones) { bctx.fillStyle='#8a8478'; bctx.fillRect(sx,sy,sw,sh); bctx.fillStyle='#6a655a'; bctx.fillRect(sx,sy+sh-1,sw,1); bctx.fillStyle='#a8a298'; bctx.fillRect(sx,sy,2,1); }
+        for (const [sx, sy, sw, sh] of stones) {
+            const sg = bctx.createLinearGradient(sx, sy, sx, sy + sh);
+            sg.addColorStop(0, '#a8a298'); sg.addColorStop(1, '#666158');
+            bctx.beginPath(); bctx.ellipse(sx + sw / 2, sy + sh / 2, sw / 2, sh / 2, 0, 0, Math.PI * 2);
+            bctx.fillStyle = sg; bctx.fill();
+            bctx.strokeStyle = 'rgba(30,26,20,0.3)'; bctx.lineWidth = 0.5; bctx.stroke();
+        }
 
-        // grass tufts
-        for (let x = 6; x < w; x += 18) {
-            const gx = x, gy = groundTop - 2;
-            const sway = Math.sin(t*1.6 + x*0.2) * 1.5;
-            bctx.fillStyle = (x%36===0) ? '#6f8d46' : '#56733a';
-            bctx.fillRect(gx + Math.round(sway*0.3), gy-4, 2, 6);
-            bctx.fillRect(gx+3 + Math.round(sway*0.7), gy-8, 2, 10);
-            bctx.fillRect(gx+6 + Math.round(sway*0.2), gy-3, 2, 5);
-            if (x % 54 === 0) { bctx.fillStyle='#8eb45a'; bctx.fillRect(gx+1 + Math.round(sway), gy-10, 2, 5); }
+        // grass blades (curved, swaying)
+        for (let x = 6; x < w; x += 14) {
+            const gy = groundTop - 1;
+            const sway = Math.sin(t * 1.6 + x * 0.2) * 2.2;
+            bctx.strokeStyle = (x % 28 === 0) ? '#7ea052' : '#56733a';
+            bctx.lineWidth = 1.3;
+            bctx.beginPath();
+            bctx.moveTo(x, gy + 2); bctx.quadraticCurveTo(x + sway * 0.4, gy - 5, x + sway, gy - 9 - (x % 3));
+            bctx.moveTo(x + 3, gy + 2); bctx.quadraticCurveTo(x + 4 + sway * 0.4, gy - 4, x + 5 + sway * 0.7, gy - 7);
+            bctx.stroke();
         }
         // foreground weeds
-        bctx.fillStyle = '#4f6a34';
         for (const wx of [30, 110, 260, 450, 640, 760, 900]) {
-            const sw = Math.sin(t*1.4 + wx)*1.6;
-            bctx.fillRect(wx+Math.round(sw*0.2), groundTop+92, 2, 10); bctx.fillRect(wx+3+Math.round(sw*0.7), groundTop+86, 2, 16); bctx.fillRect(wx+6+Math.round(sw*0.3), groundTop+94, 2, 8);
+            const sw = Math.sin(t * 1.4 + wx) * 2;
+            bctx.strokeStyle = '#4f6a34'; bctx.lineWidth = 1.5;
+            bctx.beginPath();
+            bctx.moveTo(wx, groundTop + 102); bctx.quadraticCurveTo(wx + sw * 0.5, groundTop + 94, wx + sw, groundTop + 88);
+            bctx.moveTo(wx + 4, groundTop + 102); bctx.quadraticCurveTo(wx + 5 + sw * 0.5, groundTop + 96, wx + 6 + sw, groundTop + 91);
+            bctx.stroke();
         }
 
         // battle scratches
-        bctx.strokeStyle = 'rgba(35,25,15,0.18)'; bctx.lineWidth = 2;
-        bctx.beginPath(); bctx.moveTo(430, groundTop+36); bctx.lineTo(470, groundTop+58); bctx.stroke();
-        bctx.beginPath(); bctx.moveTo(520, groundTop+74); bctx.lineTo(560, groundTop+56); bctx.stroke();
-        bctx.beginPath(); bctx.moveTo(350, groundTop+82); bctx.lineTo(390, groundTop+70); bctx.stroke();
+        bctx.strokeStyle = 'rgba(35,25,15,0.18)'; bctx.lineWidth = 1.6;
+        bctx.beginPath(); bctx.moveTo(430, groundTop + 36); bctx.quadraticCurveTo(450, groundTop + 48, 470, groundTop + 58);
+        bctx.moveTo(520, groundTop + 74); bctx.quadraticCurveTo(540, groundTop + 64, 560, groundTop + 56); bctx.stroke();
 
         // grave markers
         drawGrave(760, 278); drawGrave(792, 286); drawCross(730, 282);
 
-        // ambient mist / motes
-        for(let i=0;i<12;i++){
-            const px = (i*97 + t*12) % (w+30) - 15;
-            const py = 110 + (i*37 % 140) + Math.sin(t*1.1 + i)*12;
-            bctx.fillStyle = i%3===0 ? 'rgba(255,210,130,0.20)' : (i%3===1 ? 'rgba(210,230,255,0.12)' : 'rgba(180,255,180,0.08)');
-            bctx.fillRect(Math.round(px), Math.round(py), 2, 2);
+        // ambient motes
+        for (let i = 0; i < 12; i++) {
+            const px = (i * 97 + t * 12) % (w + 30) - 15;
+            const py = 110 + (i * 37 % 140) + Math.sin(t * 1.1 + i) * 12;
+            const col = i % 3 === 0 ? 'rgba(255,210,130,0.22)' : (i % 3 === 1 ? 'rgba(210,230,255,0.14)' : 'rgba(180,255,180,0.10)');
+            const gg = bctx.createRadialGradient(px, py, 0.3, px, py, 3.5);
+            gg.addColorStop(0, col); gg.addColorStop(1, 'rgba(0,0,0,0)');
+            bctx.fillStyle = gg; bctx.beginPath(); bctx.arc(px, py, 3.5, 0, Math.PI * 2); bctx.fill();
         }
         // low fog
-        const fog=bctx.createLinearGradient(0,groundTop-20,0,groundTop+50);
-        fog.addColorStop(0,'rgba(180,170,160,0)'); fog.addColorStop(0.5,'rgba(140,130,120,0.07)'); fog.addColorStop(1,'rgba(120,110,100,0)');
-        bctx.fillStyle=fog; bctx.fillRect(0,groundTop-20,w,70);
+        const fog = bctx.createLinearGradient(0, groundTop - 20, 0, groundTop + 50);
+        fog.addColorStop(0, 'rgba(180,170,160,0)'); fog.addColorStop(0.5, 'rgba(140,130,120,0.07)'); fog.addColorStop(1, 'rgba(120,110,100,0)');
+        bctx.fillStyle = fog; bctx.fillRect(0, groundTop - 20, w, 70);
 
         const b = state.battle;
         const heroes = b ? b.heroes : defaultDisplayHeroes();
         const zombies = b ? b.zombies : defaultDisplayZombies();
 
         bctx.save();
-        // draw shadows and units (back to front by y)
-        const all = [...heroes.map(u => ({...u, kind:'hero'})), ...zombies.map(u => ({...u, kind:'zombie'}))].sort((a,b)=>a.y-b.y);
+        const all = [...heroes.map(u => ({ ...u, kind: 'hero' })), ...zombies.map(u => ({ ...u, kind: 'zombie' }))].sort((a, b2) => a.y - b2.y);
         for (const u of all) {
             const rx = (u.id === 'big_zombie') ? 46 : (u.id === 'headless_rider' ? 48 : 36);
             const ry = (u.id === 'big_zombie') ? 9 : 8;
@@ -1760,8 +1810,8 @@
         if (b) { for (const e of b.effects) drawEffect(e); }
         bctx.restore();
 
-        drawTeamHud(30, 16, '???? ?????', heroes, '#5fb0ff', true);
-        drawTeamHud(w - 350, 16, '?????', zombies, '#8fd06a', false);
+        drawTeamHud(30, 16, 'Твой отряд', heroes, '#5fb0ff', true);
+        drawTeamHud(w - 350, 16, 'Враги', zombies, '#8fd06a', false);
 
         bctx.textAlign = 'center';
         bctx.font = 'bold 18px "Courier New", monospace';
@@ -1769,24 +1819,23 @@
         bctx.fillText('VS', w / 2, 38);
         bctx.font = '12px "Courier New", monospace';
         bctx.fillStyle = '#e8d4a0';
-        if (!b) bctx.fillText('?????? ????? ?? 3 ??????...', w / 2, 58);
-        else if (b.over) { bctx.fillStyle = b.winner === 'hero' ? '#8ff0a0' : '#ff9a9a'; bctx.fillText(b.winner === 'hero' ? '??????!' : '?????????', w / 2, 58); }
-        else bctx.fillText(b.turnSide === 'hero' ? '???: ??? ????? (????????? ????)' : '???: ??????? (?????????)', w / 2, 58);
+        if (!b) bctx.fillText('Собери отряд из 3 героев...', w / 2, 58);
+        else if (b.over) { bctx.fillStyle = b.winner === 'hero' ? '#8ff0a0' : '#ff9a9a'; bctx.fillText(b.winner === 'hero' ? 'ПОБЕДА!' : 'ПОРАЖЕНИЕ', w / 2, 58); }
+        else bctx.fillText(b.turnSide === 'hero' ? 'Ход: ваш отряд (случайный боец)' : 'Ход: монстры (случайный)', w / 2, 58);
 
         if (!state.battle && teamSize() === 0) {
             bctx.fillStyle = 'rgba(0,0,0,0.32)';
-            bctx.fillRect(180, 146, 600, 56);
-            bctx.strokeStyle = '#a88952'; bctx.lineWidth = 2; bctx.strokeRect(180, 146, 600, 56);
-            bctx.strokeStyle = 'rgba(255,220,150,0.25)'; bctx.lineWidth = 1; bctx.strokeRect(184, 150, 592, 48);
+            bctx.beginPath(); bctx.roundRect ? bctx.roundRect(180, 146, 600, 56, 6) : bctx.rect(180, 146, 600, 56); bctx.fill();
+            bctx.strokeStyle = '#a88952'; bctx.lineWidth = 2;
+            bctx.beginPath(); bctx.roundRect ? bctx.roundRect(180, 146, 600, 56, 6) : bctx.rect(180, 146, 600, 56); bctx.stroke();
             bctx.fillStyle = '#ffe7a0'; bctx.font = 'bold 20px "Courier New", monospace'; bctx.textAlign = 'center';
-            bctx.fillText('????? ???????? ??????, ????? ??????? ?????!', w / 2, 182);
+            bctx.fillText('Нажми «Собрать отряд», чтобы набрать отряд!', w / 2, 182);
         }
 
-        // vignette
-        const vg = bctx.createRadialGradient(w/2, h*0.45, h*0.2, w/2, h*0.5, h*0.88);
-        vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.50)');
-        bctx.fillStyle = vg; bctx.fillRect(0,0,w,h);
-        bctx.fillStyle = 'rgba(40,25,10,0.12)'; bctx.fillRect(0,0,w,18); bctx.fillRect(0,h-18,w,18);
+        const vg = bctx.createRadialGradient(w / 2, h * 0.45, h * 0.2, w / 2, h * 0.5, h * 0.88);
+        vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.50)');
+        bctx.fillStyle = vg; bctx.fillRect(0, 0, w, h);
+        bctx.fillStyle = 'rgba(40,25,10,0.12)'; bctx.fillRect(0, 0, w, 18); bctx.fillRect(0, h - 18, w, 18);
     }
     function defaultDisplayHeroes() {
         return [0,1,2].map(i => makeUnit({ ...PEASANT, name: '???', hp: 0, maxHp: 1 }, 'hero', i, 3)).map(u => ({...u, id: 'peasant', ghost:true}));
@@ -1799,187 +1848,197 @@
         bctx.beginPath(); bctx.moveTo(x, y + h); bctx.quadraticCurveTo(x + w / 2, y - h * 0.2, x + w, y + h); bctx.closePath(); bctx.fill();
     }
 
+    function stone(x, y, w, h, light, dark) {
+        bctx.beginPath();
+        bctx.moveTo(x + 1, y); bctx.lineTo(x + w - 1, y);
+        bctx.quadraticCurveTo(x + w, y, x + w, y + 1);
+        bctx.lineTo(x + w, y + h - 1); bctx.quadraticCurveTo(x + w, y + h, x + w - 1, y + h);
+        bctx.lineTo(x + 1, y + h); bctx.quadraticCurveTo(x, y + h, x, y + h - 1);
+        bctx.lineTo(x, y + 1); bctx.quadraticCurveTo(x, y, x + 1, y); bctx.closePath();
+        const g = bctx.createLinearGradient(x, y, x + w * 0.4, y + h);
+        g.addColorStop(0, light); g.addColorStop(1, dark);
+        bctx.fillStyle = g; bctx.fill();
+        bctx.strokeStyle = 'rgba(20,16,14,0.25)'; bctx.lineWidth = 0.6; bctx.stroke();
+    }
+
     function drawCastle(x, y) {
         // shadow base
-        bctx.fillStyle = 'rgba(0,0,0,0.18)'; bctx.fillRect(x-6, y+136, 176, 10);
-        // stone walls
-        bctx.fillStyle = '#5f5d59'; bctx.fillRect(x, y+30, 150, 110);
-        bctx.fillStyle = '#7a7772'; bctx.fillRect(x+4, y+34, 142, 102);
-        bctx.fillStyle = '#8a8782'; bctx.fillRect(x+8, y+38, 60, 92);
-        // stone brick texture
-        bctx.fillStyle = 'rgba(0,0,0,0.13)';
-        for (let ry=0; ry<7; ry++) for (let cx2=0; cx2<9; cx2++) {
-            const ox2 = (ry%2)*10; bctx.fillRect(x + 6 + cx2*16 + ox2, y+38 + ry*14, 14, 1);
-            bctx.fillRect(x + 6 + cx2*16 + ox2, y+38 + ry*14, 1, 12);
+        bctx.fillStyle = 'rgba(0,0,0,0.18)';
+        bctx.beginPath(); bctx.ellipse(x + 76, y + 141, 90, 7, 0, 0, Math.PI * 2); bctx.fill();
+        // main wall with gradient
+        const wall = bctx.createLinearGradient(x, y + 30, x + 150, y + 140);
+        wall.addColorStop(0, '#8d8a84'); wall.addColorStop(0.45, '#726f6a'); wall.addColorStop(1, '#565350');
+        stone(x, y + 30, 150, 110, '#8b8882', '#5f5c59');
+        // lit face
+        const side = bctx.createLinearGradient(x, y + 30, x + 65, y + 140);
+        side.addColorStop(0, 'rgba(255,240,210,0.12)'); side.addColorStop(1, 'rgba(255,240,210,0)');
+        bctx.fillStyle = side; bctx.fillRect(x + 2, y + 32, 65, 106);
+        // smooth stone masonry (rounded stones, subtle)
+        for (let ry = 0; ry < 7; ry++) for (let cx2 = 0; cx2 < 8; cx2++) {
+            const ox2 = (ry % 2) * 9;
+            const sx = x + 6 + cx2 * 18 + ox2, sy = y + 38 + ry * 14;
+            if (sx + 15 > x + 148) continue;
+            bctx.strokeStyle = 'rgba(30,26,22,0.16)'; bctx.lineWidth = 0.7;
+            bctx.beginPath(); bctx.roundRect ? bctx.roundRect(sx, sy, 15, 11, 2) : bctx.rect(sx, sy, 15, 11); bctx.stroke();
         }
-        bctx.fillStyle = 'rgba(255,255,255,0.05)';
-        for (let ry=0; ry<5; ry++) for (let cx2=0; cx2<6; cx2++) { bctx.fillRect(x + 14 + cx2*22, y+44 + ry*18, 6, 2); }
-
         // battlements
-        bctx.fillStyle = '#666360';
-        for (let i=0;i<7;i++) bctx.fillRect(x + 4 + i*20, y+18, 14, 16);
-        bctx.fillStyle = '#7e7b76';
-        for (let i=0;i<7;i++) bctx.fillRect(x + 5 + i*20, y+19, 12, 4);
-
+        for (let i = 0; i < 7; i++) stone(x + 4 + i * 20, y + 18, 14, 16, '#878480', '#63605d');
         // left tower
-        bctx.fillStyle = '#585552'; bctx.fillRect(x-10, y+10, 44, 130);
-        bctx.fillStyle = '#74716c'; bctx.fillRect(x-6, y+14, 36, 122);
-        bctx.fillStyle = '#84817c'; bctx.fillRect(x-2, y+20, 10, 110);
-        for (let i=0;i<3;i++) { bctx.fillStyle='#666360'; bctx.fillRect(x-8 + i*14, y, 10, 14); bctx.fillStyle='#7e7b76'; bctx.fillRect(x-7 + i*14, y+1, 8, 3); }
+        stone(x - 10, y + 10, 44, 130, '#8a8782', '#555250');
+        const lt = bctx.createLinearGradient(x - 6, y + 14, x + 30, y + 140);
+        lt.addColorStop(0, 'rgba(255,235,200,0.14)'); lt.addColorStop(1, 'rgba(0,0,0,0.12)');
+        bctx.fillStyle = lt; bctx.fillRect(x - 6, y + 14, 36, 122);
+        for (let i = 0; i < 3; i++) stone(x - 8 + i * 14, y, 10, 14, '#878480', '#63605d');
         // right tower
-        bctx.fillStyle = '#585552'; bctx.fillRect(x+116, y+20, 40, 120);
-        bctx.fillStyle = '#74716c'; bctx.fillRect(x+120, y+24, 32, 112);
-        bctx.fillStyle = '#82807a'; bctx.fillRect(x+124, y+30, 8, 100);
-        for (let i=0;i<3;i++) { bctx.fillStyle='#666360'; bctx.fillRect(x+118 + i*12, y+10, 9, 14); bctx.fillStyle='#7e7b76'; bctx.fillRect(x+119 + i*12, y+11, 7, 3); }
-
-        // gate
-        bctx.fillStyle = '#2a2018'; bctx.fillRect(x+58, y+86, 34, 54);
-        bctx.fillStyle = '#3a2d20'; bctx.fillRect(x+60, y+90, 30, 50);
-        bctx.fillStyle = '#241b14'; bctx.fillRect(x+62, y+92, 12, 48); bctx.fillRect(x+76, y+92, 12, 48);
-        bctx.fillStyle = '#7a5a32'; bctx.fillRect(x+74, y+92, 2, 48); bctx.fillRect(x+60, y+104, 30, 2); bctx.fillRect(x+60, y+120, 30, 2);
-        bctx.fillStyle = '#a8894a'; bctx.fillRect(x+70, y+114, 2, 2); bctx.fillRect(x+78, y+114, 2, 2); // hinges
+        stone(x + 116, y + 20, 40, 120, '#85827d', '#555250');
+        for (let i = 0; i < 3; i++) stone(x + 118 + i * 12, y + 10, 9, 14, '#84817c', '#63605d');
         // gate arch
-        bctx.fillStyle = '#5a4a38'; bctx.fillRect(x+56, y+84, 38, 8);
-        bctx.fillStyle = '#6a5842'; bctx.fillRect(x+58, y+86, 34, 2);
-
-        // windows
-        bctx.fillStyle = '#1f1a18';
-        bctx.fillRect(x+18, y+60, 6, 12); bctx.fillRect(x+38, y+75, 6, 12);
-        bctx.fillRect(x+100, y+72, 6, 12); bctx.fillRect(x+8, y+40, 5, 12); bctx.fillRect(x+130, y+52, 5, 12);
-        bctx.fillRect(x+132, y+84, 5, 10);
-        // window glow
-        bctx.fillStyle = '#f2c86a';
-        bctx.fillRect(x+19, y+62, 4, 7); bctx.fillRect(x+9, y+42, 3, 7); bctx.fillRect(x+131, y+54, 3, 6);
-        bctx.fillStyle = 'rgba(242,200,106,0.18)'; bctx.fillRect(x+16, y+66, 10, 10); bctx.fillRect(x+6, y+46, 10, 10);
-
-        // wooden side door
-        bctx.fillStyle = '#3a2a1a'; bctx.fillRect(x+18, y+108, 14, 32);
-        bctx.fillStyle = '#5a4228'; bctx.fillRect(x+19, y+109, 12, 30);
-        bctx.fillStyle = '#8a6a3a'; bctx.fillRect(x+28, y+122, 2, 2);
-
-        // roof on left tower
-        bctx.fillStyle = '#5a3024'; bctx.fillRect(x-12, y-2, 48, 4);
-        bctx.beginPath(); bctx.moveTo(x-14,y+2); bctx.lineTo(x+12,y-30); bctx.lineTo(x+38,y+2); bctx.closePath(); bctx.fill();
-        bctx.fillStyle = '#7a4634'; bctx.beginPath(); bctx.moveTo(x-6,y+2); bctx.lineTo(x+12,y-22); bctx.lineTo(x+30,y+2); bctx.closePath(); bctx.fill();
-        bctx.fillStyle = '#8a5642'; bctx.fillRect(x+10, y-10, 4, 10);
-        // roof on right tower
-        bctx.fillStyle = '#5a3024'; bctx.beginPath(); bctx.moveTo(x+114,y+10); bctx.lineTo(x+136,y-14); bctx.lineTo(x+158,y+10); bctx.closePath(); bctx.fill();
-        bctx.fillStyle = '#7a4634'; bctx.beginPath(); bctx.moveTo(x+120,y+10); bctx.lineTo(x+136,y-8); bctx.lineTo(x+152,y+10); bctx.closePath(); bctx.fill();
-
-        // flag
-        bctx.fillStyle = '#8a7a62'; bctx.fillRect(x+11, y-44, 2, 18);
-        bctx.fillStyle = '#c4442e'; bctx.fillRect(x+13, y-42, 14, 8);
-        bctx.fillRect(x+13, y-36, 9, 2);
-        bctx.fillStyle = '#e8d08a'; bctx.fillRect(x+16, y-40, 2, 4); bctx.fillRect(x+15, y-39, 4, 2); // emblem
-
+        bctx.beginPath();
+        bctx.moveTo(x + 58, y + 140); bctx.lineTo(x + 58, y + 100);
+        bctx.arc(x + 75, y + 100, 17, Math.PI, 0);
+        bctx.lineTo(x + 92, y + 140); bctx.closePath();
+        bctx.fillStyle = '#3a2c1e'; bctx.fill();
+        bctx.strokeStyle = '#5a4a38'; bctx.lineWidth = 3; bctx.stroke();
+        bctx.save(); bctx.clip();
+        bctx.fillStyle = '#2a2018';
+        for (let i = 0; i < 4; i++) bctx.fillRect(x + 60 + i * 8, y + 84, 2, 56);
+        bctx.fillStyle = 'rgba(180,140,80,0.35)';
+        bctx.fillRect(x + 60, y + 105, 30, 1.5); bctx.fillRect(x + 60, y + 121, 30, 1.5);
+        bctx.restore();
+        // arch voussoirs
+        bctx.strokeStyle = '#6a5842'; bctx.lineWidth = 4;
+        bctx.beginPath(); bctx.arc(x + 75, y + 100, 19, Math.PI, 0); bctx.stroke();
+        // windows (arched, glowing)
+        const wins = [[x+18,y+60,6,12,1],[x+38,y+75,6,12,0],[x+100,y+72,6,12,0],[x+8,y+40,5,12,1],[x+130,y+52,5,12,1],[x+132,y+84,5,10,0]];
+        for (const [wx,wy,ww,wh,lit] of wins) {
+            bctx.beginPath();
+            bctx.moveTo(wx, wy + wh); bctx.lineTo(wx, wy + ww/2);
+            bctx.arc(wx + ww/2, wy + ww/2, ww/2, Math.PI, 0);
+            bctx.lineTo(wx + ww, wy + wh); bctx.closePath();
+            bctx.fillStyle = lit ? '#f2c86a' : '#1f1a18'; bctx.fill();
+            bctx.strokeStyle = '#4a433d'; bctx.lineWidth = 1; bctx.stroke();
+            if (lit) {
+                const lg = bctx.createRadialGradient(wx + ww/2, wy + wh/2, 1, wx + ww/2, wy + wh/2, 12);
+                lg.addColorStop(0, 'rgba(255,200,100,0.28)'); lg.addColorStop(1, 'rgba(255,200,100,0)');
+                bctx.fillStyle = lg; bctx.beginPath(); bctx.arc(wx + ww/2, wy + wh/2, 12, 0, Math.PI * 2); bctx.fill();
+            }
+        }
+        // side door
+        bctx.beginPath(); bctx.moveTo(x + 18, y + 140); bctx.lineTo(x + 18, y + 116);
+        bctx.arc(x + 25, y + 116, 7, Math.PI, 0); bctx.lineTo(x + 32, y + 140); bctx.closePath();
+        bctx.fillStyle = '#4a3520'; bctx.fill(); bctx.strokeStyle = '#2a1e12'; bctx.stroke();
+        // conical tower roofs
+        bctx.beginPath(); bctx.moveTo(x - 14, y + 2); bctx.lineTo(x + 12, y - 30); bctx.lineTo(x + 38, y + 2); bctx.closePath();
+        bctx.fillStyle = vGrad(bctx, x - 14, y - 30, x + 38, y + 2, '#8e5240', '#4f2a20'); bctx.fill();
+        bctx.strokeStyle = '#38201a'; bctx.lineWidth = 1; bctx.stroke();
+        bctx.beginPath(); bctx.moveTo(x + 114, y + 10); bctx.lineTo(x + 136, y - 14); bctx.lineTo(x + 158, y + 10); bctx.closePath();
+        bctx.fillStyle = vGrad(bctx, x + 114, y - 14, x + 158, y + 10, '#8e5240', '#4f2a20'); bctx.fill(); bctx.stroke();
         // banner on wall
-        bctx.fillStyle = '#2f5ea8'; bctx.fillRect(x+96, y+52, 10, 20);
-        bctx.fillStyle = '#3f78cc'; bctx.fillRect(x+97, y+53, 8, 14);
-        bctx.fillStyle = '#e8d08a'; bctx.fillRect(x+100, y+57, 2, 6); bctx.fillRect(x+99, y+59, 4, 2);
-        bctx.fillStyle = '#7a6a52'; bctx.fillRect(x+95, y+50, 12, 2);
+        bctx.fillStyle = '#7a6a52'; bctx.fillRect(x + 95, y + 50, 12, 2);
+        bctx.beginPath(); bctx.moveTo(x + 96, y + 52); bctx.lineTo(x + 106, y + 52); bctx.lineTo(x + 106, y + 70);
+        bctx.lineTo(x + 101, y + 66); bctx.lineTo(x + 96, y + 70); bctx.closePath();
+        bctx.fillStyle = vGrad(bctx, x + 96, y + 52, x + 106, y + 70, '#4a82d8', '#264d94'); bctx.fill();
+        bctx.fillStyle = '#f0d78a'; bctx.beginPath(); bctx.arc(x + 101, y + 59, 2, 0, Math.PI * 2); bctx.fill();
     }
 
     function drawRuinedTower(x, y) {
-        // shadow
-        bctx.fillStyle = 'rgba(0,0,0,0.2)'; bctx.fillRect(x-10, y+166, 96, 10);
-        // main tower body
-        bctx.fillStyle = '#4f4b48'; bctx.fillRect(x, y+20, 64, 150);
-        bctx.fillStyle = '#6a6562'; bctx.fillRect(x+4, y+24, 56, 142);
-        bctx.fillStyle = '#7a7572'; bctx.fillRect(x+8, y+30, 18, 130);
-        // stone texture
-        bctx.fillStyle = 'rgba(0,0,0,0.14)';
-        for (let ry=0; ry<9; ry++) for (let cx2=0; cx2<4; cx2++) {
-            const ox2 = (ry%2)*8; bctx.fillRect(x + 6 + cx2*14 + ox2, y+28 + ry*14, 12, 1);
-            bctx.fillRect(x + 6 + cx2*14 + ox2, y+28 + ry*14, 1, 12);
+        bctx.fillStyle = 'rgba(0,0,0,0.2)';
+        bctx.beginPath(); bctx.ellipse(x + 32, y + 171, 52, 7, 0, 0, Math.PI * 2); bctx.fill();
+        stone(x, y + 20, 64, 150, '#787370', '#4a4644');
+        const g = bctx.createLinearGradient(x, y + 20, x + 64, y + 170);
+        g.addColorStop(0, 'rgba(255,220,190,0.10)'); g.addColorStop(0.5, 'rgba(0,0,0,0.08)'); g.addColorStop(1, 'rgba(0,0,0,0.28)');
+        bctx.fillStyle = g; bctx.fillRect(x + 2, y + 22, 60, 146);
+        for (let ry = 0; ry < 9; ry++) for (let cx2 = 0; cx2 < 4; cx2++) {
+            const ox2 = (ry % 2) * 8;
+            const sx = x + 6 + cx2 * 14 + ox2, sy = y + 28 + ry * 14;
+            if (sx + 12 > x + 62) continue;
+            bctx.strokeStyle = 'rgba(20,16,14,0.18)'; bctx.lineWidth = 0.7;
+            bctx.beginPath(); bctx.roundRect ? bctx.roundRect(sx, sy, 12, 11, 2) : bctx.rect(sx, sy, 12, 11); bctx.stroke();
         }
-        // broken top
-        bctx.fillStyle = '#5a5552';
-        bctx.fillRect(x-2, y+20, 12, 10); bctx.fillRect(x+18, y+8, 12, 16); bctx.fillRect(x+42, y+14, 14, 10);
-        bctx.fillRect(x+56, y+24, 10, 10); bctx.fillRect(x+28, y+14, 6, 8);
-        bctx.fillStyle = '#6a6562';
-        bctx.fillRect(x+20, y+10, 8, 10); bctx.fillRect(x+44, y+16, 10, 6);
-
-        // dark window holes
-        bctx.fillStyle = '#1a1614';
-        bctx.fillRect(x+14, y+50, 8, 16); bctx.fillRect(x+38, y+78, 8, 14); bctx.fillRect(x+14, y+104, 8, 16);
-        bctx.fillStyle = '#2a2422';
-        bctx.fillRect(x+15, y+52, 6, 12); bctx.fillRect(x+39, y+80, 6, 10);
-
-        // cracks / damage
-        bctx.fillStyle = '#3a3532';
-        bctx.fillRect(x+28, y+36, 2, 34); bctx.fillRect(x+20, y+68, 10, 2); bctx.fillRect(x+40, y+108, 2, 30);
-        bctx.fillRect(x+12, y+132, 18, 2); bctx.fillRect(x+46, y+56, 2, 18);
-        // missing stones
-        bctx.fillStyle = '#3f3a36';
-        bctx.fillRect(x+8, y+72, 6, 4); bctx.fillRect(x+50, y+120, 8, 4); bctx.fillRect(x+6, y+146, 10, 4);
-
-        // rubble base
-        bctx.fillStyle = '#5a5552';
-        bctx.fillRect(x-16, y+150, 28, 20); bctx.fillRect(x+52, y+154, 30, 16); bctx.fillRect(x-8, y+162, 18, 8);
-        bctx.fillStyle = '#6a6562';
-        bctx.fillRect(x-12, y+154, 16, 10); bctx.fillRect(x+58, y+158, 18, 8); bctx.fillRect(x+24, y+166, 16, 6);
-        bctx.fillStyle = '#7a7572'; bctx.fillRect(x-8, y+156, 6, 4); bctx.fillRect(x+62, y+160, 6, 4);
-
+        // jagged broken top
+        const top = [[x-2,y+24],[x+2,y+14],[x+10,y+20],[x+18,y+6],[x+28,y+16],[x+34,y+10],[x+44,y+14],[x+52,y+22],[x+62,y+18],[x+66,y+28]];
+        bctx.beginPath(); bctx.moveTo(top[0][0], top[0][1]);
+        for (let i=1;i<top.length;i++) bctx.lineTo(top[i][0], top[i][1]);
+        bctx.lineTo(x + 64, y + 30); bctx.lineTo(x, y + 30); bctx.closePath();
+        bctx.fillStyle = '#66615e'; bctx.fill(); bctx.strokeStyle = '#3a3533'; bctx.lineWidth = 1; bctx.stroke();
+        // arched window holes
+        for (const [wx,wy] of [[x+14,y+50],[x+38,y+78],[x+14,y+104]]) {
+            bctx.beginPath(); bctx.moveTo(wx, wy + 16); bctx.lineTo(wx, wy + 4);
+            bctx.arc(wx + 4, wy + 4, 4, Math.PI, 0); bctx.lineTo(wx + 8, wy + 16); bctx.closePath();
+            bctx.fillStyle = '#1a1614'; bctx.fill();
+        }
+        // cracks
+        bctx.strokeStyle = '#3a3532'; bctx.lineWidth = 1.2;
+        bctx.beginPath(); bctx.moveTo(x + 28, y + 36); bctx.lineTo(x + 31, y + 56); bctx.lineTo(x + 26, y + 70);
+        bctx.moveTo(x + 40, y + 108); bctx.lineTo(x + 42, y + 136); bctx.stroke();
+        // rubble
+        const rocks = [[x-16,y+160,26,14],[x+48,y+162,30,12],[x-8,y+166,18,8],[x+24,y+168,18,7]];
+        for (const [rx,ry,rw,rh] of rocks) {
+            bctx.beginPath(); bctx.ellipse(rx + rw/2, ry + rh/2, rw/2, rh/2, 0, 0, Math.PI*2);
+            bctx.fillStyle = '#625d5a'; bctx.fill(); bctx.strokeStyle = '#3c3836'; bctx.lineWidth = 0.8; bctx.stroke();
+        }
+        // eerie green glow
+        const eg = bctx.createRadialGradient(x + 18, y + 112, 1, x + 18, y + 112, 18);
+        eg.addColorStop(0, 'rgba(130,240,120,0.28)'); eg.addColorStop(1, 'rgba(130,240,120,0)');
+        bctx.fillStyle = eg; bctx.beginPath(); bctx.arc(x + 18, y + 112, 18, 0, Math.PI*2); bctx.fill();
         // dead vine
-        bctx.fillStyle = '#3a3a28';
-        bctx.fillRect(x+54, y+58, 2, 56); bctx.fillRect(x+50, y+74, 4, 2); bctx.fillRect(x+56, y+92, 5, 2); bctx.fillRect(x+48, y+108, 4, 2);
-        bctx.fillStyle = '#4a4a34'; bctx.fillRect(x+49, y+73, 2, 2); bctx.fillRect(x+58, y+91, 2, 2);
-
-        // eerie glow from inside
-        bctx.fillStyle = 'rgba(120, 220, 110, 0.10)'; bctx.fillRect(x+10, y+100, 16, 22);
-        bctx.fillStyle = 'rgba(140, 240, 130, 0.18)'; bctx.fillRect(x+13, y+106, 10, 12);
-        bctx.fillStyle = '#7fdc72'; bctx.fillRect(x+16, y+110, 2, 2); bctx.fillRect(x+20, y+114, 2, 2);
-
-        // hanging rag/banner
-        bctx.fillStyle = '#5a4a3a'; bctx.fillRect(x+34, y+18, 1, 16);
-        bctx.fillStyle = '#6a5a52'; bctx.fillRect(x+35, y+20, 8, 10); bctx.fillRect(x+36, y+30, 6, 3);
+        bctx.strokeStyle = '#3d402b'; bctx.lineWidth = 1.3;
+        bctx.beginPath(); bctx.moveTo(x + 54, y + 58); bctx.bezierCurveTo(x + 58, y + 80, x + 50, y + 96, x + 56, y + 114); bctx.stroke();
     }
 
     function drawTree(x, y, scale) {
         const s = scale;
-        // trunk
-        bctx.fillStyle = '#4f3824';
-        bctx.fillRect(x, y, Math.round(8*s), Math.round(36*s));
-        bctx.fillStyle = '#7a5a3a';
-        bctx.fillRect(x+1, y+2, Math.round(3*s), Math.round(30*s));
-        bctx.fillStyle = '#3f2d1d';
-        bctx.fillRect(x+Math.round(5*s), y+6, Math.round(2*s), Math.round(24*s));
-        // roots
-        bctx.fillStyle = '#4a3522';
-        bctx.fillRect(x-Math.round(3*s), y+Math.round(30*s), Math.round(4*s), Math.round(4*s));
-        bctx.fillRect(x+Math.round(7*s), y+Math.round(30*s), Math.round(4*s), Math.round(4*s));
-        // canopy (pixel clusters)
-        bctx.fillStyle = '#2f4a22';
-        bctx.fillRect(x - Math.round(16*s), y - Math.round(8*s), Math.round(40*s), Math.round(16*s));
-        bctx.fillRect(x - Math.round(10*s), y - Math.round(22*s), Math.round(28*s), Math.round(16*s));
-        bctx.fillRect(x - Math.round(3*s), y - Math.round(32*s), Math.round(14*s), Math.round(12*s));
-        bctx.fillStyle = '#587a38';
-        bctx.fillRect(x - Math.round(12*s), y - Math.round(6*s), Math.round(16*s), Math.round(10*s));
-        bctx.fillRect(x - Math.round(5*s), y - Math.round(20*s), Math.round(12*s), Math.round(10*s));
-        bctx.fillStyle = '#6f9550';
-        bctx.fillRect(x - Math.round(8*s), y - Math.round(16*s), Math.round(6*s), Math.round(4*s));
-        bctx.fillRect(x + Math.round(2*s), y - Math.round(10*s), Math.round(5*s), Math.round(3*s));
-        bctx.fillStyle = '#263c1c';
-        bctx.fillRect(x + Math.round(10*s), y - Math.round(2*s), Math.round(10*s), Math.round(10*s));
-        bctx.fillRect(x - Math.round(14*s), y + Math.round(2*s), Math.round(8*s), Math.round(6*s));
+        // trunk with taper + roots
+        bctx.beginPath();
+        bctx.moveTo(x - 2*s, y); bctx.quadraticCurveTo(x, y + 20*s, x - 6*s, y + 36*s);
+        bctx.lineTo(x + 2*s, y + 36*s); bctx.quadraticCurveTo(x + 6*s, y + 18*s, x + 7*s, y);
+        bctx.closePath();
+        bctx.fillStyle = vGrad(bctx, x, y, x + 8*s, y + 36*s, '#7d5b3a', '#3e2b1b'); bctx.fill();
+        bctx.strokeStyle = '#2d1f14'; bctx.lineWidth = 0.8; bctx.stroke();
+        // branches
+        bctx.strokeStyle = '#4c3420'; bctx.lineWidth = 2.2*s;
+        bctx.beginPath(); bctx.moveTo(x + 2*s, y + 6*s); bctx.lineTo(x - 10*s, y - 6*s);
+        bctx.moveTo(x + 3*s, y + 4*s); bctx.lineTo(x + 14*s, y - 8*s); bctx.stroke();
+        // layered organic canopy (blobs)
+        const blobs = [[x+2*s,y-18*s,16*s,12*s,'#2e4a22'],[x-10*s,y-8*s,12*s,9*s,'#365427'],
+                       [x+14*s,y-10*s,12*s,9*s,'#29421e'],[x+2*s,y-26*s,10*s,8*s,'#3d5d2c'],
+                       [x-4*s,y-14*s,9*s,7*s,'#567a38'],[x+8*s,y-20*s,7*s,6*s,'#648c42']];
+        for (const [bx,by,rx,ry,col] of blobs) {
+            bctx.beginPath(); bctx.ellipse(bx, by, rx, ry, 0, 0, Math.PI*2);
+            bctx.fillStyle = col; bctx.fill();
+        }
+        // rim light
+        bctx.beginPath(); bctx.ellipse(x - 2*s, y - 24*s, 8*s, 4*s, -0.3, 0, Math.PI*2);
+        bctx.fillStyle = 'rgba(180,210,120,0.16)'; bctx.fill();
     }
 
     function drawGrave(x, y) {
-        bctx.fillStyle = '#6a6662'; bctx.fillRect(x, y, 10, 16);
-        bctx.fillStyle = '#7f7b76'; bctx.fillRect(x+1, y+1, 8, 13);
-        bctx.fillStyle = '#5a5652'; bctx.fillRect(x-1, y+14, 12, 4);
-        bctx.fillStyle = '#4a3f2e'; bctx.fillRect(x-4, y+16, 18, 4);
+        bctx.beginPath(); bctx.moveTo(x, y + 16); bctx.lineTo(x, y + 4);
+        bctx.arc(x + 5, y + 4, 5, Math.PI, 0); bctx.lineTo(x + 10, y + 16); bctx.closePath();
+        bctx.fillStyle = vGrad(bctx, x, y, x + 10, y + 16, '#8c8883', '#5a5652'); bctx.fill();
+        bctx.strokeStyle = '#3f3b38'; bctx.lineWidth = 0.8; bctx.stroke();
+        bctx.strokeStyle = 'rgba(30,26,22,0.35)'; bctx.lineWidth = 0.8;
+        bctx.beginPath(); bctx.moveTo(x + 3, y + 7); bctx.lineTo(x + 7, y + 12); bctx.stroke();
+        bctx.beginPath(); bctx.ellipse(x + 5, y + 18, 9, 2.5, 0, 0, Math.PI*2);
+        bctx.fillStyle = '#4a3f2e'; bctx.fill();
     }
     function drawCross(x, y) {
-        bctx.fillStyle = '#5a4632'; bctx.fillRect(x+4, y, 4, 22); bctx.fillRect(x-2, y+5, 16, 4);
-        bctx.fillStyle = '#6f5a42'; bctx.fillRect(x+5, y+1, 2, 20); bctx.fillRect(x-1, y+6, 14, 2);
-        bctx.fillStyle = '#4a3f2e'; bctx.fillRect(x-4, y+20, 20, 4);
+        bctx.save();
+        bctx.fillStyle = vGrad(bctx, x, y, x + 8, y + 22, '#7a6248', '#4a3826');
+        bctx.beginPath();
+        bctx.roundRect ? bctx.roundRect(x + 4, y, 4, 22, 1) : bctx.rect(x + 4, y, 4, 22);
+        bctx.roundRect ? bctx.roundRect(x - 2, y + 5, 16, 4, 1) : bctx.rect(x - 2, y + 5, 16, 4);
+        bctx.fill(); bctx.strokeStyle = '#352618'; bctx.lineWidth = 0.8; bctx.stroke();
+        bctx.beginPath(); bctx.ellipse(x + 6, y + 22, 10, 2.5, 0, 0, Math.PI*2);
+        bctx.fillStyle = '#4a3f2e'; bctx.fill();
+        bctx.restore();
     }
     function drawShadow(cx, cy, rx, ry) {
-        bctx.fillStyle = 'rgba(0,0,0,0.28)';
+        const g = bctx.createRadialGradient(cx, cy, 1, cx, cy, rx);
+        g.addColorStop(0, 'rgba(0,0,0,0.34)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        bctx.fillStyle = g;
         bctx.beginPath(); bctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); bctx.fill();
     }
-
     function drawEffect(e) {
         const t = Math.max(0, Math.min(1, e.life / e.maxLife));
         bctx.save();
@@ -2158,15 +2217,10 @@
         bctx.restore();
     }
     function drawBattleCharacter(x, y, type, faceLeft, fighter) {
-        bctx.save();
         const t = state.animTime || 0;
         const hit = fighter ? (fighter.hitOffset || 0) : 0;
         const flash = fighter && fighter.flash > 0;
         const dead = fighter && fighter.hp <= 0 && !fighter.ghost;
-        const dir = faceLeft ? -1 : 1;
-        let scale = 3.0;
-        if (type === 'big_zombie') scale = 3.45;
-        if (type === 'headless_rider') scale = 3.2;
         const atk = fighter ? (fighter.attackAnim || 0) : 0;
         const atkType = fighter ? fighter.attackType : null;
 
@@ -2179,128 +2233,66 @@
             else if (atkType === 'peasant') { lungeX = p * 11; lungeY = -p * 2; lean = p * 0.07; }
             else if (atkType === 'archer' || atkType === 'skeleton_archer') { lungeX = -p * 7; lean = -p * 0.04; }
             else if (atkType === 'crossbow') { lungeX = -p * 5; lungeY = p * 1; lean = -p * 0.03; }
-            else if (atkType === 'mage' || atkType === 'necromancer') { lungeY = -p * 6; lungeX = p * 2; stretch = 1 + p*0.03; squash = 1 - p*0.02; }
+            else if (atkType === 'mage' || atkType === 'necromancer') { lungeY = -p * 6; lungeX = p * 2; stretch = 1 + p * 0.03; squash = 1 - p * 0.02; }
             else if (atkType === 'zombie' || atkType === 'ghoul') { lungeX = p * 15; lungeY = -p * 3; lean = p * 0.09; }
-            else if (atkType === 'big_zombie') { lungeX = p * 18; lungeY = -p * 2; lean = p * 0.10; stretch = 1 + p*0.02; }
+            else if (atkType === 'big_zombie') { lungeX = p * 18; lungeY = -p * 2; lean = p * 0.10; stretch = 1 + p * 0.02; }
             else { lungeX = p * 8; }
         }
         const hurt = fighter ? (fighter.hurtAnim || 0) : 0;
         const hurtP = Math.sin(hurt * Math.PI);
         if (hurtP > 0 && !dead) { lungeX -= hurtP * 7; lungeY += hurtP * 1; lean -= hurtP * 0.05; }
 
-        const idle = (!dead && atk === 0 && hurtP === 0) ? (Math.sin(t*2.2 + (fighter ? fighter.x*0.07 : 0)) * 0.8) : 0;
-        const idleS = (!dead && atk === 0 && hurtP === 0) ? (1 + Math.sin(t*2.2 + (fighter ? fighter.x*0.07 : 0)) * 0.008) : 1;
+        const idle = (!dead && atk === 0 && hurtP === 0) ? (Math.sin(t * 2.2 + (fighter ? fighter.x * 0.07 : 0)) * 0.8) : 0;
+        const idleS = (!dead && atk === 0 && hurtP === 0) ? (1 + Math.sin(t * 2.2 + (fighter ? fighter.x * 0.07 : 0)) * 0.008) : 1;
         const tx = x + (faceLeft ? hit : -hit) + (faceLeft ? -lungeX : lungeX);
         const ty = y + lungeY + idle;
 
+        // active-turn ground aura
         if (!dead && (atk > 0 || (state.battle && !state.battle.over && ((state.battle.turnSide === 'hero' && !faceLeft) || (state.battle.turnSide === 'zombie' && faceLeft))))) {
-            const isCaster = atkType === 'mage' || atkType === 'necromancer';
-            const c = (type==='necromancer'||type==='ghoul'||type==='zombie'||type==='big_zombie'||type==='skeleton'||type==='skeleton_archer'||type==='headless_rider') ? 'rgba(140,255,140,' : 'rgba(120,200,255,';
-            drawGroundDecal(bctx, tx, y+2, 30 + (isCaster?8:0), 8, c + (0.10 + (atk>0?0.08:0)).toFixed(3) + ')', 1);
+            const caster = atkType === 'mage' || atkType === 'necromancer';
+            const col = (type === 'necromancer' || type === 'ghoul' || type === 'zombie' || type === 'big_zombie' || type === 'skeleton' || type === 'skeleton_archer' || type === 'headless_rider')
+                ? 'rgba(140,255,140,' : 'rgba(120,200,255,';
+            bctx.fillStyle = col + (0.08 + (atk > 0 ? 0.08 : 0)).toFixed(3) + ')';
+            bctx.beginPath(); bctx.ellipse(tx, y + 2, 32 + (caster ? 8 : 0), 8, 0, 0, Math.PI * 2); bctx.fill();
         }
 
-        drawSpriteHD(bctx, tx, ty, type, {
-            scale: scale * (squash/1) * idleS,
-            flip: faceLeft,
-            lean: lean,
-            flash: flash,
-            hurt: hurtP > 0.1,
-            dead: dead,
-            active: atk > 0.15,
-            side: faceLeft ? 'zombie' : 'hero'
-        });
+        let scale = 2.15;
+        if (type === 'big_zombie') scale = 2.5;
+        if (type === 'headless_rider') scale = 2.3;
 
+        bctx.save();
+        bctx.translate(tx, ty);
+        bctx.scale(faceLeft ? -scale : scale, scale);
+        if (lean) bctx.transform(1, 0, lean, 1, 0, 0);
+        bctx.scale(squash, stretch * idleS);
+        // soft rim glow
+        if (!dead && atk > 0) {
+            const gg = bctx.createRadialGradient(0, -24, 3, 0, -24, 28);
+            gg.addColorStop(0, faceLeft ? 'rgba(140,255,140,0.14)' : 'rgba(130,200,255,0.14)');
+            gg.addColorStop(1, 'rgba(0,0,0,0)');
+            bctx.fillStyle = gg; bctx.beginPath(); bctx.arc(0, -24, 28, 0, Math.PI * 2); bctx.fill();
+        }
+        drawVectorCreature(bctx, type, {
+            phase: t, attack: atk, hurt: hurtP, dead: dead, flash: flash, x: x,
+        });
         bctx.restore();
 
+        // ground dust on heavy attacks
         if (atk > 0.15 && !dead && (atkType === 'rider' || atkType === 'headless_rider' || atkType === 'big_zombie' || atkType === 'knight')) {
-            bctx.fillStyle = 'rgba(170,145,100,0.25)';
-            bctx.fillRect(x - 26, y + 2, 16, 4);
-            bctx.fillRect(x + 12, y + 4, 12, 3);
+            for (let i = 0; i < 3; i++) {
+                bctx.fillStyle = 'rgba(180,155,110,' + (0.22 * (1 - i * 0.25)).toFixed(3) + ')';
+                bctx.beginPath(); bctx.ellipse(x - 20 - i * 12, y + 3 + i, 7 - i, 2.5, 0, 0, Math.PI * 2); bctx.fill();
+            }
         }
+        // magic glow under caster
         if (atk > 0.1 && !dead && (atkType === 'mage' || atkType === 'necromancer')) {
-            const col = atkType === 'necromancer' ? 'rgba(140,90,220,' : 'rgba(255,160,60,';
-            bctx.fillStyle = col + (0.10 + atk*0.12).toFixed(3) + ')';
-            bctx.beginPath(); bctx.ellipse(x, y+4, 34, 8, 0, 0, Math.PI*2); bctx.fill();
+            const col = atkType === 'necromancer' ? 'rgba(150,90,230,' : 'rgba(255,160,60,';
+            const gg = bctx.createRadialGradient(x, y + 2, 2, x, y + 2, 36);
+            gg.addColorStop(0, col + (0.28 + atk * 0.15).toFixed(3) + ')');
+            gg.addColorStop(1, col + '0)');
+            bctx.fillStyle = gg; bctx.beginPath(); bctx.ellipse(x, y + 2, 36, 10, 0, 0, Math.PI * 2); bctx.fill();
         }
     }
-    const spriteCache = Object.create(null);
-    function getSpriteCanvas(type) {
-        if (spriteCache[type]) return spriteCache[type];
-        const c = document.createElement('canvas');
-        c.width = 32; c.height = 32;
-        const cx = c.getContext('2d');
-        cx.imageSmoothingEnabled = false;
-        drawCharacter(c, cx, type);
-        spriteCache[type] = c;
-        return c;
-    }
-
-    // PixiJS-style HD render layer (procedural textures, no external assets)
-    const GFX = { noise:null, noise2:null, ready:false };
-    function makeNoise(size, alphaBase){
-        const c=document.createElement('canvas'); c.width=c.height=size;
-        const x=c.getContext('2d'); const img=x.createImageData(size,size);
-        for(let i=0;i<img.data.length;i+=4){ const v=Math.random()*255|0; img.data[i]=img.data[i+1]=img.data[i+2]=v; img.data[i+3]=Math.random()<0.35?alphaBase:0; }
-        x.putImageData(img,0,0); return c;
-    }
-    function ensureGfx(){ if(GFX.ready) return; GFX.noise=makeNoise(128,28); GFX.noise2=makeNoise(64,18); GFX.ready=true; }
-
-    function drawSpriteHD(ctx,x,y,type,opts){
-        opts=opts||{};
-        const scale=opts.scale||3.2;
-        const off=getSpriteCanvas(type);
-        const w=off.width*scale, h=off.height*scale;
-        ctx.save();
-        ctx.translate(x,y);
-        if(opts.flip) ctx.scale(-1,1);
-        if(opts.lean) ctx.transform(1,0,opts.lean,1,0,0);
-        ctx.imageSmoothingEnabled=true;
-        // soft shadow/glow
-        ctx.save(); ctx.globalAlpha = opts.dead?0.10:0.22; ctx.filter='blur(2px)'; ctx.drawImage(off,-w/2,-h+scale*2,w,h); ctx.restore();
-        ctx.filter='none';
-        // outline pass for readability
-        ctx.save(); ctx.globalAlpha = opts.dead?0.12:0.35;
-        const o=Math.max(1,scale*0.18);
-        for(const [dx,dy] of [[-o,0],[o,0],[0,-o],[0,o]]) ctx.drawImage(off,-w/2+dx,-h+dy,w,h);
-        ctx.globalCompositeOperation='source-atop'; ctx.fillStyle='#120c08'; ctx.fillRect(-w,-h*2,w*2,h*3); ctx.restore();
-        ctx.globalCompositeOperation='source-over';
-        // main sprite (smoothed upscale)
-        ctx.globalAlpha = opts.dead?0.45:1;
-        ctx.drawImage(off,-w/2,-h,w,h);
-        // color grade / material sheen
-        ctx.globalCompositeOperation='source-atop';
-        const g=ctx.createLinearGradient(0,-h,0,0);
-        g.addColorStop(0,'rgba(255,255,255,0.16)'); g.addColorStop(0.45,'rgba(255,255,255,0.0)'); g.addColorStop(1,'rgba(0,0,0,0.22)');
-        ctx.fillStyle=g; ctx.fillRect(-w/2,-h,w,h);
-        // subtle rim light
-        ctx.globalAlpha = opts.dead?0.05:0.16;
-        const rim=ctx.createLinearGradient(-w/2,0,w/2,0);
-        rim.addColorStop(0,'rgba(120,180,255,0.0)'); rim.addColorStop(0.5,'rgba(120,180,255,0.0)'); rim.addColorStop(1,'rgba(255,220,150,0.9)');
-        ctx.fillStyle=rim; ctx.fillRect(-w/2,-h,w,h);
-        ctx.globalAlpha=1;
-        ctx.globalCompositeOperation='source-over';
-        // hit flash
-        if(opts.flash && !opts.dead){
-            ctx.globalCompositeOperation='source-atop';
-            ctx.fillStyle = opts.hurt ? '#ffb0a0' : '#fff6d0';
-            ctx.globalAlpha = 0.65; ctx.fillRect(-w/2,-h,w,h);
-            ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
-        }
-        // selection glow for active attacker
-        if(opts.active && !opts.dead){
-            ctx.save(); ctx.globalAlpha=0.35+0.15*Math.sin((state.animTime||0)*8);
-            ctx.strokeStyle=opts.side==='hero'?'#8fd4ff':'#b6ff8f'; ctx.lineWidth=2; ctx.strokeRect(-w/2+2,-h+2,w-4,h-2);
-            ctx.restore();
-        }
-        ctx.restore();
-    }
-
-    function drawGroundDecal(ctx,x,y,rx,ry,color,a){
-        ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=color;
-        ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2); ctx.fill();
-        ctx.restore();
-    }
-
     function drawTeamHud(x, y, label, units, color, alignLeft) {
         bctx.textAlign = alignLeft ? 'left' : 'right';
         bctx.fillStyle = '#ffe6a3';

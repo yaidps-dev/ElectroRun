@@ -1502,15 +1502,15 @@
             const reward = 15 + Math.floor(Math.random() * 10);
             state.gold += reward;
             logBattle(`Победа! Отряд уничтожил всех врагов. Награда: +${reward} золота.`);
-            setSlotMessage('Победа! Нажми «Новый раунд», чтобы сыграть снова.', '#8ff0a0');
+            setSlotMessage('Победа! Нажми «Собрать отряд», чтобы начать новый раунд.', '#8ff0a0');
             sfxWin();
         } else {
             logBattle('Поражение... Враги одолели ваш отряд. Попробуйте снова!');
-            setSlotMessage('Поражение. Нажми «Новый раунд» или «Сбросить игру».', '#ff9a9a');
+            setSlotMessage('Поражение. Нажми «Собрать отряд», чтобы начать новый раунд.', '#ff9a9a');
             sfxLose();
         }
         updateHud();
-        spinBtn.disabled = true;
+        spinBtn.disabled = false;
     }
 
     // -------------------------------------------------------------
@@ -2393,7 +2393,11 @@
     // -------------------------------------------------------------
     // EVENTS
     // -------------------------------------------------------------
-    spinBtn.addEventListener('click', () => { if (state.awaitingBattle) startFromPause(); else spin(); });
+    spinBtn.addEventListener('click', () => {
+        if (state.awaitingBattle) { startFromPause(); return; }
+        if (state.battle && state.battle.over) { ensureAudio(); prepareRound(true); return; }
+        spin();
+    });
     document.getElementById('newRoundBtn').addEventListener('click', () => { ensureAudio(); newRound(); });
     document.getElementById('resetBtn').addEventListener('click', () => { ensureAudio(); resetGame(); });
     document.getElementById('helpBtn').addEventListener('click', () => {

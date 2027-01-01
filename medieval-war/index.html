@@ -452,6 +452,7 @@
         settings: { sound: true, speed: 1, showDamage: true },
         nextBuffs: { hp: 0, dmg: 0, extraAttempt: 0 },
         forecast: null,
+        animTime: 0,
     };
 
     // -------------------------------------------------------------
@@ -1633,65 +1634,101 @@
     // -------------------------------------------------------------
     function drawBattle() {
         const w = battleCanvas.width, h = battleCanvas.height;
+        const t = state.animTime || 0;
         bctx.imageSmoothingEnabled = false;
         bctx.clearRect(0, 0, w, h);
         const groundTop = 300;
 
-        // --- Sky (medieval dusk, layered) ---
+        // --- Sky (richer dusk, layered) ---
         const sky = bctx.createLinearGradient(0, 0, 0, h);
-        sky.addColorStop(0, '#1f2f4a');
-        sky.addColorStop(0.18, '#4f6784');
-        sky.addColorStop(0.35, '#8a7a78');
-        sky.addColorStop(0.48, '#d29a62');
-        sky.addColorStop(0.58, '#a0603a');
-        sky.addColorStop(0.72, '#5a3a28');
-        sky.addColorStop(1, '#2f2118');
+        sky.addColorStop(0, '#14243d');
+        sky.addColorStop(0.16, '#3f5f86');
+        sky.addColorStop(0.30, '#7f7b93');
+        sky.addColorStop(0.42, '#d89a62');
+        sky.addColorStop(0.52, '#c06a43');
+        sky.addColorStop(0.62, '#6a3a2a');
+        sky.addColorStop(0.76, '#3a271d');
+        sky.addColorStop(1, '#241914');
         bctx.fillStyle = sky; bctx.fillRect(0, 0, w, h);
 
-        // stars
-        bctx.fillStyle = '#f6e7b0';
-        const stars = [[40,28],[90,56],[160,22],[240,44],[330,18],[420,52],[520,26],[610,46],[700,20],[790,50],[860,28],[930,58],[120,70],[460,70],[760,72]];
-        for (const [sx,sy] of stars) { bctx.fillRect(sx, sy, 2, 2); if ((sx+sy)%3===0) bctx.fillRect(sx-1, sy, 1, 1); }
-        // moon
-        bctx.fillStyle = '#f2e6b8'; bctx.fillRect(842, 30, 18, 18);
-        bctx.fillStyle = '#d8c98f'; bctx.fillRect(844, 32, 14, 14);
-        bctx.fillStyle = '#c7b87d'; bctx.fillRect(852, 34, 4, 4); bctx.fillRect(846, 40, 3, 3);
-        bctx.fillStyle = '#6a7f96'; bctx.fillRect(850, 28, 10, 18); // crescent shadow
+        // horizon glow
+        const glow = bctx.createRadialGradient(w*0.52, groundTop+10, 10, w*0.52, groundTop+10, 320);
+        glow.addColorStop(0,'rgba(255,190,120,0.28)'); glow.addColorStop(0.4,'rgba(255,120,70,0.10)'); glow.addColorStop(1,'rgba(255,120,70,0)');
+        bctx.fillStyle = glow; bctx.fillRect(0,0,w,h);
 
-        // clouds (layered pixel puffs)
-        function cloud(cx, cy, tint) {
-            bctx.fillStyle = tint;
-            bctx.fillRect(cx,cy,70,8); bctx.fillRect(cx+8,cy-6,44,6); bctx.fillRect(cx+18,cy+8,34,5);
-            bctx.fillRect(cx-10,cy+2,16,6); bctx.fillRect(cx+64,cy+2,14,6);
+        // stars (twinkle)
+        const stars = [[40,28,1],[90,56,0],[160,22,1],[240,44,0],[330,18,1],[420,52,0],[520,26,1],[610,46,0],[700,20,1],[790,50,0],[860,28,1],[930,58,0],[120,70,1],[460,70,0],[760,72,1],[560,14,0],[300,78,1]];
+        for (const [sx,sy,p] of stars) {
+            const a = 0.55 + 0.45 * Math.sin(t*2.2 + sx*0.1 + p);
+            bctx.fillStyle = 'rgba(246,231,176,'+a.toFixed(3)+')';
+            bctx.fillRect(sx, sy, 2, 2);
+            if ((sx+sy)%3===0) bctx.fillRect(sx-1, sy, 1, 1);
         }
-        cloud(70, 52, 'rgba(235,220,205,0.10)');
-        cloud(260, 72, 'rgba(235,210,190,0.08)');
-        cloud(520, 48, 'rgba(240,220,200,0.10)');
-        cloud(740, 78, 'rgba(230,200,180,0.07)');
+        // moon + halo
+        const moonX=842, moonY=34;
+        const halo = bctx.createRadialGradient(moonX+9,moonY+9,4, moonX+9,moonY+9,34);
+        halo.addColorStop(0,'rgba(255,244,200,0.22)'); halo.addColorStop(1,'rgba(255,244,200,0)');
+        bctx.fillStyle = halo; bctx.fillRect(moonX-30,moonY-30,80,80);
+        bctx.fillStyle = '#f2e6b8'; bctx.fillRect(moonX, moonY-4, 18, 18);
+        bctx.fillStyle = '#d8c98f'; bctx.fillRect(moonX+2, moonY-2, 14, 14);
+        bctx.fillStyle = '#c7b87d'; bctx.fillRect(moonX+10, moonY, 4, 4); bctx.fillRect(moonX+4, moonY+6, 3, 3);
+        bctx.fillStyle = '#5e7390'; bctx.fillRect(moonX+8, moonY-6, 10, 18); // crescent shadow
 
-        // distant mountains (3 layers)
-        bctx.fillStyle = '#3f4654';
+        // clouds (animated parallax)
+        function cloud(cx, cy, tint, scale) {
+            bctx.fillStyle = tint;
+            const S = (v)=>Math.round(v*scale);
+            bctx.fillRect(cx,cy,S(70),S(8)); bctx.fillRect(cx+S(8),cy-S(6),S(44),S(6)); bctx.fillRect(cx+S(18),cy+S(8),S(34),S(5));
+            bctx.fillRect(cx-S(10),cy+S(2),S(16),S(6)); bctx.fillRect(cx+S(64),cy+S(2),S(14),S(6));
+        }
+        const cloudDrift = (t*8)%1200;
+        cloud(70 - cloudDrift*0.15, 52, 'rgba(235,220,205,0.10)', 1);
+        cloud(260 + 40 - cloudDrift*0.10, 72, 'rgba(235,210,190,0.09)', 1.1);
+        cloud(520 - cloudDrift*0.12, 48, 'rgba(240,220,200,0.10)', 1);
+        cloud(740 - cloudDrift*0.08, 78, 'rgba(230,200,180,0.08)', 0.9);
+        cloud(980 - cloudDrift*0.12, 58, 'rgba(240,220,200,0.08)', 1);
+
+        // distant mountains (parallax layers)
+        bctx.fillStyle = '#343d4d';
         drawHill(-40, 160, 260, 130); drawHill(160, 150, 320, 150); drawHill(420, 165, 280, 120); drawHill(640, 145, 340, 160); drawHill(880, 165, 220, 120);
-        // mountain ridges
         bctx.fillStyle = '#5a6272';
         bctx.fillRect(260,150,2,18); bctx.fillRect(300,142,2,26); bctx.fillRect(760,140,2,28); bctx.fillRect(800,152,2,18);
-        bctx.fillStyle = '#505764';
+        // haze
+        bctx.fillStyle = 'rgba(140,120,140,0.10)'; bctx.fillRect(0,170,w,70);
+        bctx.fillStyle = '#46505f';
         drawHill(20, 190, 220, 95); drawHill(220, 185, 260, 110); drawHill(470, 195, 240, 95); drawHill(700, 182, 280, 115);
-        bctx.fillStyle = '#5e5a58';
+        bctx.fillStyle = '#575556';
         drawHill(-10, 225, 200, 70); drawHill(170, 220, 240, 85); drawHill(390, 228, 220, 75); drawHill(590, 218, 260, 90); drawHill(820, 228, 220, 75);
 
-        // far village silhouettes
-        bctx.fillStyle = '#3a332f';
+        // far village silhouettes + lit windows
+        bctx.fillStyle = '#2f2928';
         bctx.fillRect(300, 248, 10, 30); bctx.fillRect(314, 252, 8, 26); bctx.fillRect(326, 246, 12, 32);
         bctx.fillRect(500, 252, 8, 26); bctx.fillRect(512, 246, 14, 32); bctx.fillRect(530, 254, 8, 24);
-        bctx.fillStyle = '#2f2926';
+        bctx.fillStyle = '#241f1d';
         bctx.beginPath(); bctx.moveTo(296,248); bctx.lineTo(318,232); bctx.lineTo(342,248); bctx.closePath(); bctx.fill();
         bctx.beginPath(); bctx.moveTo(496,246); bctx.lineTo(520,228); bctx.lineTo(544,246); bctx.closePath(); bctx.fill();
+        bctx.fillStyle = 'rgba(255,190,90,'+(0.5+0.3*Math.sin(t*3+1)).toFixed(2)+')';
+        bctx.fillRect(304,258,2,2); bctx.fillRect(516,258,2,2); bctx.fillRect(534,262,2,2);
 
         // --- Left castle (ally side) ---
         drawCastle(18, 112);
         // --- Right ruined tower (enemy side) ---
         drawRuinedTower(818, 128);
+
+        // banners/flags animation (overlay)
+        const flagWave = Math.sin(t*4) * 2;
+        bctx.fillStyle = '#c4442e'; bctx.fillRect(31, 70, 14, 8 + flagWave*0.2);
+        bctx.fillRect(31, 76, 9 + flagWave, 2);
+        bctx.fillStyle = '#e8d08a'; bctx.fillRect(34,72,2,4); bctx.fillRect(33,73,4,2);
+
+        // smoke from ruined side
+        for (let i=0;i<4;i++){
+            const sy2 = 140 - ((t*18 + i*22) % 70);
+            const sx2 = 852 + Math.sin(t*1.5 + i)*6 + i*3;
+            const a = Math.max(0, 0.18 - (140-sy2)*0.0015);
+            bctx.fillStyle = 'rgba(90,80,75,'+a.toFixed(3)+')';
+            bctx.fillRect(Math.round(sx2), Math.round(sy2), 6-i, 4);
+        }
 
         // mid-ground trees / props
         drawTree(168, 246, 1.0); drawTree(392, 260, 0.9); drawTree(575, 256, 0.85); drawTree(705, 266, 0.7); drawTree(910, 248, 1.0);
@@ -1711,22 +1748,25 @@
 
         // battlefield ground
         const dirt = bctx.createLinearGradient(0, groundTop, 0, h);
-        dirt.addColorStop(0, '#7a6642');
-        dirt.addColorStop(0.15, '#645335');
-        dirt.addColorStop(0.45, '#55462d');
-        dirt.addColorStop(1, '#352a1c');
+        dirt.addColorStop(0, '#7d6741');
+        dirt.addColorStop(0.12, '#6a5838');
+        dirt.addColorStop(0.35, '#56472e');
+        dirt.addColorStop(0.65, '#443922');
+        dirt.addColorStop(1, '#2f2618');
         bctx.fillStyle = dirt; bctx.fillRect(0, groundTop, w, h - groundTop);
 
         // worn path across battlefield
-        bctx.fillStyle = 'rgba(120,100,66,0.55)';
-        bctx.fillRect(0, groundTop+18, w, 54);
-        bctx.fillStyle = 'rgba(145,122,82,0.35)';
-        bctx.fillRect(0, groundTop+26, w, 20);
-        for (let x=0;x<w;x+=40){ bctx.fillStyle='rgba(90,72,45,0.25)'; bctx.fillRect(x+10, groundTop+44, 18, 4); }
+        bctx.fillStyle = 'rgba(132,112,74,0.55)';
+        bctx.fillRect(0, groundTop+18, w, 56);
+        bctx.fillStyle = 'rgba(160,136,92,0.30)';
+        bctx.fillRect(0, groundTop+26, w, 18);
+        bctx.fillStyle = 'rgba(90,72,45,0.22)';
+        for (let x=0;x<w;x+=40){ bctx.fillRect(x+10, groundTop+44, 18, 4); bctx.fillRect(x+26, groundTop+62, 10, 3); }
 
         // ground edge / grass line
-        bctx.fillStyle = '#6f8a46'; bctx.fillRect(0, groundTop-2, w, 4);
-        bctx.fillStyle = '#8a7650'; bctx.fillRect(0, groundTop+2, w, 2);
+        bctx.fillStyle = '#5f7f3f'; bctx.fillRect(0, groundTop-2, w, 5);
+        bctx.fillStyle = '#7ea052'; bctx.fillRect(0, groundTop-2, w, 2);
+        bctx.fillStyle = '#8a7650'; bctx.fillRect(0, groundTop+3, w, 2);
 
         // dirt texture / pebbles
         for (let x = 0; x < w; x += 16) {
@@ -1738,20 +1778,26 @@
             if (x % 48 === 0) { bctx.fillStyle='#3d3322'; bctx.fillRect(x+4, groundTop+56, 3, 2); }
         }
         // small stones
-        const stones = [[90,336,6,4],[140,370,5,3],[210,350,7,4],[280,384,6,3],[360,346,8,4],[430,376,5,3],[520,340,7,4],[600,372,6,3],[660,352,8,4],[740,386,5,3],[800,344,6,4],[880,374,7,3]];
+        const stones = [[90,336,6,4],[140,370,5,3],[210,350,7,4],[280,384,6,3],[360,346,8,4],[430,376,5,3],[520,340,7,4],[600,372,6,3],[660,352,8,4],[740,386,5,3],[800,344,6,4],[880,374,7,3],[470,394,9,4],[560,332,5,3]];
         for (const [sx,sy,sw,sh] of stones) { bctx.fillStyle='#8a8478'; bctx.fillRect(sx,sy,sw,sh); bctx.fillStyle='#6a655a'; bctx.fillRect(sx,sy+sh-1,sw,1); bctx.fillStyle='#9a9488'; bctx.fillRect(sx,sy,2,1); }
 
         // grass tufts on edge
         for (let x = 6; x < w; x += 18) {
             const gx = x, gy = groundTop - 2;
+            const sway = Math.sin(t*1.6 + x*0.2) * 1.2;
             bctx.fillStyle = (x%36===0) ? '#6f8d46' : '#56733a';
-            bctx.fillRect(gx, gy-4, 2, 6); bctx.fillRect(gx+3, gy-7, 2, 9); bctx.fillRect(gx+6, gy-3, 2, 5);
-            if (x % 54 === 0) { bctx.fillStyle='#7ea35a'; bctx.fillRect(gx+1, gy-8, 2, 4); }
+            bctx.fillRect(gx + Math.round(sway*0.3), gy-4, 2, 6);
+            bctx.fillRect(gx+3 + Math.round(sway*0.6), gy-7, 2, 9);
+            bctx.fillRect(gx+6 + Math.round(sway*0.2), gy-3, 2, 5);
+            if (x % 54 === 0) { bctx.fillStyle='#7ea35a'; bctx.fillRect(gx+1 + Math.round(sway), gy-9, 2, 5); }
         }
 
         // foreground weeds
         bctx.fillStyle = '#4f6a34';
-        for (const wx of [30, 110, 260, 450, 640, 760, 900]) { bctx.fillRect(wx, groundTop+92, 2, 10); bctx.fillRect(wx+3, groundTop+88, 2, 14); bctx.fillRect(wx+6, groundTop+94, 2, 8); }
+        for (const wx of [30, 110, 260, 450, 640, 760, 900]) {
+            const sw = Math.sin(t*1.4 + wx)*1.5;
+            bctx.fillRect(wx+Math.round(sw*0.2), groundTop+92, 2, 10); bctx.fillRect(wx+3+Math.round(sw*0.6), groundTop+88, 2, 14); bctx.fillRect(wx+6+Math.round(sw*0.3), groundTop+94, 2, 8);
+        }
 
         // battlefield marks (subtle scratches)
         bctx.strokeStyle = 'rgba(40,30,20,0.18)'; bctx.lineWidth = 2;
@@ -1765,14 +1811,22 @@
         const heroes = b ? b.heroes : defaultDisplayHeroes();
         const zombies = b ? b.zombies : defaultDisplayZombies();
 
+        // ambient embers / dust motes
+        for (let i=0;i<10;i++){
+            const px = (i*97 + t*14) % (w+20) - 10;
+            const py = 110 + (i*37 % 120) + Math.sin(t*1.2 + i)*10;
+            bctx.fillStyle = i%2 ? 'rgba(255,190,110,0.22)' : 'rgba(210,230,255,0.12)';
+            bctx.fillRect(Math.round(px), Math.round(py), 2, 2);
+        }
+
         bctx.save();
-        // No screen shake: keeps characters stable on the ground.
+        // subtle global breathing only for alive units is handled per-unit (no screen shake)
 
         // draw shadows and units (back to front by y)
         const all = [...heroes.map(u => ({...u, kind:'hero'})), ...zombies.map(u => ({...u, kind:'zombie'}))].sort((a,b)=>a.y-b.y);
         for (const u of all) {
-            const rx = (u.id === 'big_zombie') ? 42 : (u.id === 'headless_rider' ? 44 : 34);
-            const ry = (u.id === 'big_zombie') ? 8 : 7;
+            const rx = (u.id === 'big_zombie') ? 44 : (u.id === 'headless_rider' ? 46 : 36);
+            const ry = (u.id === 'big_zombie') ? 9 : 8;
             drawShadow(u.x, u.y + 2, rx, ry);
         }
         for (const u of all) drawBattleCharacter(u.x, u.y, u.id, u.side === 'zombie', u);
@@ -1782,8 +1836,8 @@
         }
         bctx.restore();
 
-        drawTeamHud(30, 16, 'Твой отряд', heroes, '#5fb0ff', true);
-        drawTeamHud(w - 350, 16, 'Враги', zombies, '#8fd06a', false);
+        drawTeamHud(30, 16, '???? ?????', heroes, '#5fb0ff', true);
+        drawTeamHud(w - 350, 16, '?????', zombies, '#8fd06a', false);
 
         bctx.textAlign = 'center';
         bctx.font = 'bold 18px "Courier New", monospace';
@@ -1791,19 +1845,26 @@
         bctx.fillText('VS', w / 2, 38);
         bctx.font = '12px "Courier New", monospace';
         bctx.fillStyle = '#e8d4a0';
-        if (!b) bctx.fillText('Собери отряд из 3 героев...', w / 2, 58);
-        else if (b.over) { bctx.fillStyle = b.winner === 'hero' ? '#8ff0a0' : '#ff9a9a'; bctx.fillText(b.winner === 'hero' ? 'ПОБЕДА!' : 'ПОРАЖЕНИЕ', w / 2, 58); }
-        else bctx.fillText(b.turnSide === 'hero' ? 'Ход: ваш отряд (случайный боец)' : 'Ход: зомби (случайный)', w / 2, 58);
+        if (!b) bctx.fillText('?????? ????? ?? 3 ??????...', w / 2, 58);
+        else if (b.over) { bctx.fillStyle = b.winner === 'hero' ? '#8ff0a0' : '#ff9a9a'; bctx.fillText(b.winner === 'hero' ? '??????!' : '?????????', w / 2, 58); }
+        else bctx.fillText(b.turnSide === 'hero' ? '???: ??? ????? (????????? ????)' : '???: ??????? (?????????)', w / 2, 58);
 
         if (!state.battle && teamSize() === 0) {
-            bctx.fillStyle = 'rgba(0,0,0,0.25)';
-            bctx.fillRect(200, 150, 560, 50);
-            bctx.strokeStyle = '#a88952'; bctx.lineWidth = 2; bctx.strokeRect(200, 150, 560, 50);
+            bctx.fillStyle = 'rgba(0,0,0,0.32)';
+            bctx.fillRect(180, 146, 600, 56);
+            bctx.strokeStyle = '#a88952'; bctx.lineWidth = 2; bctx.strokeRect(180, 146, 600, 56);
+            bctx.strokeStyle = 'rgba(255,220,150,0.25)'; bctx.lineWidth = 1; bctx.strokeRect(184, 150, 592, 48);
             bctx.fillStyle = '#ffe7a0'; bctx.font = 'bold 20px "Courier New", monospace'; bctx.textAlign = 'center';
-            bctx.fillText('Нажми «Собрать отряд», чтобы набрать отряд!', w / 2, 182);
+            bctx.fillText('????? ???????? ??????, ????? ??????? ?????!', w / 2, 182);
         }
-    }
 
+        // vignette
+        const vg = bctx.createRadialGradient(w/2, h*0.45, h*0.2, w/2, h*0.5, h*0.85);
+        vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.45)');
+        bctx.fillStyle = vg; bctx.fillRect(0,0,w,h);
+        // top/bottom film bars tint
+        bctx.fillStyle = 'rgba(40,25,10,0.12)'; bctx.fillRect(0,0,w,18); bctx.fillRect(0,h-18,w,18);
+    }
     function defaultDisplayHeroes() {
         return [0,1,2].map(i => makeUnit({ ...PEASANT, name: '???', hp: 0, maxHp: 1 }, 'hero', i, 3)).map(u => ({...u, id: 'peasant', ghost:true}));
     }
@@ -2282,8 +2343,11 @@
         if (hurtP > 0 && !dead) { lungeX -= hurtP * 6; lungeY += hurtP * 1; lean -= hurtP * 0.05; }
 
         // Anchor: sprite row 30 (feet) should land on y.
-        bctx.translate(x + (faceLeft ? hit : -hit) + (faceLeft ? -lungeX : lungeX), y + lungeY);
-        bctx.scale(dir * scale * squash, scale * stretch);
+        // Subtle idle breathing for alive units
+        const idle = (!dead && atk === 0 && hurtP === 0) ? (Math.sin((state.animTime||0)*2.2 + (fighter ? fighter.x*0.07 : 0)) * 0.8) : 0;
+        const idleS = (!dead && atk === 0 && hurtP === 0) ? (1 + Math.sin((state.animTime||0)*2.2 + (fighter ? fighter.x*0.07 : 0)) * 0.008) : 1;
+        bctx.translate(x + (faceLeft ? hit : -hit) + (faceLeft ? -lungeX : lungeX), y + lungeY + idle);
+        bctx.scale(dir * scale * squash, scale * stretch * idleS);
         if (lean) bctx.transform(1, 0, lean, 1, 0, 0);
         bctx.translate(-16, -30);
 
@@ -2385,6 +2449,7 @@
     function loop(now) {
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
+        state.animTime += dt;
         updateBattle(dt);
         drawBattle();
         requestAnimationFrame(loop);

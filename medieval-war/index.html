@@ -2305,6 +2305,17 @@
             for (let i=-1;i<=1;i++) { bctx.beginPath(); bctx.moveTo(cx - 10 + i*7, cy - 14 + i*2); bctx.lineTo(cx + 8 + i*7 + p*4, cy + 12 + i*2); bctx.stroke(); }
             bctx.fillStyle = '#d8ffd0';
             for (let i=-1;i<=1;i++) bctx.fillRect(cx + 7 + i*7 + p*4, cy + 10 + i*2, 2, 2);
+        } else if (e.kind === 'ring') {
+            const p = 1 - t;
+            bctx.strokeStyle = e.color || '#ffe8b0';
+            bctx.globalAlpha = (0.7 * t);
+            bctx.lineWidth = 2;
+            bctx.beginPath(); bctx.ellipse(e.x, e.y, 8 + p*18, 4 + p*8, 0, 0, Math.PI*2); bctx.stroke();
+        } else if (e.kind === 'flash') {
+            bctx.fillStyle = e.color || '#fff6d0';
+            bctx.globalAlpha = 0.8 * t;
+            bctx.fillRect(e.x-10, e.y-2, 20, 4);
+            bctx.fillRect(e.x-2, e.y-10, 4, 20);
         }
 
         bctx.restore();

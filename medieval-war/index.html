@@ -942,6 +942,107 @@
         // universal outline pass (subtle)
         // (kept light to avoid muddying sprites)
     }
+    function drawPortraitTo(canvasEl, ctx, heroId) {
+        drawCharacter(canvasEl, ctx, heroId);
+    }
+    function renderCell(col, row, hero) {
+        const cell = reelCells[col][row];
+        cell.value = hero;
+        drawCharacter(cell.canvas, cell.ctx, hero ? hero.id : null);
+        cell.name.textContent = hero ? hero.name : '?';
+    }
+    function renderColumn(col, heroes3) {
+        for (let r = 0; r < 3; r++) renderCell(col, r, heroes3[r]);
+    }
+    function randomColumn() { return [randomHero(), randomHero(), randomHero()]; }
+    function clearWinMarks() {
+        for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) reelCells[c][r].cellEl.classList.remove('win');
+    }
+    function markWinRow(row) {
+        for (let c = 0; c < 3; c++) reelCells[c][row].cellEl.classList.add('win');
+    }
+    function initReels() {
+        clearWinMarks();
+        for (let c = 0; c < 3; c++) renderColumn(c, [HEROES[(c+2)%HEROES.length], HEROES[c%HEROES.length], HEROES[(c+4)%HEROES.length]]);
+    }
+
+    // -------------------------------------------------------------
+    // MONSTER REEL (right side)
+    // -------------------------------------------------------------
+    function randomEnemyPick() { return ENEMIES[Math.floor(Math.random() * ENEMIES.length)]; }
+    function mRandomColumn() { return [randomEnemyPick(), randomEnemyPick(), randomEnemyPick()]; }
+    function mRenderCell(col, row, enemy) {
+        const cell = mReelCells[col][row];
+        cell.value = enemy;
+        drawCharacter(cell.canvas, cell.ctx, enemy ? enemy.id : null);
+        cell.name.textContent = enemy ? enemy.name : '?';
+    }
+    function mRenderColumn(col, enemies3) {
+        for (let r = 0; r < 3; r++) mRenderCell(col, r, enemies3[r]);
+    }
+    function mClearWinMarks() {
+        for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) mReelCells[c][r].cellEl.classList.remove('win');
+    }
+    function mMarkWinRow(row) {
+        for (let c = 0; c < 3; c++) mReelCells[c][row].cellEl.classList.add('win');
+    }
+    function initMonsterReels() {
+        mClearWinMarks();
+        for (let c = 0; c < 3; c++) mRenderColumn(c, [ENEMIES[(c+1)%ENEMIES.length], ENEMIES[c%ENEMIES.length], ENEMIES[(c+3)%ENEMIES.length]]);
+    }
+    function renderEnemyTeam() {
+        for (let i = 0; i < 3; i++) {
+            const enemy = state.enemyTeam[i];
+            const ui = enemyUi[i];
+            ui.slot.classList.toggle('filled', !!enemy);
+            ui.slot.classList.toggle('active', false);
+            if (enemy) {
+                drawPortraitTo(ui.canvas, ui.ctx, enemy.id);
+                ui.text.innerHTML = '<div class="team-name">' + enemy.name + '</div><div class="team-stats"><span class="hp">HP ' + enemy.hp + '</span> &bull; <span class="dmg">╨г╤А╨╛╨╜ ' + enemy.dmg + '</span></div>';
+            } else {
+                clearCanvas(ui.ctx, ui.canvas.width, ui.canvas.height);
+                ui.text.innerHTML = '<div class="team-empty">╨б╨╗╨╛╤В ' + (i + 1) + ' тАФ ╨┐╤Г╤Б╤В╨╛</div>';
+            }
+        }
+    }
+    function enemyTeamSize() { return state.enemyTeam.filter(Boolean).length; }
+    function nextEmptyEnemySlot() { return state.enemyTeam.findIndex(v => !v); }
+    function fillRemainingWithZombies() {
+        let added = 0;
+        for (let i = 0; i < 3; i++) {
+            if (!state.enemyTeam[i]) {
+                state.enemyTeam[i] = { ...ZOMBIE };
+                added++;
+            }
+        }
+        if (added > 0) logBattle('╨Я╤Г╤Б╤В╤Л╨╡ ╤Б╨╗╨╛╤В╤Л ╨▓╤А╨░╨│╨░ ╨╖╨░╨╜╤П╨╗╨╕ ╨╖╨╛╨╝╨▒╨╕ (' + added + ').');
+    }
+
+    // -------------------------------------------------------------
+    // TEAM / SLOT UI
+    // -------------------------------------------------------------
+    function teamSize() { return state.team.filter(Boolean).length; }
+    function nextEmptyTeamSlot() { return state.team.findIndex(v => !v); }
+
+    function renderTeam() {
+        for (let i = 0; i < 3; i++) {
+            const hero = state.team[i];
+            const ui = teamUi[i];
+            ui.slot.classList.toggle('filled', !!hero);
+            ui.slot.classList.toggle('active', !hero && nextEmptyTeamSlot() === i && !state.battle && !state.spinning);
+            if (hero) {
+                drawPortraitTo(ui.canvas, ui.ctx, hero.id);
+                ui.text.innerHTML = `<div class="team-name">${hero.name}</div><div class="team-stats"><span class="hp">HP ${hero.hp}</span> ┬╖ <span class="dmg">╤Г╤А╨╛╨╜ ${hero.dmg}</span></div>`;
+            } else {
+                clearCanvas(ui.ctx, ui.canvas.width, ui.canvas.height);
+                ui.text.innerHTML = `<div class="team-empty">╨б╨╗╨╛╤В ${i + 1} тАФ ╨┐╤Г╤Б╤В╨╛</div>`;
+            }
+        }
+    }
+
+    // -------------------------------------------------------------
+    // SLOT MACHINE
+    // -------------------------------------------------------------
     function randomHero() { return HEROES[Math.floor(Math.random() * HEROES.length)]; }
     function setSlotMessage(msg, color) { slotMessage.textContent = msg; slotMessage.style.color = color || '#ffd97a'; }
     function updateHud() {

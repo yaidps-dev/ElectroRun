@@ -1333,7 +1333,7 @@
                 const cell = (isMonster ? 'mcell' : 'cell') + '-' + c + '-' + r;
                 const cv = (isMonster ? 'mReelCanvas' : 'reelCanvas') + '-' + c + '-' + r;
                 const nm = (isMonster ? 'mReelName' : 'reelName') + '-' + c + '-' + r;
-                html += `<div class="reel-cell${isMonster ? ' monster' : ''}" id="${cell}"><div class="reel-inner"><canvas class="reel-canvas" id="${cv}" width="128" height="128"></canvas><div class="reel-name" id="${nm}">?</div></div></div>`;
+                html += `<div class="reel-cell${isMonster ? ' monster' : ''}" id="${cell}" style="grid-column:${c + 1};grid-row:${r + 1}"><div class="reel-inner"><canvas class="reel-canvas" id="${cv}" width="128" height="128"></canvas><div class="reel-name" id="${nm}">?</div></div></div>`;
             }
             col.innerHTML = html;
         }

@@ -2204,11 +2204,12 @@
 
     function makeUnit(base, side, index, total) {
         const isHero = side === 'hero';
-        // Formation: 3 units in a horizontal row with depth (one behind another).
+        // Formation: 3 units in a horizontal line, one behind another (Darkest Dungeon style).
+        // Backline is farther from the enemy and higher; frontline is closer and lower.
         const groundY = 462; // foot line on the beige field
-        const xPositionsHero = [150, 245, 340];
-        const xPositionsZombie = [660, 755, 850];
-        const depthY = [-34, 0, 34]; // back, mid, front (lower = further forward)
+        const xPositionsHero = [170, 250, 330];
+        const xPositionsZombie = [670, 750, 830];
+        const depthY = [-42, -4, 34]; // back, mid, front (lower = further forward)
         const i = Math.max(0, Math.min(2, index));
         return {
             ...base,

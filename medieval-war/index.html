@@ -1975,6 +1975,33 @@
         drawAnimeFighter(bctx, type, { phase: t, attack: atk, hurt: hurtP, dead: dead, flash: flash, x: x });
         bctx.restore();
 
+        // per-unit HP bar
+        if (fighter && !fighter.ghost) {
+            const maxHp = Math.max(1, fighter.maxHp || fighter.hp || 1);
+            const hp = Math.max(0, Math.min(maxHp, fighter.hp || 0));
+            const ratio = hp / maxHp;
+            const bw = 54;
+            const bh = 7;
+            const bx = tx - bw / 2;
+            const by = ty - 118;
+            bctx.save();
+            bctx.fillStyle = 'rgba(20, 14, 30, 0.78)';
+            bctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+            bctx.fillStyle = '#5a1a1a';
+            bctx.fillRect(bx, by, bw, bh);
+            bctx.fillStyle = faceLeft ? '#72d43a' : '#ff5a4a';
+            bctx.fillRect(bx, by, bw * ratio, bh);
+            bctx.strokeStyle = '#d6b86a';
+            bctx.lineWidth = 1;
+            bctx.strokeRect(bx - 1, by - 1, bw + 2, bh + 2);
+            bctx.fillStyle = '#fff6d8';
+            bctx.font = 'bold 8px Segoe UI, sans-serif';
+            bctx.textAlign = 'center';
+            bctx.textBaseline = 'bottom';
+            bctx.fillText(hp + '/' + maxHp, tx, by - 1);
+            bctx.restore();
+        }
+
         // ground dust on heavy attacks
         if (atk > 0.15 && !dead && (atkType === 'rider' || atkType === 'headless_rider' || atkType === 'big_zombie' || atkType === 'troll' || atkType === 'knight')) {
             for (let i = 0; i < 3; i++) {

@@ -613,32 +613,25 @@
 (() => {
     'use strict';
 
-    // Balance: average hero stats 71.7 HP / 17.3 dmg, average monster 98.3 HP / 13.2 dmg.
-    // Kept equal to the original 6+6 rosters so random full-team win rate and forecast stay calibrated.
+    // Balance: 6 heroes + PEASANT (hero fallback) vs 6 monsters + ZOMBIE (monster fallback).
+    // Random full teams: ~53% hero wins (heroes act first). 3 peasants ~0%.
     const HEROES = [
-        { id: 'mage',       name: 'Магиня',      hp: 80,  dmg: 24, rarity: 'epic',   color: '#a896f0', accent: '#f5b8dc', weapon: 'staff' },
-        { id: 'knight',     name: 'Рыцарь',      hp: 120, dmg: 13, rarity: 'rare',   color: '#aeb9c9', accent: '#dce6f2', weapon: 'sword' },
-        { id: 'rider',      name: 'Всадник',     hp: 80,  dmg: 18, rarity: 'rare',   color: '#9a7150', accent: '#e0c49a', weapon: 'spear' },
-        { id: 'spearman',   name: 'Копейщик',    hp: 55,  dmg: 15, rarity: 'rare',   color: '#c8d2de', accent: '#f0f4fa', weapon: 'pike' },
-        { id: 'crossbow',   name: 'Арбалетчик',  hp: 60,  dmg: 21, rarity: 'epic',   color: '#9c7d5c', accent: '#e0c49a', weapon: 'crossbow' },
-        { id: 'archer',     name: 'Лучница',     hp: 35,  dmg: 13, rarity: 'rare',   color: '#5f9a5a', accent: '#bfe0a8', weapon: 'bow' },
-        { id: 'priestess',  name: 'Жрица',       hp: 70,  dmg: 14, rarity: 'rare',   color: '#f6efe2', accent: '#f6d98c', weapon: 'holy' },
-        { id: 'assassin',   name: 'Ассасин',     hp: 45,  dmg: 22, rarity: 'epic',   color: '#3b3352', accent: '#c87aa8', weapon: 'dagger' },
-        { id: 'berserk',    name: 'Берсерк',     hp: 82,  dmg: 16, rarity: 'epic',   color: '#b07a5c', accent: '#f29a9a', weapon: 'axe' },
-        { id: 'paladin',    name: 'Паладин',     hp: 90,  dmg: 17, rarity: 'legend', color: '#e2eaf4', accent: '#f6d98c', weapon: 'sword' },
+        { id: 'mage',       name: 'Маг',         hp: 80,  dmg: 24, rarity: 'epic',   color: '#7b6cff', accent: '#c9b8ff', weapon: 'staff' },
+        { id: 'knight',     name: 'Рыцарь',      hp: 120, dmg: 13, rarity: 'rare',   color: '#9aa3ad', accent: '#d7dde3', weapon: 'sword' },
+        { id: 'rider',      name: 'Всадник',     hp: 80,  dmg: 18, rarity: 'rare',   color: '#8b6a4a', accent: '#d8b98c', weapon: 'spear' },
+        { id: 'spearman',   name: 'Копейщик',    hp: 55,  dmg: 15, rarity: 'rare',   color: '#6e8b5a', accent: '#b8d89a', weapon: 'pike' },
+        { id: 'crossbow',   name: 'Арбалетчик',  hp: 60,  dmg: 21, rarity: 'epic',   color: '#a07a52', accent: '#e2c08a', weapon: 'crossbow' },
+        { id: 'archer',     name: 'Лучник',      hp: 35,  dmg: 13, rarity: 'rare',   color: '#5f8f5a', accent: '#bfe0a8', weapon: 'bow' },
     ];
-    const PEASANT = { id: 'peasant', name: 'Крестьянин', hp: 20, dmg: 6, rarity: 'common', color: '#8a7350', accent: '#d9c79a', weapon: 'pitchfork' };
+    const PEASANT = { id: 'peasant', name: 'Крестьянин', hp: 20, dmg: 6, rarity: 'common', color: '#8a7a5a', accent: '#d8c9a0', weapon: 'pitchfork' };
 
     const ENEMIES = [
-        { id: 'skeleton',        name: 'Скелет',             hp: 70,  dmg: 12, rarity: 'common', color: '#d8d2c0', accent: '#f2eee2', weapon: 'sword' },
-        { id: 'big_zombie',      name: 'Большой зомби',      hp: 150, dmg: 9,  rarity: 'rare',   color: '#6f9448', accent: '#8fae5c', weapon: 'claws' },
-        { id: 'skeleton_archer', name: 'Скелет-лучник',      hp: 65,  dmg: 13, rarity: 'rare',   color: '#cfc8b4', accent: '#efe8d4', weapon: 'bow' },
-        { id: 'headless_rider',  name: 'Всадник без головы', hp: 120, dmg: 15, rarity: 'epic',   color: '#3b2c2a', accent: '#b8a090', weapon: 'spear' },
-        { id: 'ghoul',           name: 'Гуль',               hp: 90,  dmg: 13, rarity: 'rare',   color: '#7a8a6a', accent: '#b8d0a0', weapon: 'claws' },
-        { id: 'necromancer',     name: 'Некромант',          hp: 95,  dmg: 17, rarity: 'epic',   color: '#6a4a8a', accent: '#c8a8e8', weapon: 'dark_staff' },
-        { id: 'vampire',         name: 'Вампир',             hp: 95,  dmg: 16, rarity: 'epic',   color: '#e8e0e8', accent: '#e04a5a', weapon: 'claws' },
-        { id: 'goblin',          name: 'Гоблин',             hp: 55,  dmg: 11, rarity: 'common', color: '#7aa84e', accent: '#b8e078', weapon: 'claws' },
-        { id: 'troll',           name: 'Тролль',             hp: 145, dmg: 13, rarity: 'epic',   color: '#6f9448', accent: '#a4c86a', weapon: 'clubs' },
+        { id: 'skeleton',        name: 'Скелет',            hp: 70,  dmg: 12, rarity: 'common', color: '#d8d2c0', accent: '#f2eee2', weapon: 'sword' },
+        { id: 'big_zombie',      name: 'Большой зомби',     hp: 150, dmg: 9,  rarity: 'rare',   color: '#5f7a52', accent: '#9fbe8f', weapon: 'claws' },
+        { id: 'skeleton_archer', name: 'Скелет лучник',     hp: 65,  dmg: 13, rarity: 'rare',   color: '#cfc8b4', accent: '#efe8d4', weapon: 'bow' },
+        { id: 'headless_rider',  name: 'Всадник без головы',hp: 120, dmg: 15, rarity: 'epic',   color: '#5a4a42', accent: '#b8a090', weapon: 'spear' },
+        { id: 'ghoul',           name: 'Упырь',             hp: 90,  dmg: 13, rarity: 'rare',   color: '#7a8a6a', accent: '#b8d0a0', weapon: 'claws' },
+        { id: 'necromancer',     name: 'Некромант',         hp: 95,  dmg: 17, rarity: 'epic',   color: '#6a4a8a', accent: '#c8a8e8', weapon: 'dark_staff' },
     ];
     // Monster-side equivalent of PEASANT: fills empty enemy slots when attempts run out.
     const ZOMBIE = { id: 'zombie', name: 'Зомби', hp: 20, dmg: 6, rarity: 'common', color: '#6f8a5f', accent: '#a7c79a', weapon: 'claws' };
@@ -1076,9 +1069,12 @@
             const pts = [[18,22,5],[108,30,4],[24,74,3],[104,84,3.5],[72,14,3]];
             for (const [sx, sy, sr] of pts) aSparkle(ctx, sx * w / 128, sy * h / 128, sr * w / 128, '#fff6d4');
         }
-        // bust
+        // bust (centered in card)
         ctx.save();
-        ctx.scale(w / 128, h / 128);
+        const s = Math.min(w / 118, h / 136);
+        ctx.translate(w / 2, h * 0.56);
+        ctx.scale(s, s);
+        ctx.translate(0, -66);
         drawAnimeBust(ctx, type, C);
         ctx.restore();
         // subtle glossy top sheen
@@ -1731,8 +1727,8 @@
         return [0, 1, 2].map(i => makeUnit({ ...PEASANT }, 'hero', i, 3));
     }
     function defaultDisplayZombies() {
-        const big = ENEMIES.find(e => e.id === 'big_zombie') || ZOMBIE;
-        return [0, 1, 2].map(i => makeUnit({ ...big }, 'zombie', i, 3));
+        const z = ZOMBIE;
+        return [0, 1, 2].map(i => makeUnit({ ...z }, 'zombie', i, 3));
     }
 
     function drawShadow(cx, cy, rx, ry) {
@@ -2208,12 +2204,11 @@
 
     function makeUnit(base, side, index, total) {
         const isHero = side === 'hero';
-        // Formation: 3 units standing on the ground, staggered in depth (diagonal).
-        // Bottom/front character is placed furthest forward so they don't form one row.
+        // Formation: 3 units in a line, one behind another (same X, different depth).
         const groundY = 462; // foot line on the beige field
-        const xPositionsHero = [160, 255, 350];
-        const xPositionsZombie = [650, 745, 840];
-        const depthY = [-34, -2, 30]; // back, mid, front (lower = further forward)
+        const xPositionsHero = [250, 250, 250];
+        const xPositionsZombie = [750, 750, 750];
+        const depthY = [-46, -4, 38]; // back, mid, front (lower = further forward)
         const i = Math.max(0, Math.min(2, index));
         return {
             ...base,

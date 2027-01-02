@@ -720,26 +720,26 @@
 
     // Card / creature palette (cel-shade: flat base + one shadow step + highlight strand)
     const CARD = {
-        archer:   { rarity:'rare',   bg1:'#8ed4ff', bg2:'#4c94d8', hair:'#8d4f2c', hairHi:'#c9824a', hairSh:'#5d321c', skin:'#ffdfc4', skinSh:'#e5b28e', eye:'#3c9c72', cloth:'#3c7d49', clothD:'#285838', clothL:'#5da361', cape:'#2e5a38', metal:'#b8c4d0', monster:false },
-        mage:     { rarity:'epic',   bg1:'#c2e9ff', bg2:'#9a86dc', hair:'#eef2ff', hairHi:'#ffffff', hairSh:'#c2cbe6', skin:'#ffe3cc', skinSh:'#e2b596', eye:'#48a6e8', cloth:'#6550be', clothD:'#3d2f86', clothL:'#8c7ae0', cape:'#4e3ea0', metal:'#f6d98c', monster:false, sparkle:true },
-        knight:   { rarity:'rare',   bg1:'#7cbef6', bg2:'#3a66b8', hair:'#7b4828', hairHi:'#b06d3d', hairSh:'#4e2c18', skin:'#f9d5b6', skinSh:'#dfa984', eye:'#4579c0', cloth:'#b6c2d0', clothD:'#6e7c8e', clothL:'#e2eaf4', cape:'#c84348', metal:'#dde7f2', monster:false, armor:true },
-        rider:    { rarity:'rare',   bg1:'#f0b8d2', bg2:'#9a6ab4', hair:'#6a4328', hairHi:'#9c6840', hairSh:'#402615', skin:'#f6d3b2', skinSh:'#d8a582', eye:'#705ab0', cloth:'#9a6b48', clothD:'#5f3f2a', clothL:'#c08d63', cape:'#8f3f4c', metal:'#c8d2de', monster:false },
-        spearman: { rarity:'rare',   bg1:'#c6aef4', bg2:'#7a5cc0', hair:'#5c3c26', hairHi:'#8a5e3a', hairSh:'#382214', skin:'#f6d3b2', skinSh:'#d8a582', eye:'#6292c8', cloth:'#cbd5e2', clothD:'#7f8d9f', clothL:'#f0f5fb', cape:'#6b4ea8', metal:'#eef4fa', monster:false, armor:true, helm:'kettle' },
-        crossbow: { rarity:'epic',   bg1:'#ac94e8', bg2:'#5b3da8', hair:'#80502f', hairHi:'#b57747', hairSh:'#52301a', skin:'#f9d5b6', skinSh:'#dea984', eye:'#7660b8', cloth:'#966d4b', clothD:'#5c402a', clothL:'#bd926b', cape:'#6e4e36', metal:'#c0cad6', monster:false },
+        archer:   { rarity:'rare',   bg1:'#9be08a', bg2:'#3f8b4a', hair:'#7a4324', hairHi:'#bf7a42', hairSh:'#4a2814', skin:'#ffdcbf', skinSh:'#e6ae84', eye:'#2f9a62', cloth:'#4f9a52', clothD:'#2b5e34', clothL:'#7bc46d', cape:'#2f6a3a', metal:'#c8d4de', monster:false, hat:'ranger' },
+        mage:     { rarity:'epic',   bg1:'#8fd8ff', bg2:'#5a58d8', hair:'#f3f6ff', hairHi:'#ffffff', hairSh:'#bcc6ea', skin:'#ffe3cc', skinSh:'#e2b596', eye:'#3ba8ff', cloth:'#5a54d8', clothD:'#2f2c8f', clothL:'#8f8aff', cape:'#3a3aa8', metal:'#f6d98c', monster:false, sparkle:true, hat:'wizard' },
+        knight:   { rarity:'rare',   bg1:'#9ec8ff', bg2:'#3f5fae', hair:'#7b4828', hairHi:'#b06d3d', hairSh:'#4e2c18', skin:'#f9d5b6', skinSh:'#dfa984', eye:'#4a7fd0', cloth:'#c8d2de', clothD:'#7a8796', clothL:'#eef4fa', cape:'#d24a50', metal:'#eef4fa', monster:false, armor:true, helm:'knight' },
+        rider:    { rarity:'rare',   bg1:'#ffcf9a', bg2:'#c86a3e', hair:'#5e3a20', hairHi:'#9a6438', hairSh:'#3a2112', skin:'#f6d3b2', skinSh:'#d8a582', eye:'#6a5ac0', cloth:'#a0603a', clothD:'#6a3a22', clothL:'#d08a5a', cape:'#8a3a32', metal:'#d8c4a0', monster:false, helm:'nasal' },
+        spearman: { rarity:'rare',   bg1:'#d2c2ff', bg2:'#7a62c8', hair:'#5c3c26', hairHi:'#8a5e3a', hairSh:'#382214', skin:'#f6d3b2', skinSh:'#d8a582', eye:'#5a86d8', cloth:'#d8e2ef', clothD:'#8a98aa', clothL:'#f6faff', cape:'#6b4ea8', metal:'#f2f7fb', monster:false, armor:true, helm:'kettle' },
+        crossbow: { rarity:'epic',   bg1:'#c8a0ff', bg2:'#5a38a8', hair:'#6a3f24', hairHi:'#a56a3f', hairSh:'#422414', skin:'#f9d5b6', skinSh:'#dea984', eye:'#7a62c8', cloth:'#7a5238', clothD:'#4a2f1e', clothL:'#b07a56', cape:'#5a3a2a', metal:'#c8d2de', monster:false, hat:'leather' },
         priestess:{ rarity:'rare',   bg1:'#ffe6f0', bg2:'#e7a3c6', hair:'#f4f2fc', hairHi:'#ffffff', hairSh:'#c8c6de', skin:'#ffe4ce', skinSh:'#e8bda2', eye:'#54a8cc', cloth:'#faf5ec', clothD:'#d8c9b4', clothL:'#ffffff', cape:'#f2d98a', metal:'#f6d98c', monster:false, sparkle:true },
         assassin: { rarity:'epic',   bg1:'#6a4b9e', bg2:'#2b1b4c', hair:'#201d2e', hairHi:'#4a4162', hairSh:'#12101c', skin:'#f2d1b8', skinSh:'#cfa082', eye:'#d0659e', cloth:'#302a40', clothD:'#1a1626', clothL:'#4c4362', cape:'#241d34', metal:'#b8c2d0', monster:false, hood:true },
         berserk:  { rarity:'epic',   bg1:'#f4a0a0', bg2:'#a24350', hair:'#1f1a1c', hairHi:'#4d3d42', hairSh:'#100d10', skin:'#e8b48c', skinSh:'#c48964', eye:'#e8a438', cloth:'#a06b50', clothD:'#6d4532', clothL:'#c99270', cape:'#84323c', metal:'#aeb8c4', monster:false, beard:true },
         paladin:  { rarity:'legend', bg1:'#fff3bc', bg2:'#e6b448', hair:'#f2f4fb', hairHi:'#ffffff', hairSh:'#c4cee2', skin:'#ffe3c9', skinSh:'#e3b594', eye:'#4a94d8', cloth:'#dfe8f2', clothD:'#8fa0b8', clothL:'#ffffff', cape:'#f6d98c', metal:'#f6d98c', monster:false, armor:true, helm:'plume', rays:true, sparkle:true },
-        peasant:  { rarity:'common', bg1:'#dfcea4', bg2:'#8d7552', hair:'#6e482c', hairHi:'#9a6c43', hairSh:'#452c1a', skin:'#f4d0ab', skinSh:'#d5a47e', eye:'#5b4a38', cloth:'#8d704b', clothD:'#5d4830', clothL:'#b2946a', cape:'#6f563a', metal:'#b8c2cc', monster:false, hat:'straw' },
-        zombie:   { rarity:'common', bg1:'#5a6b8e', bg2:'#243050', hair:'#44523b', hairHi:'#6a7c58', hairSh:'#2a3324', skin:'#8fae5c', skinSh:'#648045', eye:'#f2d84a', cloth:'#5d6d58', clothD:'#3a4738', clothL:'#7b8c70', cape:'#45523e', metal:null, monster:true, undead:true },
-        big_zombie:{rarity:'rare',   bg1:'#546490', bg2:'#202c52', hair:'#46553a', hairHi:'#6b7d54', hairSh:'#2a3324', skin:'#8fae5c', skinSh:'#627e43', eye:'#f2d84a', cloth:'#5c6d54', clothD:'#384533', clothL:'#7a8d6c', cape:null, metal:null, monster:true, undead:true, big:true, ears:true },
+        peasant:  { rarity:'common', bg1:'#ffe2a8', bg2:'#c89a52', hair:'#6e482c', hairHi:'#9a6c43', hairSh:'#452c1a', skin:'#f4d0ab', skinSh:'#d5a47e', eye:'#5b4a38', cloth:'#9a7448', clothD:'#6a4e2e', clothL:'#d2a86a', cape:'#7a5a3a', metal:'#b8c2cc', monster:false, hat:'straw' },
+        zombie:   { rarity:'common', bg1:'#7a96c8', bg2:'#2a3e66', hair:'#4a5a3a', hairHi:'#7a8a5a', hairSh:'#2a3422', skin:'#8fb45e', skinSh:'#628244', eye:'#ffe04a', cloth:'#6a7a62', clothD:'#3e4a3a', clothL:'#8ea282', cape:'#46543e', metal:null, monster:true, undead:true },
+        big_zombie:{rarity:'rare',   bg1:'#5a78a8', bg2:'#1e2e56', hair:'#3e5034', hairHi:'#6a7e54', hairSh:'#24301e', skin:'#7ea24a', skinSh:'#567232', eye:'#ffea52', cloth:'#5a6a4e', clothD:'#34422c', clothL:'#7e9268', cape:null, metal:null, monster:true, undead:true, big:true, ears:true },
         goblin:   { rarity:'common', bg1:'#5b7b7e', bg2:'#223c46', hair:'#3b522c', hairHi:'#5c7b44', hairSh:'#25331b', skin:'#96be5e', skinSh:'#66883e', eye:'#ffdf48', cloth:'#5a6846', clothD:'#39432c', clothL:'#7c8c5c', cape:null, metal:null, monster:true, undead:true, big:false, ears:true },
         troll:    { rarity:'epic',   bg1:'#6b7b86', bg2:'#2b354c', hair:'#435032', hairHi:'#657647', hairSh:'#28301e', skin:'#82a658', skinSh:'#58743c', eye:'#f2d84a', cloth:'#58634c', clothD:'#37402e', clothL:'#748062', cape:null, metal:null, monster:true, undead:true, big:true, ears:true, tusks:true },
-        ghoul:    { rarity:'rare',   bg1:'#889a84', bg2:'#3d4d44', hair:'#4e5b40', hairHi:'#74815d', hairSh:'#303928', skin:'#93a87c', skinSh:'#6a7e56', eye:'#f2d84a', cloth:'#5c6a52', clothD:'#3a4534', clothL:'#78886a', cape:null, metal:null, monster:true, undead:true, ears:true },
-        skeleton: { rarity:'common', bg1:'#8193ae', bg2:'#36425f', hair:null, hairHi:null, hairSh:null, skin:'#e8e2d2', skinSh:'#bfb8a8', eye:'#5ec6f2', cloth:null, clothD:null, clothL:null, cape:'#3a3248', metal:'#c8d2de', monster:true, undead:true, bony:true },
-        skeleton_archer:{rarity:'rare', bg1:'#8b9eb8', bg2:'#394763', hair:null, hairHi:null, hairSh:null, skin:'#e8e2d2', skinSh:'#bfb8a8', eye:'#5ec6f2', cloth:null, clothD:null, clothL:null, cape:'#463c52', metal:'#c8d2de', monster:true, undead:true, bony:true },
-        headless_rider:{rarity:'epic', bg1:'#3b3d6e', bg2:'#12132e', hair:'#2a2128', hairHi:'#4a3a42', hairSh:'#181216', skin:'#4a3d3c', skinSh:'#2c2322', eye:'#ff9c48', cloth:'#4a3b3a', clothD:'#28201f', clothL:'#685350', cape:'#6a2f3e', metal:'#8892a0', monster:true, undead:true, headless:true },
-        necromancer:{rarity:'epic', bg1:'#9a6ad0', bg2:'#3b1f5c', hair:'#4a3262', hairHi:'#7a55a0', hairSh:'#2b1a3c', skin:'#e8d6c8', skinSh:'#c4aeb0', eye:'#b47cff', cloth:'#523a6e', clothD:'#2c1e40', clothL:'#76549c', cape:'#3b2454', metal:'#c8a8e8', monster:true, undead:false, hood:true },
+        ghoul:    { rarity:'rare',   bg1:'#b8caa0', bg2:'#5a6a52', hair:'#5a6648', hairHi:'#8a9670', hairSh:'#363e2a', skin:'#a8be86', skinSh:'#748a58', eye:'#ffe860', cloth:'#6a7a5a', clothD:'#424e38', clothL:'#92a47a', cape:null, metal:null, monster:true, undead:true, ears:true },
+        skeleton: { rarity:'common', bg1:'#9aaed0', bg2:'#3a4a72', hair:null, hairHi:null, hairSh:null, skin:'#efe8d6', skinSh:'#c8c0ae', eye:'#62d8ff', cloth:'#5a4a6a', clothD:'#322844', clothL:'#7a6890', cape:'#3a3248', metal:'#d8e2ee', monster:true, undead:true, bony:true },
+        skeleton_archer:{rarity:'rare', bg1:'#8ac0c8', bg2:'#2e5e72', hair:null, hairHi:null, hairSh:null, skin:'#e8e2d2', skinSh:'#bfb8a8', eye:'#7affc8', cloth:'#4a5a62', clothD:'#2a363e', clothL:'#6e828e', cape:'#3a4a52', metal:'#c8d8de', monster:true, undead:true, bony:true, hat:'skullcap' },
+        headless_rider:{rarity:'epic', bg1:'#5a4aa0', bg2:'#1a1236', hair:'#2a2128', hairHi:'#4a3a42', hairSh:'#181216', skin:'#4a3d3c', skinSh:'#2c2322', eye:'#ff9c48', cloth:'#5a3f3e', clothD:'#2e2020', clothL:'#7a5a58', cape:'#8a2e42', metal:'#a8b2c0', monster:true, undead:true, headless:true },
+        necromancer:{rarity:'epic', bg1:'#b06ae8', bg2:'#4a1a72', hair:'#4a3262', hairHi:'#7a55a0', hairSh:'#2b1a3c', skin:'#e8d6c8', skinSh:'#c4aeb0', eye:'#c08aff', cloth:'#5a3a7a', clothD:'#2e1a48', clothL:'#8a62b8', cape:'#3e2260', metal:'#d0b0f0', monster:true, undead:false, hood:true },
         vampire:  { rarity:'epic',   bg1:'#7a4a7e', bg2:'#1d1434', hair:'#17141f', hairHi:'#3f3550', hairSh:'#0c0a12', skin:'#f0e4e8', skinSh:'#cbb2bc', eye:'#e63c52', cloth:'#282034', clothD:'#140f1c', clothL:'#463652', cape:'#c82e44', metal:'#e6d0d8', monster:true, undead:true, fangs:true },
     };
 
@@ -808,6 +808,10 @@
             aPoly(ctx, [[0, 5], [-2, 10], [2, 10]], '#9d968a', false);
             aRound(ctx, -8, 13, 16, 7, 2, '#ded8c8', INK, lw * 0.7);
             for (let i = -6; i <= 6; i += 4) aLine(ctx, i, 13, i, 20, '#8e887c', lw * 0.6);
+            if (C.hat === 'skullcap') {
+                aPoly(ctx, [[-18,-8],[-14,-24],[0,-28],[14,-24],[18,-8]], aGrad(ctx,-18,-28,18,-8,'#7a8a96','#4a5662'), INK, lw);
+                aRound(ctx,-18,-10,36,4,1.5,'#66727e', INK, lw * 0.7);
+            }
             return;
         }
 
@@ -887,11 +891,38 @@
             aPoly(ctx, [[-3, -28], [-6, -46], [0, -38], [5, -48], [4, -28]], '#ffffff', INK, lw * 0.7);
             aRound(ctx, -15, -4, 30, 4, 1.5, '#2d2b40', false);
             aEll(ctx, -7, -2, 2, 1.2, '#9be4ff', false); aEll(ctx, 7, -2, 2, 1.2, '#9be4ff', false);
+        } else if (C.helm === 'knight') {
+            aPoly(ctx, [[-22,-8],[-18,-24],[-8,-30],[8,-30],[18,-24],[22,-8],[18,-2],[-18,-2]], aGrad(ctx,-20,-30,20,-2,'#f2f6fb','#8c98aa'), INK, lw);
+            aRound(ctx, -20, -10, 40, 5, 2, '#c8d2de', INK, lw * 0.8);
+            aPoly(ctx, [[-10,-6],[10,-6],[8,6],[-8,6]], '#2a2738', INK, lw * 0.7);
+            aLine(ctx,0,-28,0,-4,'#9aa6b4',1);
+            aPoly(ctx, [[-4,-30],[-2,-40],[2,-40],[4,-30]], '#d24a50', INK, lw * 0.7);
+        } else if (C.helm === 'nasal') {
+            aPoly(ctx, [[-20,-8],[-16,-24],[-6,-30],[6,-30],[16,-24],[20,-8]], aGrad(ctx,-18,-30,18,-6,'#d8c4a0','#8a6a48'), INK, lw);
+            aRound(ctx,-20,-10,40,4,2,'#b08a62', INK, lw * 0.7);
+            aPoly(ctx, [[-2,-24],[-2,2],[2,2],[2,-24]], '#b89a72', INK, lw * 0.6);
+            aLine(ctx,-18,-6,18,-6,'#6a4a2c',0.8);
         } else if (C.hat === 'straw') {
             aPoly(ctx, [[-14, -12], [-9, -27], [9, -27], [14, -12]], '#d9b26e', '#7a542c', lw);
             aEll(ctx, 0, -12, 30, 6.5, aGrad(ctx, -30, -18, 30, -6, '#ebc882', '#b88c4c'), '#7a542c', lw);
             aRound(ctx, -15, -15, 30, 4, 1.5, '#8a5a32', false);
             aPoly(ctx, [[-14, -14], [-9, -26], [-4, -14]], 'rgba(255,255,255,0.15)', false);
+        } else if (C.hat === 'wizard') {
+            aPoly(ctx, [[-22,-10],[-4,-46],[24,-18]], aGrad(ctx,-20,-46,24,-10,'#7a74f0','#3a36a8'), INK, lw);
+            aEll(ctx,0,-10,28,7,aGrad(ctx,-28,-16,28,-4,'#6a64e0','#3a3698'), INK, lw);
+            aPoly(ctx, [[-10,-18],[4,-38],[16,-18]], '#a8a4ff', false);
+            aSparkle(ctx,4,-34,3,'#fff6cf'); aSparkle(ctx,16,-16,2.2,'#fff6cf');
+        } else if (C.hat === 'ranger') {
+            aPoly(ctx, [[-16,-12],[-8,-28],[10,-26],[18,-12]], aGrad(ctx,-16,-28,18,-12,'#5a8a4a','#2f5a2e'), INK, lw);
+            aEll(ctx,0,-12,26,6,aGrad(ctx,-26,-18,26,-6,'#6a9a56','#3a6a36'), INK, lw);
+            aPoly(ctx, [[-8,-26],[4,-42],[10,-24]], '#d84a4a', INK, lw * 0.7);
+        } else if (C.hat === 'leather') {
+            aPoly(ctx, [[-16,-12],[-10,-26],[8,-26],[18,-12]], aGrad(ctx,-16,-26,18,-12,'#8a5a3a','#5a3622'), INK, lw);
+            aEll(ctx,1,-12,25,5.5,aGrad(ctx,-24,-18,26,-6,'#9a6a46','#5e3a24'), INK, lw);
+            aRound(ctx,-12,-15,24,3,1.2,'#6a4328', false);
+        } else if (C.hat === 'skullcap') {
+            aPoly(ctx, [[-18,-8],[-14,-24],[0,-28],[14,-24],[18,-8]], aGrad(ctx,-18,-28,18,-8,'#7a8a96','#4a5662'), INK, lw);
+            aRound(ctx,-18,-10,36,4,1.5,'#66727e', INK, lw * 0.7);
         } else if (C.hair) {
             // layered bangs with highlight strand
             aPoly(ctx, [[-22, -10], [-22, -21], [-14, -28], [0, -31], [14, -28], [22, -21], [22, -10],
@@ -979,10 +1010,34 @@
                 aGrad(ctx, -50, 62, 50, 130, C.cape, '#201836'), INK, 1.2);
             aPoly(ctx, [[8, 64], [44, 76], [52, 130], [18, 130]], 'rgba(0,0,0,0.16)', false);
         }
-        // back weapon over shoulder
-        ctx.save(); ctx.translate(36, 82); ctx.rotate(0.28);
-        drawWeapon(ctx, id, C, 0.85);
-        ctx.restore();
+        // back weapon / class prop
+        if (id === 'knight') {
+            ctx.save(); ctx.translate(-42, 90); ctx.rotate(0.05);
+            aPoly(ctx, [[-8,-26],[10,-22],[14,14],[0,28],[-14,14],[-10,-22]], aGrad(ctx,-14,-26,14,28,'#e24a56','#7e1f2a'), '#f6d98c', 1.3);
+            aLine(ctx,0,-22,0,22,'#f6d98c',2.2); aLine(ctx,-10,0,10,0,'#f6d98c',2.2);
+            ctx.restore();
+        } else if (id === 'archer' || id === 'skeleton_archer') {
+            ctx.save(); ctx.translate(40, 86); ctx.rotate(-0.2);
+            aRound(ctx,-5,-26,10,42,3,'#7a5238','#4a2f1b',1);
+            for (let i=-2;i<=2;i++) { aLine(ctx,i*2,-30,i*2,-18,'#efe4c0',1); aPoly(ctx,[[i*2-1,-30],[i*2+1,-30],[i*2,-35]],'#d8d2c0',false); }
+            ctx.restore();
+        } else if (id === 'crossbow') {
+            ctx.save(); ctx.translate(-38, 96); ctx.rotate(0.35);
+            aRound(ctx,-10,-8,44,10,3,'#7a5238','#4a2f1b',1); aRound(ctx,8,-5,10,28,3,'#6a4a2c','#3e2918',1);
+            ctx.restore();
+        } else if (id === 'spearman' || id === 'rider' || id === 'headless_rider') {
+            ctx.save(); ctx.translate(34, 84); ctx.rotate(0.18);
+            drawWeapon(ctx, id, C, 0.95);
+            ctx.restore();
+        } else if (id === 'necromancer') {
+            ctx.save(); ctx.translate(36, 82); ctx.rotate(0.18);
+            drawWeapon(ctx, id, C, 0.9);
+            ctx.restore();
+        } else {
+            ctx.save(); ctx.translate(36, 82); ctx.rotate(0.28);
+            drawWeapon(ctx, id, C, 0.85);
+            ctx.restore();
+        }
 
         // torso / armor / tunic
         if (C.bony) {
@@ -998,9 +1053,32 @@
             aPoly(ctx, [[-40, 132], [-34, 78], [-21, 64], [21, 64], [34, 78], [40, 132]],
                 aGrad(ctx, -38, 64, 38, 132, C.clothL || C.cloth, C.clothD), INK, 1.2);
             aPoly(ctx, [[5, 65], [34, 78], [40, 132], [12, 132]], 'rgba(20,14,40,0.16)', false);
-            // collar + lapels + emblem
-            aPoly(ctx, [[-20, 64], [-8, 82], [0, 74], [8, 82], [20, 64]], C.clothL || C.cloth, INK, 1);
-            aPoly(ctx, [[-9, 66], [0, 76], [9, 66], [0, 90]], C.metal ? '#f6d98c' : (C.clothD || '#4a3b58'), INK, 0.9);
+            // collar / emblem details per class
+            if (id === 'mage') {
+                aPoly(ctx, [[-24,64],[-10,90],[0,78],[10,90],[24,64]], '#d9dff4', INK, 1);
+                aEll(ctx,0,86,8,5,'#ff9ad0','#f6d98c',1);
+            } else if (id === 'knight') {
+                aPoly(ctx, [[-22,64],[-8,84],[0,74],[8,84],[22,64]], '#d7e2ef', INK, 1);
+                aRound(ctx,-11,90,22,8,2,'#8f9aa8','#d7e2ef',0.8);
+            } else if (id === 'archer') {
+                aPoly(ctx, [[-22,64],[-8,84],[0,74],[8,84],[22,64]], '#6da060', INK, 1);
+                aPoly(ctx, [[-10,82],[0,92],[10,82],[0,76]], '#8b5a32', INK, 0.8);
+            } else if (id === 'crossbow') {
+                aPoly(ctx, [[-22,64],[-8,84],[0,74],[8,84],[22,64]], '#b68a5a', INK, 1);
+                aRound(ctx,-18,88,36,6,2,'#6a4a2c','#d9c08a',0.8);
+            } else if (id === 'spearman') {
+                aPoly(ctx, [[-22,64],[-8,84],[0,74],[8,84],[22,64]], '#d9e5f2', INK, 1);
+                aPoly(ctx, [[-12,96],[0,112],[12,96],[0,84]], '#9fb0c6', '#e8f1fb', 1);
+            } else if (id === 'rider') {
+                aPoly(ctx, [[-24,64],[-10,86],[0,74],[10,86],[24,64]], '#c89a6c', INK, 1);
+                aRound(ctx,-14,92,28,8,2,'#8a5a32','#e6c28a',0.8);
+            } else if (id === 'necromancer') {
+                aPoly(ctx, [[-24,64],[-10,92],[0,78],[10,92],[24,64]], '#8a6ac0', '#c8a8e8', 1);
+                aEll(ctx,0,92,9,6,'#5de38a','#d8ffe8',1); aEll(ctx,0,92,3,4,'#1a1424',false);
+            } else {
+                aPoly(ctx, [[-20, 64], [-8, 82], [0, 74], [8, 82], [20, 64]], C.clothL || C.cloth, INK, 1);
+                aPoly(ctx, [[-9, 66], [0, 76], [9, 66], [0, 90]], C.metal ? '#f6d98c' : (C.clothD || '#4a3b58'), INK, 0.9);
+            }
             if (C.armor) {
                 aPoly(ctx, [[-28, 86], [-18, 84], [-12, 116], [-32, 116]], aGrad(ctx, -32, 84, -12, 116, '#f4f8fc', '#9eabba'), INK, 1);
                 aPoly(ctx, [[28, 86], [18, 84], [12, 116], [32, 116]], aGrad(ctx, 12, 84, 32, 116, '#e2eaf4', '#8592a4'), INK, 1);
@@ -1023,10 +1101,13 @@
         ctx.scale(1.05, 1.05);
         drawAnimeHead(ctx, id, C, { lw: 1.1, longHairY: 48 });
         ctx.restore();
-        // foreground hand + weapon for selected heroes
-        if (['mage','knight','spearman','assassin','paladin','priestess'].indexOf(id) >= 0) {
-            ctx.save(); ctx.translate(44, 118); ctx.rotate(-0.22);
-            drawWeapon(ctx, id, C, 0.62);
+        // foreground hand + weapon for selected classes
+        if (['mage','knight','spearman','rider','crossbow','necromancer','archer','skeleton_archer','assassin','paladin','priestess'].indexOf(id) >= 0) {
+            const wx = (id==='crossbow') ? 30 : 44;
+            const wy = (id==='crossbow') ? 112 : 118;
+            const wr = (id==='crossbow') ? -0.5 : (id==='archer'||id==='skeleton_archer') ? -0.1 : -0.22;
+            ctx.save(); ctx.translate(wx, wy); ctx.rotate(wr);
+            drawWeapon(ctx, id, C, id==='crossbow' ? 0.72 : 0.62);
             ctx.restore();
         }
     }

@@ -2204,11 +2204,11 @@
 
     function makeUnit(base, side, index, total) {
         const isHero = side === 'hero';
-        // Formation: 3 units in a line, one behind another (same X, different depth).
+        // Formation: 3 units in a horizontal row with depth (one behind another).
         const groundY = 462; // foot line on the beige field
-        const xPositionsHero = [250, 250, 250];
-        const xPositionsZombie = [750, 750, 750];
-        const depthY = [-46, -4, 38]; // back, mid, front (lower = further forward)
+        const xPositionsHero = [150, 245, 340];
+        const xPositionsZombie = [660, 755, 850];
+        const depthY = [-34, 0, 34]; // back, mid, front (lower = further forward)
         const i = Math.max(0, Math.min(2, index));
         return {
             ...base,

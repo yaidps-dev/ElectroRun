@@ -1019,10 +1019,10 @@
             ui.slot.classList.toggle('active', false);
             if (enemy) {
                 drawPortraitTo(ui.canvas, ui.ctx, enemy.id);
-                ui.text.innerHTML = '<div class="team-name">' + enemy.name + '</div><div class="team-stats"><span class="hp">HP ' + enemy.hp + '</span> &bull; <span class="dmg">╨г╤А╨╛╨╜ ' + enemy.dmg + '</span></div>';
+                ui.text.innerHTML = '<div class="team-name">' + enemy.name + '</div><div class="team-stats"><span class="hp">HP ' + enemy.hp + '</span> &bull; <span class="dmg">Урон ' + enemy.dmg + '</span></div>';
             } else {
                 clearCanvas(ui.ctx, ui.canvas.width, ui.canvas.height);
-                ui.text.innerHTML = '<div class="team-empty">╨б╨╗╨╛╤В ' + (i + 1) + ' тАФ ╨┐╤Г╤Б╤В╨╛</div>';
+                ui.text.innerHTML = '<div class="team-empty">Слот ' + (i + 1) + ' — пусто</div>';
             }
         }
     }
@@ -1036,7 +1036,7 @@
                 added++;
             }
         }
-        if (added > 0) logBattle('╨Я╤Г╤Б╤В╤Л╨╡ ╤Б╨╗╨╛╤В╤Л ╨▓╤А╨░╨│╨░ ╨╖╨░╨╜╤П╨╗╨╕ ╨╖╨╛╨╝╨▒╨╕ (' + added + ').');
+        if (added > 0) logBattle('Пустые слоты врага заняли зомби (' + added + ').');
     }
 
     // -------------------------------------------------------------
@@ -1053,10 +1053,10 @@
             ui.slot.classList.toggle('active', !hero && nextEmptyTeamSlot() === i && !state.battle && !state.spinning);
             if (hero) {
                 drawPortraitTo(ui.canvas, ui.ctx, hero.id);
-                ui.text.innerHTML = `<div class="team-name">${hero.name}</div><div class="team-stats"><span class="hp">HP ${hero.hp}</span> ┬╖ <span class="dmg">╤Г╤А╨╛╨╜ ${hero.dmg}</span></div>`;
+                ui.text.innerHTML = `<div class="team-name">${hero.name}</div><div class="team-stats"><span class="hp">HP ${hero.hp}</span> · <span class="dmg">урон ${hero.dmg}</span></div>`;
             } else {
                 clearCanvas(ui.ctx, ui.canvas.width, ui.canvas.height);
-                ui.text.innerHTML = `<div class="team-empty">╨б╨╗╨╛╤В ${i + 1} тАФ ╨┐╤Г╤Б╤В╨╛</div>`;
+                ui.text.innerHTML = `<div class="team-empty">Слот ${i + 1} — пусто</div>`;
             }
         }
     }
